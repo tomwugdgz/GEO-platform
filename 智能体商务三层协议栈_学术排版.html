@@ -1,0 +1,1084 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>智能体商务的三层协议栈：UCP、A2A 与 MTO 的分工、边界与国内实践观察</title>
+<style>
+@page { size: A4; margin: 22mm 20mm 20mm 20mm; }
+* { box-sizing: border-box; }
+body { font-family: "SimSun","Songti SC",serif; font-size: 10.5pt; line-height: 1.85;
+       color:#111; margin:0; padding:0; background:#fff; }
+.page { max-width: 170mm; margin: 0 auto; }
+h1.paper-title { font-family:"SimHei","Heiti SC",sans-serif; font-size:19pt; line-height:1.45;
+  text-align:center; font-weight:700; margin:0 0 8pt; letter-spacing:0.5px; }
+p.paper-subtitle { text-align:center; font-size:10pt; font-style:italic; color:#333;
+  margin:0 0 6pt; line-height:1.6; }
+.abstract { margin:16pt 0 10pt; padding:10pt 14pt; border-left:2.5pt solid #000;
+  background:#fafafa; font-size:9.5pt; line-height:1.8; }
+.abs-label { font-family:"SimHei",sans-serif; font-weight:700; font-size:10pt;
+  margin:0 0 5pt; letter-spacing:2px; }
+.abstract p:not(.abs-label) { margin:0 0 6pt; text-indent:2em; text-align:justify; }
+p.keywords { font-size:9.5pt; margin:0 0 14pt; line-height:1.8; text-align:justify; }
+h2 { font-family:"SimHei","Heiti SC",sans-serif; font-size:13pt; font-weight:700;
+  margin:20pt 0 8pt; padding-bottom:4pt; border-bottom:0.8pt solid #333;
+  page-break-after:avoid; line-height:1.5; }
+h2 .secnum { margin-right:8pt; }
+h3 { font-family:"SimHei",sans-serif; font-size:11pt; font-weight:700;
+  margin:13pt 0 5pt; page-break-after:avoid; }
+h4 { font-family:"SimHei",sans-serif; font-size:10.5pt; font-weight:700;
+  margin:10pt 0 4pt; page-break-after:avoid; }
+p { margin:0 0 7pt; text-indent:2em; text-align:justify; }
+p strong { font-family:"SimHei",sans-serif; font-weight:700; }
+code { font-family:"Consolas","Courier New",monospace; font-size:9pt;
+  background:#f0f0f0; padding:0 2pt; border-radius:2px; }
+.codeblock { margin:8pt 0 10pt; padding:8pt 11pt; background:#f7f7f7;
+  border:0.5pt solid #d0d0d0; border-left:2.5pt solid #555;
+  page-break-inside:avoid; overflow:hidden; }
+.codeblock pre { margin:0; font-family:"Consolas","Courier New",monospace;
+  font-size:8.5pt; line-height:1.55; white-space:pre-wrap; word-break:break-all; color:#1a1a1a; }
+table.three-line { width:100%; border-collapse:collapse; margin:8pt 0 11pt;
+  font-size:9pt; line-height:1.6; page-break-inside:avoid; }
+table.three-line thead th { border-top:1.4pt solid #000; border-bottom:0.7pt solid #000;
+  padding:4.5pt 6pt; text-align:left; font-family:"SimHei",sans-serif; font-weight:700;
+  vertical-align:bottom; }
+table.three-line tbody td { padding:4pt 6pt; vertical-align:top;
+  border-bottom:0.4pt solid #e2e2e2; }
+table.three-line tbody tr:last-child td { border-bottom:1.4pt solid #000; }
+ul,ol { margin:5pt 0 8pt; padding-left:2.2em; }
+li { margin:0 0 3.5pt; text-align:justify; line-height:1.8; }
+.toc { page-break-after:always; }
+.toc h2 { border-bottom:none; font-size:15pt; text-align:center; margin-bottom:14pt; }
+.toc ol { list-style:none; padding-left:0; }
+.toc li { font-size:10pt; margin:0 0 5.5pt; display:flex; }
+.toc .tn { width:38pt; flex:none; font-family:"SimHei",sans-serif; }
+.toc .tt { flex:1; border-bottom:0.4pt dotted #bbb; }
+.meta { text-align:center; font-size:8.5pt; color:#555; margin:0 0 18pt;
+  padding-top:6pt; border-top:0.4pt solid #ccc; }
+.endnote { margin-top:14pt; padding-top:8pt; border-top:0.4pt solid #ccc;
+  font-size:9pt; line-height:1.8; }
+.endnote p { text-indent:0; }
+</style></head><body><div class="page">
+<div class="toc"><h2>目　录</h2><ol><li><span class="tn">0</span><span class="tt">术语与范围声明</span></li><li><span class="tn">1</span><span class="tt">引言</span></li><li><span class="tn">2</span><span class="tt">协议层一：UCP 的架构与机制</span></li><li><span class="tn">3</span><span class="tt">协议层二：A2A 的位置与关系</span></li><li><span class="tn">4</span><span class="tt">框架层：MTO 的定位与结构</span></li><li><span class="tn">5</span><span class="tt">国内产业实践观察</span></li><li><span class="tn">6</span><span class="tt">组合模型：五段链路</span></li><li><span class="tn">7</span><span class="tt">讨论</span></li><li><span class="tn">8</span><span class="tt">结论</span></li><li><span class="tn"></span><span class="tt">参考文献</span></li><li><span class="tn">附录 A</span><span class="tt">证据分级标准</span></li><li><span class="tn">附录 B</span><span class="tt">待核实清单</span></li><li><span class="tn">附录 C</span><span class="tt">术语对照表</span></li></ol></div>
+<h1 class="paper-title">智能体商务的三层协议栈：UCP、A2A 与 MTO 的分工、边界与国内实践观察</h1>
+<p class="paper-subtitle">A Three-Layer Protocol Stack for Agentic Commerce: Division of Labor, Boundaries, and Domestic Practice Observations on UCP, A2A and MTO</p>
+<div class="abstract"><p class="abs-label">摘要</p>
+<p>本文对智能体商务（agentic commerce）领域的三个关键概念进行结构性辨析：Google 主导的通用商务协议 UCP（Universal Commerce Protocol）、智能体间通信协议 A2A（Agent2Agent），以及机器信任优化框架 MTO（Machine Trust Optimization）。本文的核心判断是：三者在概念层级上并不对等——UCP 与 A2A 是已发布的技术规范，具有可验证的条款文本与实现路径；MTO 则是处于理论推演与工程化探索阶段的分析框架，尚未形成标准文本。将三者并置讨论时，必须先完成层级还原，否则会产生"以框架评价协议"或"以协议充实框架"的双向误读。</p>
+<p>本文的工作分四步：第一，依据 UCP 规范的公开条款，还原其角色模型、三层结构、发现机制、能力协商算法与 Checkout 状态机，指出其技术设计的核心是将商务语义与传输绑定解耦；第二，界定 A2A 在该栈中的功能位置——它既是 UCP 的四种传输绑定之一，又是独立的任务委派协议，这一双重身份常被混淆；第三，将 MTO 置于证据治理的框架位置，说明其四层结构如何与 UCP 的发现、声明、调用三个动作形成接口，并明确其成熟度等级；第四，梳理国内产业实践，按"直接对接 UCP""A2A 平台层建设""智能体支付授权协议""信源治理"四类分别观察。</p>
+<p>本文提出一个五段链路模型：MTO 信源治理 → A2A 沟通 → UCP 商务执行 → 授权与支付 → 可审计成交。该模型的价值不在于描述现状，而在于定位缺口：目前国内在第二、三、四段均有公开的产品与协议实践，第一段的工程化程度最低。</p>
+<p>本文同时报告三项方法论限制：其一，三概念的证据等级不对称，UCP 与 A2A 可依据规范原文核验，MTO 相关表述多来自框架提出方自身，构成自我报告；其二，国内厂商能力的描述主要来源于公开报道而非独立技术测评，按本文证据分级属 B 级；其三，报告整理者与 MTO 框架存在直接关联，第 4 章及第 6 章涉及 MTO 的表述应按立场陈述而非独立评估阅读。</p>
+</div>
+<p class="keywords"><strong>关键词</strong>：智能体商务；通用商务协议；UCP；A2A；MCP；机器信任优化；MTO；能力协商；证据链；协议栈</p>
+<h2 id="s0"><span class="secnum">0</span>术语与范围声明</h2>
+<p>在展开论证前，必须先固定三个概念的定义、层级归属与证据等级。本节的存在理由是：三个概念在公开讨论中经常被置于同一平面比较，而它们并不在同一个平面上。</p>
+<h3>0.1 三个概念的定义与归属</h3>
+<p><strong>UCP（Universal Commerce Protocol，通用商务协议）</strong> 是由 Google 与 Shopify、Etsy、Wayfair、Target、Walmart 等机构共同推出的开放智能体商务标准。其目标是为平台、商家、支付机构与凭证机构建立共同的商务语言与基础能力，使 AI 代理能够跨消费者入口、商家后台与支付服务协同工作。UCP 覆盖"发现—购物车—结账—订单—售后"的完整商务生命周期 [1]。</p>
+<p><strong>A2A（Agent2Agent，智能体到智能体通信协议）</strong> 面向智能体之间的发现、任务委派与结果交换。UCP 明确兼容 A2A，并可通过 A2A Transport 暴露商务能力 [1][2]。</p>
+<p><strong>MTO（Machine Trust Optimization，机器信任优化）</strong> 是将品牌或企业的可信主张转化为机器可自动读取、可交叉核验、可据以决策的证据链的方法论。据公开资料，MTO 目前仍处于理论推演与工程化探索阶段，<strong>不是已发布的国际标准，亦非 Google 官方协议</strong> [3]。</p>
+<h3>0.2 层级还原：为什么三者不可平面对比</h3>
+<p>三者的差异不在技术深度，而在<strong>规范形态</strong>：</p>
+<table class="three-line">
+<thead><tr>
+<th>概念</th>
+<th>规范形态</th>
+<th>可核验对象</th>
+<th>成熟度</th>
+</tr></thead><tbody>
+<tr>
+<td>UCP</td>
+<td>已发布的技术规范</td>
+<td>条款文本、JSON Schema、Profile 端点格式、状态机定义</td>
+<td>规范发布并进入有限商用</td>
+</tr>
+<tr>
+<td>A2A</td>
+<td>已发布的技术规范</td>
+<td>Agent Card 规范、Task/Message/Artifact 语义</td>
+<td>规范发布，多平台实现</td>
+</tr>
+<tr>
+<td>MTO</td>
+<td>分析框架与方法论</td>
+<td>无标准文本；仅有框架描述与开源实现</td>
+<td>理论推演与工程化探索</td>
+</tr>
+</tbody></table>
+<p>这一还原直接决定本文的论证方式：<strong>对 UCP 与 A2A 采用规范文本分析，对 MTO 采用框架陈述与实现观察。</strong> 二者不构成同一类型的证据。</p>
+<h3>0.3 一个必须保持的边界</h3>
+<p>本文对 MTO 的所有讨论，均以"框架"而非"标准"为前提。任何将 MTO 表述为国际标准、行业共识或平台官方机制的说法，均超出公开可核验范围。这一边界在第 4 章与第 7 章会被重复强调。</p>
+<h2 id="s1"><span class="secnum">1</span>引言</h2>
+<h3>1.1 问题背景</h3>
+<p>电子商务的技术前提在 2024 至 2026 年间发生了结构性变化：代理主体从"人"扩展为"人与智能体的组合"。当用户不再逐页浏览商品，而是以自然语言表达购买意图、由智能体完成检索、比价、结账与售后跟踪时，原有的商务技术栈出现了三处不匹配：</p>
+<p><strong>第一处，接口假设不匹配。</strong> 传统电商 API 假定调用方是经过注册与人工集成的商家系统或平台方，而智能体是动态发现、按需调用的。</p>
+<p><strong>第二处，信任假设不匹配。</strong> 传统交易假定"用户实时确认"，而智能体商务趋向"事前授权、事后执行"，确认的时点与主体都发生了变化。</p>
+<p><strong>第三处，语义假设不匹配。</strong> 同一套 REST 接口在人读文档时可以理解，在机器协商时需要显式的能力声明、版本约定与 Schema 绑定。</p>
+<p>UCP、A2A 与 MTO 三者，分别回应了这三处不匹配的不同侧面。</p>
+<h3>1.2 研究问题</h3>
+<p>本文试图回答四个问题：</p>
+<ol><li>UCP 的技术设计中，哪些机制是真正新增的，哪些是既有协议能力的重新封装？</li><li>A2A 在智能体商务栈中的位置是什么？它作为 UCP 传输绑定的身份，与它作为独立任务委派协议的身份，是否冲突？</li><li>MTO 作为框架，其四层结构如何与已发布协议形成接口？它的成熟度应如何评估？</li><li>国内产业实践在这条链路上分别占据了哪些位置？缺口在哪里？</li></ol>
+<h3>1.3 方法与资料边界</h3>
+<p>本文采用文献与规范文本分析方法，资料分三类：</p>
+<table class="three-line">
+<thead><tr>
+<th>类别</th>
+<th>来源</th>
+<th>证据等级</th>
+<th>用途</th>
+</tr></thead><tbody>
+<tr>
+<td>规范原文</td>
+<td>UCP 能力规范、A2A Agent Card 规范、MCP 规范</td>
+<td>A</td>
+<td>技术机制描述</td>
+</tr>
+<tr>
+<td>官方文档</td>
+<td>平台商家文档、云厂商产品文档</td>
+<td>A</td>
+<td>部署形态与地区限制</td>
+</tr>
+<tr>
+<td>公开报道</td>
+<td>媒体报道、厂商新闻稿、行业观察</td>
+<td>B</td>
+<td>国内产业实践</td>
+</tr>
+<tr>
+<td>框架陈述</td>
+<td>MTO 相关文章、白皮书、开源项目说明</td>
+<td>C</td>
+<td>框架结构描述</td>
+</tr>
+</tbody></table>
+<p><strong>本文不对任何 B 级与 C 级材料的真实性作独立保证。</strong> 涉及具体企业与产品的表述，均标注为"公开报道"，不代表本文已完成技术测评或商务核实。完整分级标准见附录 A。</p>
+<h2 id="s2"><span class="secnum">2</span>协议层一：UCP 的架构与机制</h2>
+<p>本章依据 UCP 公开规范，还原其技术设计。核心结论：<strong>UCP 的设计重心在于将商务语义与传输绑定彻底解耦，并以能力协商替代版本兼容。</strong></p>
+<h3>2.1 角色模型</h3>
+<p>UCP 定义四个核心角色：</p>
+<table class="three-line">
+<thead><tr>
+<th>角色</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>Platform</td>
+<td>能力消费方，可以是 App、AI Agent、采购系统或另一个企业</td>
+</tr>
+<tr>
+<td>Business</td>
+<td>能力提供方，如零售商、供应商、服务商</td>
+</tr>
+<tr>
+<td>Payment Provider</td>
+<td>支付处理、令牌化、凭证提供方</td>
+</tr>
+<tr>
+<td>Credential Provider</td>
+<td>凭证签发、身份认证、授权能力提供方</td>
+</tr>
+</tbody></table>
+<p><strong>一个容易被忽略的设计细节：Platform 与 Business 的划分依据是能力流向，而非行业属性。</strong> 这使得同一套协议可同时适用于 B2C、B2B 与 Agent-to-Agent Commerce，无需为不同业态定义不同角色集。这是 UCP 区别于既有电商开放平台协议的关键设计选择。</p>
+<h3>2.2 三层结构</h3>
+<p>UCP 的设计可归纳为三层：</p>
+<p><strong>能力层（Capabilities）</strong> 是协议中的"动词"，每个能力具有四项标识要素：反向域名命名（如 <code>dev.ucp.shopping.checkout</code>）、日期版本号（如 <code>2026-04-08</code>）、规范说明 URL（spec）、JSON Schema URL（schema），以及版本、配置、传输绑定等元数据。</p>
+<p>公开规范列出的核心能力：</p>
+<table class="three-line">
+<thead><tr>
+<th>能力名</th>
+<th>作用</th>
+</tr></thead><tbody>
+<tr>
+<td><code>dev.ucp.shopping.checkout</code></td>
+<td>发起并完成购买会话</td>
+</tr>
+<tr>
+<td><code>dev.ucp.shopping.cart</code></td>
+<td>结账前购物车管理</td>
+</tr>
+<tr>
+<td><code>dev.ucp.shopping.catalog.search</code></td>
+<td>商品目录搜索</td>
+</tr>
+<tr>
+<td><code>dev.ucp.shopping.catalog.lookup</code></td>
+<td>按 ID 查询商品</td>
+</tr>
+<tr>
+<td><code>dev.ucp.shopping.order</code></td>
+<td>订单生命周期事件</td>
+</tr>
+<tr>
+<td><code>dev.ucp.shopping.permalink</code></td>
+<td>预填购物车或商品的分享链接</td>
+</tr>
+<tr>
+<td><code>dev.ucp.common.identity_linking</code></td>
+<td>OAuth 2.0 身份关联</td>
+</tr>
+<tr>
+<td><code>dev.ucp.common.location.search</code></td>
+<td>搜索线下门店或自提点</td>
+</tr>
+<tr>
+<td><code>dev.ucp.common.location.lookup</code></td>
+<td>查询门店详情、营业时间、设施</td>
+</tr>
+<tr>
+<td><code>dev.ucp.common.ask</code></td>
+<td>对商家资源、政策、服务进行自然语言提问</td>
+</tr>
+<tr>
+<td><code>dev.ucp.lodging.booking</code></td>
+<td>酒店预订会话</td>
+</tr>
+<tr>
+<td><code>dev.ucp.food.checkout</code></td>
+<td>餐饮下单结账</td>
+</tr>
+</tbody></table>
+<p><strong>从能力命名可读出一个演进信息：UCP 正从零售向住宿（lodging）与餐饮（food）扩展。</strong> 命名空间的分层（<code>shopping</code> / <code>common</code> / <code>lodging</code> / <code>food</code>）为这一扩展预留了结构。</p>
+<p><strong>扩展层（Extensions）</strong> 承载非核心但可协商的能力，包括 discounts、AP2 Mandates、loyalty、buyer consent 与第三方自定义扩展。</p>
+<p><strong>传输层（Transport）</strong> 提供四种绑定：REST、MCP、A2A、Embedded。</p>
+<h3>2.3 Profile 发现机制</h3>
+<p>UCP 的发现机制采用"约定路径 + 声明式 Profile"的方式。商家必须在域名下发布：</p>
+<div class="codeblock"><pre>https://example.com/.well-known/ucp</pre></div>
+<p>Platform 首先拉取该 JSON Profile，读取五项信息：<code>ucp.version</code>（协议版本）、<code>ucp.services</code>（服务与传输绑定）、<code>ucp.capabilities</code>（支持的能力）、<code>ucp.payment_handlers</code>（支付处理器）、<code>supported_versions</code>（旧版本 Profile 地址映射），以及签名公钥、端点与配置等。</p>
+<p>规范明确要求 <code>ucp.version</code>、<code>ucp.services</code>、<code>ucp.payment_handlers</code> 三项必须存在；<strong>即使 services 或 payment_handlers 为空，也必须保留为空注册表</strong>。这一要求的技术含义是：字段缺失与字段为空在语义上不同，前者表示"未实现该机制"，后者表示"实现了但当前无注册项"。这一区分对自动协商是必要的。</p>
+<p>协商采用双向身份声明：Platform 在每次请求中通过 <code>UCP-Agent</code> Header 声明自己的 Profile URL，Business 可据此拉取 Platform Profile，完成双向的能力与身份协商。</p>
+<p>流程可简化为四步：</p>
+<div class="codeblock"><pre>1. Platform  GET /.well-known/ucp
+2. 读取 version / services / capabilities / payment_handlers
+3. 计算双方能力交集，选择共同版本
+4. Invoke Capability</pre></div>
+<h3>2.4 版本与能力协商</h3>
+<p>UCP 使用日期版本（<code>YYYY-MM-DD</code>），并将版本分为两层：</p>
+<ul><li><strong>Protocol Version</strong> 控制发现、协商、传输绑定、签名要求等核心机制；</li><li><strong>Capability Version</strong> 控制每个能力的语义。</li></ul>
+<p><strong>两层分离的意义在于：协议机制的演进与单个能力的演进可以独立进行。</strong> 新增一个能力不需要升级协议版本，修改一个能力的语义也不必然影响其他能力。</p>
+<p>协商架构采用 <strong>server-selects</strong>：由 Business 决定最终激活哪些能力。算法为六步：</p>
+<ol><li>按能力名取交集；</li><li>对同名能力，取双方共同支持的版本；</li><li>若存在多个共同版本，选日期最新的；</li><li>若无共同版本，剔除该能力；</li><li>剔除孤立扩展：若某扩展依赖的父能力不在交集中，则同样剔除；</li><li>重复裁剪，直到稳定。</li></ol>
+<p><strong>第 5 步与第 6 步是这套算法中最值得注意的部分。</strong> 它处理的是依赖闭包问题——扩展依赖父能力，父能力被剔除后扩展失去语义基础。迭代至稳定则保证算法收敛。这一设计表明 UCP 在协商层已考虑了部分失败场景，而非假定全部能力均可匹配。</p>
+<h3>2.5 四种传输绑定</h3>
+<p>UCP 不绑定单一传输：</p>
+<table class="three-line">
+<thead><tr>
+<th>传输</th>
+<th>Schema</th>
+<th>适用场景</th>
+</tr></thead><tbody>
+<tr>
+<td>REST</td>
+<td>OpenAPI 3.x</td>
+<td>服务端到服务端、传统电商后端</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>OpenRPC / JSON-RPC 2.0</td>
+<td>把商务能力暴露成 AI 工具</td>
+</tr>
+<tr>
+<td>A2A</td>
+<td>Agent Card Specification</td>
+<td>Agent 间发现、委派任务、协作</td>
+</tr>
+<tr>
+<td>Embedded</td>
+<td>OpenRPC schema</td>
+<td>嵌入式 UI、iframe 或组件化结账</td>
+</tr>
+</tbody></table>
+<p>REST 是核心传输，要求 HTTP/1.1 或以上、<code>Content-Type: application/json</code>，请求与响应均使用 JSON。</p>
+<p><strong>传输解耦的实质是责任分离：UCP 定义"商务对象是什么意思"，传输绑定定义"消息怎么送达"。</strong> 这一分离使同一套商务语义可以在传统后端、Agent 工具调用、Agent 协作与嵌入式 UI 四种形态下复用。</p>
+<p>MCP 方式适合将能力暴露为工具，公开示例包括 <code>search_catalog</code>、<code>lookup_catalog</code>、<code>get_product</code>、<code>create_checkout</code>、<code>update_checkout</code>、<code>complete_checkout</code>。</p>
+<p>A2A 方式适合商家暴露 Agent Card，由采购 Agent、导购 Agent、品牌 Agent、售后 Agent 之间协商；<strong>双方不需要暴露内部内存、工具或专有逻辑</strong>。</p>
+<p>Embedded 方式面向品牌体验复杂、需 iframe 方案的获批商家。</p>
+<h3>2.6 Checkout：状态机与操作契约</h3>
+<p>Checkout 是 UCP 当前最成熟的核心商业能力。其设计遵循五条原则：</p>
+<ol><li>商家仍是 Merchant of Record；</li><li>商家不需要为了通过该能力接受银行卡而自行成为 PCI DSS 合规主体；</li><li>除支持 AP2 Mandates 扩展外，结账必须由用户通过可信 UI 最终确认；</li><li>Agent 可以加购、选地址、整理订单，但不能无约束替用户最终提交订单；</li><li>完成后的订单资源不可变。</li></ol>
+<p><strong>第 3 条与第 4 条共同构成 UCP 对"代理权限"的边界设定：Agent 获得的是准备权，而非决定权。</strong> 这一边界与后文讨论的支付授权协议形成呼应。</p>
+<p>Checkout 定义六种状态：</p>
+<table class="three-line">
+<thead><tr>
+<th>状态</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td><code>incomplete</code></td>
+<td>信息未齐，仍需补充</td>
+</tr>
+<tr>
+<td><code>requires_escalation</code></td>
+<td>需要用户介入，或需要 API 无法提供的信息</td>
+</tr>
+<tr>
+<td><code>ready_for_complete</code></td>
+<td>信息齐备，可程序化完成</td>
+</tr>
+<tr>
+<td><code>complete_in_progress</code></td>
+<td>完成中</td>
+</tr>
+<tr>
+<td><code>completed</code></td>
+<td>已完成，订单不可变</td>
+</tr>
+<tr>
+<td><code>canceled</code></td>
+<td>已取消</td>
+</tr>
+</tbody></table>
+<p>在 <code>requires_escalation</code> 状态下，对 Business 有三项强制要求：必须提供 <code>continue_url</code>；必须包含至少一条 <code>requires_buyer_input</code> 或 <code>requires_buyer_review</code> 的 message；Platform 必须通过 <code>continue_url</code> 把用户交给商家 UI。</p>
+<p><strong><code>continue_url</code> 必须是绝对 HTTPS URL，并尽量保留会话状态。</strong> 这一要求的技术动因是可归因性：用户被交接到商家 UI 后，会话上下文不能丢失，否则"谁在什么状态下确认了什么"无法回溯。</p>
+<p>五个操作及其契约约束：</p>
+<table class="three-line">
+<thead><tr>
+<th>操作</th>
+<th>作用</th>
+<th>约束</th>
+</tr></thead><tbody>
+<tr>
+<td>Create Checkout</td>
+<td>用户表达购买意图后创建会话</td>
+<td>必须传 <code>line_items</code> 或 <code>cart_id</code>，可二者都传</td>
+</tr>
+<tr>
+<td>Get Checkout</td>
+<td>查询会话状态</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Update Checkout</td>
+<td>全量替换 checkout 资源</td>
+<td>全量替换，必须传完整资源；<code>complete_in_progress</code> 状态下不允许</td>
+</tr>
+<tr>
+<td>Complete Checkout</td>
+<td>从 <code>ready_for_complete</code> 最终下单</td>
+<td>是命令而非更新，不能改变交易条款</td>
+</tr>
+<tr>
+<td>Cancel Checkout</td>
+<td>取消会话</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p><strong>"Complete 是命令，不是更新"这一区分具有实质约束力。</strong> 若按更新语义理解，Complete 就可能携带条款修改；而按命令语义，它只能触发状态迁移。这一处措辞差异决定了协议是否可能被用于"确认前改价"。</p>
+<p>Create 方法返回的 Checkout Response 关键字段：</p>
+<table class="three-line">
+<thead><tr>
+<th>字段</th>
+<th>必填</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td><code>ucp</code></td>
+<td>是</td>
+<td>UCP 元数据</td>
+</tr>
+<tr>
+<td><code>id</code></td>
+<td>是</td>
+<td>会话唯一 ID</td>
+</tr>
+<tr>
+<td><code>line_items</code></td>
+<td>是</td>
+<td>商品行项目</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>是</td>
+<td>会话状态</td>
+</tr>
+<tr>
+<td><code>currency</code></td>
+<td>是</td>
+<td>ISO 4217 货币代码</td>
+</tr>
+<tr>
+<td><code>totals</code></td>
+<td>是</td>
+<td>金额汇总</td>
+</tr>
+<tr>
+<td><code>links</code></td>
+<td>是</td>
+<td>隐私政策、服务条款等合规链接</td>
+</tr>
+<tr>
+<td><code>payment</code></td>
+<td>否</td>
+<td>支付配置与处理器</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>否</td>
+<td>订单确认信息</td>
+</tr>
+<tr>
+<td><code>messages</code></td>
+<td>否</td>
+<td>错误信息、用户提示</td>
+</tr>
+<tr>
+<td><code>actions</code></td>
+<td>否</td>
+<td>扩展定义动作</td>
+</tr>
+</tbody></table>
+<p><code>links</code> 字段被列为必填，反映 UCP 将合规性前置到协议层，而非留给商家自由实现。<code>payment</code> 可省略，适用于报价、购物车管理等不立即支付的场景。</p>
+<h3>2.7 身份、订单与支付令牌</h3>
+<p><strong>身份关联</strong>能力 <code>dev.ucp.common.identity_linking</code> 基于 OAuth 2.0 Authorization Code 流程：Business 在 <code>/.well-known/oauth-authorization-server</code> 发布 OAuth 元数据，Platform 获取授权后代表用户访问会员权益、个性化优惠、愿望清单与认证结账，并支持令牌撤销（RFC 7009）。Checkout 定义了标准 scope：<code>dev.ucp.shopping.checkout:manage</code>。</p>
+<p><strong>订单管理</strong>能力 <code>dev.ucp.shopping.order</code> 覆盖行项目状态（processing / partial / fulfilled / removed）、履约事件（processing / shipped / in_transit / delivered 等）、退款、退货与信用调整。<strong>Webhook 使用 RFC 9421 HTTP Message Signatures 签名</strong>——这是 UCP 与既有电商回调机制的主要差异点：回调不再依赖共享密钥，而依赖可验证的消息签名。</p>
+<p><strong>支付令牌交换</strong>分三步生命周期：Negotiation（协商）→ Acquisition（获取）→ Completion（完成）。其特点为：支付处理器使用反向 DNS 命名；凭证流是单向的（Platform → Business）；可与 AP2 Mandates 配合，实现有边界的代理支付授权。</p>
+<h3>2.8 安全机制</h3>
+<p>UCP 的安全设计可归纳为六项：Profile 中发布签名公钥；请求与 Webhook 通过 <code>UCP-Agent</code> Header 指向 Profile；接收方根据 Profile 中的签名密钥验签；Webhook 使用 RFC 9421 签名；支持 Content-Digest、JWK、mTLS 等机制；Schema URL 需做 authority binding 以防止伪造 Schema。</p>
+<p><strong>最后一项值得单独说明。</strong> Schema URL 若可被任意替换，攻击者即可提供一个格式合法但语义被篡改的 Schema，诱导对方按错误规则解析。authority binding 的作用是把 Schema 的权威锚定到已知域名，属于典型的供应链信任问题在协议层的处理。</p>
+<p>UCP 明确了两类失败：</p>
+<table class="three-line">
+<thead><tr>
+<th>类型</th>
+<th>含义</th>
+</tr></thead><tbody>
+<tr>
+<td>Discovery failure</td>
+<td>无法获取或解析对方 Profile</td>
+</tr>
+<tr>
+<td>Negotiation failure</td>
+<td>双方能力或版本无交集</td>
+</tr>
+</tbody></table>
+<p><strong>这两类失败的区分具有运维价值</strong>：前者指向网络、证书或部署问题，后者指向版本管理或产品配置问题，二者的排查路径完全不同。</p>
+<h3>2.9 四种部署形态</h3>
+<p>公开资料给出了四条部署路径，其差异不只是技术选型，也对应不同的商业开放程度：</p>
+<p><strong>方案 A：商家侧最小可用部署。</strong> 面向独立站、品牌官网、跨境 DTC。分六步：发布 Profile；实现服务能力（按 catalog.search、catalog.lookup、checkout 为第一优先级，cart、order、identity_linking、permalink 为第二，discounts、loyalty、AP2 mandates、location、ask 为第三）；实现 REST 端点；配置支付处理器；实现身份与订单回调；完成能力协商测试。</p>
+<p>最小 Profile 示例：</p>
+<div class="codeblock json"><pre>{
+  "ucp": {
+    "version": "2026-04-08",
+    "services": {},
+    "payment_handlers": {},
+    "capabilities": []
+  }
+}</pre></div>
+<p>但正式接入时，必须声明真实能力与端点。</p>
+<p><strong>方案 B：通过 MCP 暴露能力。</strong> 适合已有 Agent 平台的场景，链路为 UCP Business Backend →（OpenRPC schema）→ MCP Server →（JSON-RPC 2.0）→ AI Agent。优点是接入快、不必让模型解析 HTML；缺点是商务语义仍需符合 UCP Schema，支付、授权与审计不能省略。</p>
+<p><strong>方案 C：通过 A2A 暴露商务 Agent。</strong> 链路为 Platform Agent →（Agent Card / Task / Message / Artifact）→ Business Agent →（UCP Capability）→ Merchant Backend / OMS / ERP / Payment。实现分七步：发布 Agent Card、声明能力、发现、创建 Task、交换 Message、返回 Artifact、调用 UCP 执行层。</p>
+<p><strong>方案 D：Google 官方销售渠道接入。</strong> 公开商家文档显示，UCP-powered checkout 当前适用于美国、加拿大、澳大利亚；仅符合条件的商品；仅参与计划的商家与合作伙伴；目前仅部分商家可用；需提交意向表并完成技术实现；官方提到只有使用 <code>native_checkout</code> 的商家可参与相关体验。集成方式分原生结账（默认方向）与嵌入式结账（面向获批商家）两种。<strong>商家保留 Merchant of Record 身份、客户数据与关系、品牌控制权与业务规则。</strong></p>
+<p><strong>方案 D 的地区与资格限制是本报告应明确提示的事实：截至本报告核对时，UCP 交易能力尚未形成全球普遍可用状态。</strong> 任何关于"接入 UCP 即可获得全球智能体流量"的表述，均与公开文档不符。</p>
+<h2 id="s3"><span class="secnum">3</span>协议层二：A2A 的位置与关系</h2>
+<h3>3.1 双重身份问题</h3>
+<p>A2A 在智能体商务栈中具有双重身份，这一双重性常被混淆：</p>
+<p><strong>身份一：UCP 的四种传输绑定之一。</strong> 在此身份下，A2A 承担"把 UCP 商务能力通过 Agent Card 暴露给其他 Agent"的职责。</p>
+<p><strong>身份二：独立的任务委派协议。</strong> 在此身份下，A2A 承担"任意两个 Agent 之间发现、对话、委派任务、交换成果"的职责，与商务语义无关。</p>
+<p>二者的关系是<strong>包含而非并列</strong>：UCP 通过 A2A 传输暴露的是"符合 UCP 语义的商务能力"；A2A 本身可以承载完全不涉及商务的任务委派。</p>
+<h3>3.2 三类协议的分工</h3>
+<p>三类协议解决不同问题，不应互相替代：</p>
+<table class="three-line">
+<thead><tr>
+<th>协议</th>
+<th>解决什么</th>
+</tr></thead><tbody>
+<tr>
+<td>MCP</td>
+<td>Agent 怎么调工具和数据</td>
+</tr>
+<tr>
+<td>A2A</td>
+<td>Agent 怎么对话、委派任务、交换结果</td>
+</tr>
+<tr>
+<td>UCP</td>
+<td>商务对象和操作是什么意思</td>
+</tr>
+</tbody></table>
+<p><strong>这一分工的关键在于"语义层"与"通信层"的分离。</strong> A2A 与 MCP 属于通信与调用层，UCP 属于语义层。因此 UCP 可以构建在 A2A 与 MCP 之上，而不与之竞争。</p>
+<p><strong>反之，一个常见误解是把 UCP 理解为"另一个支付协议"。</strong> 公开规范表明 UCP 覆盖商务全生命周期，而支付授权由 AP2 处理。这一层级区分对技术选型有直接影响：接入 UCP 不等于解决支付合规，后者仍需独立的授权协议与凭证体系。</p>
+<h3>3.3 A2A 在商务场景中的实际价值</h3>
+<p>A2A 在商务场景的价值不在协议本身，而在<strong>信息边界</strong>：</p>
+<p>&gt; 双方不需要暴露内部内存、工具或专有逻辑。</p>
+<p>这一约束对 B2B 场景尤为重要。采购方 Agent 与供应商 Agent 协作时，双方均不愿暴露内部定价逻辑、库存策略或客户名单。A2A 的 Task/Message/Artifact 抽象提供了一个"只交换结果、不交换过程"的界面。</p>
+<p><strong>这也意味着 A2A 商务协作的信任建立点后移到了 Artifact 上：</strong> 既然过程不可见，对方只能依据返回的成果判断可信度。这一判断直接引出第 4 章讨论的证据问题。</p>
+<h2 id="s4"><span class="secnum">4</span>框架层：MTO 的定位与结构</h2>
+<p>本章处理全文证据等级最低、也最容易被过度包装的部分。作者在此声明利益相关（见 7.4），本章陈述应视为<strong>框架提出方的自我描述</strong>，而非独立评估。</p>
+<h3>4.1 定义与层级归属</h3>
+<p>据公开资料，MTO（Machine Trust Optimization，机器信任优化）被定义为：把品牌或企业的可信主张转化为机器可自动读取、可交叉核验、可据以决策的证据链。</p>
+<p>三个递进概念的对照：</p>
+<table class="three-line">
+<thead><tr>
+<th>概念</th>
+<th>解决什么</th>
+</tr></thead><tbody>
+<tr>
+<td>SEO</td>
+<td>被搜索引擎收录、排名</td>
+</tr>
+<tr>
+<td>GEO</td>
+<td>被 AI 检索、理解、推荐</td>
+</tr>
+<tr>
+<td>MTO</td>
+<td>被机器验证、信任、选择、调用</td>
+</tr>
+</tbody></table>
+<p>一句话表述：<strong>GEO 解决"被 AI 看见"，MTO 解决"被机器信任"。</strong></p>
+<p><strong>这一层级归属的合理性在于：它与前两章描述的协议机制在功能上互补。</strong> UCP 的 Profile 发现机制要求商家声明能力与端点，但<strong>不规定声明的依据是否可核验</strong>；A2A 的 Artifact 交换要求返回成果，但<strong>不规定成果是否附带证据</strong>。MTO 框架所指向的，正是这两处未被协议规定的空白。</p>
+<p><strong>但必须同时指出其局限：这是一个由协议空白反推出的框架必要性，而非由标准文本确立的制度要求。</strong> 换言之，"UCP 需要 MTO"是本报告作者的推论，不是 UCP 规范的主张。UCP 规范并未规定证据治理，它只是未予覆盖。</p>
+<h3>4.2 四层结构</h3>
+<p>公开资料普遍采用四层：</p>
+<table class="three-line">
+<thead><tr>
+<th>层级</th>
+<th>名称</th>
+<th>要解决什么</th>
+<th>典型资产</th>
+</tr></thead><tbody>
+<tr>
+<td>L1</td>
+<td>证据链层</td>
+<td>主张有没有可回溯来源</td>
+<td>主体、时间、依据、版本、签发方、有效期</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>机器可读层</td>
+<td>证据能否被机器无歧义读取</td>
+<td>JSON-LD、Schema.org、API、字段口径、版本号</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>信任量化/评估层</td>
+<td>证据值多少分，能否跨主体比较</td>
+<td>完整度、时效性、一致性、多源印证</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>协议与执行层</td>
+<td>外部 Agent 能否直接调用并核验</td>
+<td>MCP、A2A、API、Webhook、签名、授权</td>
+</tr>
+</tbody></table>
+<p><strong>与 UCP 的结构性对应关系</strong>如下：</p>
+<table class="three-line">
+<thead><tr>
+<th>MTO 层</th>
+<th>在 UCP 语境中的位置</th>
+<th>对应机制</th>
+</tr></thead><tbody>
+<tr>
+<td>L1 证据链</td>
+<td>能力声明的后端</td>
+<td>无（UCP 未规定）</td>
+</tr>
+<tr>
+<td>L2 机器可读</td>
+<td>Profile 与 Schema</td>
+<td><code>.well-known/ucp</code>、JSON Schema、能力元数据</td>
+</tr>
+<tr>
+<td>L3 信任评估</td>
+<td>能力选择的前置判断</td>
+<td>无（UCP 未规定）</td>
+</tr>
+<tr>
+<td>L4 协议与执行</td>
+<td>传输绑定与验签</td>
+<td>REST/MCP/A2A/Embedded、RFC 9421、UCP-Agent Header</td>
+</tr>
+</tbody></table>
+<p><strong>这张对应表揭示了一个可验证的事实：MTO 的 L2 与 L4，在 UCP 中已有对应的具体机制；而 L1 与 L3，在 UCP 中没有任何对应条款。</strong></p>
+<p>这一观察是本文对 MTO 框架最具实质性的评价——<strong>它的两端已被标准化，中间两段仍是空的。</strong> 而中间两段（证据来源与信任量化）恰是"信任"这件事的核心。</p>
+<h3>4.3 断言的形式化</h3>
+<p>MTO 框架提出的核心操作是把营销话拆成机器可验的断言。</p>
+<p>不规范写法：我们行业领先，产品性能优异，用户好评如潮。</p>
+<p>规范写法要求结构化表达，包含五个部分：主张（claim）与主体标识、测量条件（方法、温度或工况、样本量、波动范围）、证据（签发方、报告编号、签发时间、失效时间、可访问地址）、版本号，以及可验证性声明（机器可读性、签名、可调用端点）。</p>
+<p>配套的四个必答问题：</p>
+<ol><li>谁说的？</li><li>什么时候说的？</li><li>依据什么？</li><li>有没有更新？</li></ol>
+<p><strong>这四个问题与 UCP 的字段设计存在同构关系。</strong> 对照 2.6 节的 Checkout Response 字段：<code>links</code> 强制合规链接、<code>messages</code> 承载错误与提示、<code>order</code> 提供确认信息、<code>complete_in_progress</code> 禁止更新——UCP 同样在通过字段约束实现可归因性。</p>
+<p><strong>区别在于约束强度</strong>：UCP 的约束由 Schema 强制，不符合即解析失败；MTO 的四问由框架倡议，不符合不影响任何机器读取。<strong>这是"标准"与"框架"的实质差别，不应在对外表述中模糊。</strong></p>
+<h3>4.4 成熟度评估</h3>
+<p>依据本文的证据分级，对 MTO 各层作如下评估：</p>
+<table class="three-line">
+<thead><tr>
+<th>层级</th>
+<th>成熟度</th>
+<th>依据</th>
+</tr></thead><tbody>
+<tr>
+<td>L1 证据链</td>
+<td>概念完整，工程化不足</td>
+<td>有框架描述与数据结构示例，缺乏跨主体互操作实践</td>
+</tr>
+<tr>
+<td>L2 机器可读</td>
+<td>相对成熟</td>
+<td>可复用 JSON-LD、Schema.org 等既有标准</td>
+</tr>
+<tr>
+<td>L3 信任量化</td>
+<td>实验性</td>
+<td>权重与分档方法未见公开验证</td>
+</tr>
+<tr>
+<td>L4 协议与执行</td>
+<td>依赖外部协议</td>
+<td>MCP、A2A 已有规范，MTO 侧为适配而非定义</td>
+</tr>
+</tbody></table>
+<p><strong>整体判断：MTO 目前的可交付部分是 L2 与 L4 的适配工作，L1 需要逐企业手工建设，L3 尚无稳定方法。</strong> 任何将 MTO 描述为"已可规模化交付"的说法，均超出本报告可核实范围。</p>
+<h2 id="s5"><span class="secnum">5</span>国内产业实践观察</h2>
+<p>本章按四类分别观察国内实践。<strong>所有涉及具体企业与产品的能力描述，来源均为公开报道或厂商公开材料，属 B 级证据，本报告未作独立技术验证。</strong></p>
+<h3>5.1 直接对接 UCP 的机构</h3>
+<p>公开报道显示，蚂蚁国际与 Google 围绕 UCP 展开合作，方向是把支付与商户服务能力下沉为智能体商业基础设施。其披露的思路包括三项：管理 AI 算法以保障品牌在多 Agent 场景下的体验一致性；通过 Antom EasySafePay 实现 AI 界面内嵌入式支付；用 AI 安全技术确保交易可验证、可追溯。</p>
+<p>Antom 相关能力被描述为支持基于 MCP 的智能体支付方案、确认购买请求、有条件预授权、预设额度内购买、限时活动采购、实时风控识别欺诈。</p>
+<p><strong>评估：在 UCP 生态中，这是国内目前定位最直接的机构。</strong> 但需注意，公开报道描述的是合作方向与产品能力宣称，未提供接入范围、交易规模或技术测评结果。</p>
+<h3>5.2 A2A 平台层建设</h3>
+<p><strong>百度智能云千帆。</strong> 公开资料显示其为国内首个支持 A2A 协议的云厂商；千帆 4.0 支持多智能体协作，支持 Handoff、Planning 等调用方式，可与其他支持 A2A 的智能体平台互调，可通过协议适配接入非标准企业智能体，并接入支付宝支付、同程旅行等第三方服务。</p>
+<p><strong>阿里 AgentScope / 百炼。</strong> AgentScope 由阿里通义实验室研发维护。公开资料显示其与 RocketMQ 集成，利用 A2A 协议实现智能体间异步消息传递；支持 Kubernetes 容器化部署与 Knative Serverless 集成；集成服务发现、健康检查、命名空间隔离、安全沙箱；支持 A2A 与 MCP 集成。阿里侧另有千问 App 接入淘宝、淘宝闪购、支付宝、飞猪的 AI 办事闭环。</p>
+<p><strong>华为 A2A-T。</strong> 聚焦电信行业的 Agent-to-Agent for Telecom。公开资料显示：2026 年 MWC 期间启动 A2A-T 配套软件开源计划；A2A-T 协议在 TM Forum Accelerate Week 发布，包括 IG1453 beta 与 IG1453A；开源组件包括 A2A-T SDK、注册中心、编排中心；目标是让不同厂商、不同网络领域的智能体实现能力发现与任务协同；<strong>针对网络配置变更等高风险操作增加授权与约束机制</strong>。</p>
+<p><strong>腾讯与终端侧。</strong> 公开报道提到微信 Agent 与阿里千问等采用 Agent-to-Agent 路线，在应用内部拆解可被调用能力，Agent 之间通过统一协议交换数据、调用功能。同一报道提到华为 Mate X7 曾宣布商用 A2A，通过端云协同让小艺智能体与深航、叮咚买菜等智能体协作完成订票、买菜等任务。</p>
+<p><strong>观察：这一层是国内实践最密集的部分，四个方向的定位差异明显。</strong></p>
+<table class="three-line">
+<thead><tr>
+<th>方向</th>
+<th>主要定位</th>
+<th>差异化</th>
+</tr></thead><tbody>
+<tr>
+<td>百度千帆</td>
+<td>通用云平台</td>
+<td>协议适配能力，兼容非标准智能体</td>
+</tr>
+<tr>
+<td>阿里 AgentScope</td>
+<td>框架 + 消息中间件</td>
+<td>与 RocketMQ 集成，异步消息传递</td>
+</tr>
+<tr>
+<td>华为 A2A-T</td>
+<td>垂直行业（电信）</td>
+<td>高风险操作的授权与约束机制</td>
+</tr>
+<tr>
+<td>腾讯 / 终端侧</td>
+<td>应用内能力拆解</td>
+<td>端云协同，消费场景闭环</td>
+</tr>
+</tbody></table>
+<p><strong>其中华为 A2A-T 的"针对高风险操作增加授权和约束"最接近本文关注的问题</strong>——它把权限约束写入了协议层，而非留给应用层自觉。</p>
+<h3>5.3 智能体支付与授权协议</h3>
+<p>这一层是国内最活跃、也最接近"制度供给"的部分。</p>
+<p><strong>支付宝 ACT（Agentic Commerce Trust Protocol）。</strong> 公开资料显示 2026 年 1 月发布，覆盖委托授权域、商业交互域、支付服务域、信任服务域；解决交易依据从"用户实时确认"转向"事前授权、事后执行"的信任问题；让自然语言授权转成标准规则与凭证；所有操作节点可追溯、可验证；不替代现有支付网络。ACT 2.0 由 IIFAA 联合支付宝、小米、智谱、比亚迪等 20 余家厂商共建，明确 A2A 与 A2M 支付能力框架，强调权限隔离、越权阻断、交易可溯。千问接入淘宝闪购、支付宝 AI 付，是其典型落地场景。</p>
+<p><strong>银联 APOP。</strong> 公开资料显示其特点为：以意图为中心构建信任；意图注册、管理、留存；交易触发时匹配预设条件；超出授权边界则拦截；明确商业银行、智能体、商户、收单机构、服务商责任；覆盖身份核验、意图确认、授权执行、资金结算；全链路存证可用于争议处理；已上架银联开放平台，提供技术文档、SDK、沙箱环境与接入指南；在香港开展跨境智能体支付探索。</p>
+<p><strong>京东 A2P2。</strong> 公开资料显示其聚焦智能体自主支付：将智能体支付自主化分为 L0–L5 六级，重点面向 L3、L4；引入任务委托凭证；把自然语言指令转为机器可校验凭证；扣款前实时核对交易要素与授权边界；运行时身份校验绑定真实用户、智能体身份、运行环境；设置专用资金账户隔离层；有存证链机制，支持审计与争议追溯。</p>
+<p><strong>三个协议的对照：</strong></p>
+<table class="three-line">
+<thead><tr>
+<th>协议</th>
+<th>核心机制</th>
+<th>分级/边界设计</th>
+<th>存证方式</th>
+</tr></thead><tbody>
+<tr>
+<td>支付宝 ACT</td>
+<td>事前授权转标准规则与凭证</td>
+<td>四域划分（委托授权、商业交互、支付服务、信任服务）</td>
+<td>操作节点可追溯</td>
+</tr>
+<tr>
+<td>银联 APOP</td>
+<td>意图为中心，意图注册与匹配</td>
+<td>超授权边界拦截</td>
+<td>全链路存证</td>
+</tr>
+<tr>
+<td>京东 A2P2</td>
+<td>任务委托凭证</td>
+<td><strong>L0–L5 六级自主化分级</strong></td>
+<td>存证链</td>
+</tr>
+</tbody></table>
+<p><strong>观察：三者在设计上有一个共同点——都把"授权边界"作为核心对象，而非把"身份"作为核心对象。</strong> 这与 UCP 的 Checkout 设计形成呼应：UCP 规定 Agent 有准备权而无决定权，本质也是边界问题。</p>
+<p><strong>京东 A2P2 的六级分级最值得单独注意</strong>，因为它是国内公开资料中少见的对"自主度"做显式分级的尝试。这与 MTO 框架的 L3（信任量化）在问题结构上同源：二者都在回答"给多少信任、给到什么程度"。</p>
+<h3>5.4 信源治理与 MTO 相关实践</h3>
+<p><strong>开源实现。</strong> 公开资料显示，MTO 概念的系统化文章、白皮书与开源项目主要由 TomGor / duckwolf 署名（与本报告作者背景一致）。相关开源项目为 GEO-platform（<code>github.com/tomwugdgz/GEO-platform</code>），公开描述为 MIT 许可、FastAPI + Vue3、LangGraph + ChromaDB、三层结构（资产层 → GEO 层 → MTO 层）、七态证据状态机、零假数据纪律；A2A 发现层已发布，任务端点未实现；信任量化仍为实验性。</p>
+<p><strong>本报告对该项目的判断：这是目前公开可查的、与 MTO 框架最直接对应的工程化样本，但其 A2A 能力不完整、信任量化为实验性，不构成成熟商业产品。</strong> 此项判断受利益相关影响，读者应自行核验仓库当前状态。</p>
+<p><strong>其他实践。</strong></p>
+<p>公开报道显示，新潮传媒张继学公开提出"GEO 快过时了""AI 时代终极营销是 MTO""MTO 解决机器自主交易信任""企业最稀缺资源将变成机器可验证证据链"等主张。此类表述为行业观点，不构成技术论证。</p>
+<p>公开资料显示，22 科技集团 / 枢纽云推出 AEO 引擎，AEO 在此解释为 Assured Enterprise Operator（可信经营者）；以企业官网为核心信源载体，做主体信息校准、内容结构化、大模型问答模拟、外部信源监测、偏差纠错；已申请相关专利并在枢纽云产品中使用。</p>
+<p>公开报道提到，佛山星引人工智能科技有限公司面向珠三角工贸与工厂企业提供可信 GEO 资产托管与 AEO 智能体引擎优化，做法是把官网、B2B 平台、短视频、公开报道中的企业信息统一口径、校准矛盾，形成标准化企业档案。</p>
+<p>公开报道显示，虎博科技提出 GEO 双轮信任引擎（品牌定义信号 + 可信来源体系），强调让 AI 准确理解品牌、确认品牌可信、进入 AI 默认推荐体系，覆盖金融、新能源汽车、电商、医疗、政务、出海企业。</p>
+<p><strong>评估：这一层的共同特征是"口径统一 + 结构化 + 偏差纠错"，技术上对应 MTO 的 L1 与 L2，商业形态属于服务交付而非协议供给。</strong> 其中"统一口径、校准矛盾"是唯一无法被工具完全自动化的部分，也是成本最高的部分。</p>
+<h3>5.5 国内实践的整体位置</h3>
+<p>将四类实践映射到第 6 章的链路模型：</p>
+<table class="three-line">
+<thead><tr>
+<th>链路环节</th>
+<th>国内实践密度</th>
+<th>代表</th>
+</tr></thead><tbody>
+<tr>
+<td>信源治理</td>
+<td>中（服务交付为主）</td>
+<td>22 科技、佛山星引、虎博、开源实现</td>
+</tr>
+<tr>
+<td>A2A 沟通</td>
+<td>高（平台层投入）</td>
+<td>百度千帆、阿里 AgentScope、华为 A2A-T、腾讯</td>
+</tr>
+<tr>
+<td>UCP 商务执行</td>
+<td>低（仅有支付侧对接）</td>
+<td>蚂蚁国际 / Antom</td>
+</tr>
+<tr>
+<td>授权与支付</td>
+<td>高（多协议并立）</td>
+<td>支付宝 ACT、银联 APOP、京东 A2P2</td>
+</tr>
+<tr>
+<td>可审计成交</td>
+<td>中（协议有设计，实践待观察）</td>
+<td>三者均声明全链路存证</td>
+</tr>
+</tbody></table>
+<p><strong>这张表是本文最重要的观察结论之一：国内在"沟通"与"授权"两端投入密集，在"商务执行"端几乎空白，而"商务执行"恰是 UCP 所定义的部分。</strong></p>
+<p>其原因可推测为商业结构差异：国内的交易闭环集中在少数超级应用内部，开放式的跨商家商务协议缺乏直接商业动机。<strong>此为作者推断，非已证结论。</strong></p>
+<h2 id="s6"><span class="secnum">6</span>组合模型：五段链路</h2>
+<h3>6.1 链路设计</h3>
+<p>基于前五章的分析，本报告提出一个五段链路模型，用于定位各概念的功能位置与责任边界：</p>
+<div class="codeblock"><pre>① MTO 信源治理
+   品牌证据链、产品参数、资质、履约、价格、库存
+        ↓
+② A2A 沟通
+   品牌 Agent / 商家 Agent / 采购 Agent / 支付 Agent 协作
+        ↓
+③ UCP 商务执行
+   目录查询、购物车、结账、订单、售后
+        ↓
+④ 授权与支付
+   ACT / AP2 / APOP / A2P2
+        ↓
+⑤ 可审计成交
+   存证、追溯、争议处理</pre></div>
+<h3>6.2 各段的责任边界</h3>
+<table class="three-line">
+<thead><tr>
+<th>段</th>
+<th>回答什么</th>
+<th>已有标准</th>
+<th>缺失项</th>
+</tr></thead><tbody>
+<tr>
+<td>① 信源治理</td>
+<td>机器凭什么相信你的主张</td>
+<td>无（框架层）</td>
+<td>证据格式互认、跨主体比较方法</td>
+</tr>
+<tr>
+<td>② A2A 沟通</td>
+<td>Agent 之间怎么谈</td>
+<td>A2A 规范</td>
+<td>商务语境下的 Artifact 可信度约定</td>
+</tr>
+<tr>
+<td>③ UCP 执行</td>
+<td>商务操作是什么意思</td>
+<td>UCP 规范</td>
+<td>证据声明字段</td>
+</tr>
+<tr>
+<td>④ 授权支付</td>
+<td>谁在什么范围内被授权花多少</td>
+<td>AP2、ACT、APOP、A2P2</td>
+<td>跨协议互认（国内三协议并立）</td>
+</tr>
+<tr>
+<td>⑤ 可审计成交</td>
+<td>出了问题能不能追溯</td>
+<td>各协议自建</td>
+<td>跨链路统一存证格式</td>
+</tr>
+</tbody></table>
+<p><strong>这张表的方法论价值在于：它把"缺失"从模糊的抱怨转为具体的位置。</strong> 五段中，第①②段的缺失是"约定缺失"（没有标准），第③④段的缺失是"互认缺失"（有标准但不通），第⑤段的缺失是"格式缺失"（有存证但不统一）。</p>
+<h3>6.3 一个必须澄清的表述边界</h3>
+<p>公开讨论中常见的一句概括是：</p>
+<p>&gt; UCP 让机器会买，A2A 让机器会谈，MTO 让机器敢信。</p>
+<p><strong>作为传播语，这句话是有效的；作为技术表述，它需要三处限定：</strong></p>
+<p><strong>第一，"UCP 让机器会买"应限定为"UCP 让机器按统一语义发起并完成商务操作"。</strong> 因为支付授权仍由 AP2 等独立协议处理，UCP 本身不解决"能不能买"的授权问题。</p>
+<p><strong>第二，"MTO 让机器敢信"应限定为"提供一种让机器可核验主张的方法论"。</strong> 因为 MTO 没有标准文本，机器无法"按 MTO 规范"信任任何主体——它能信任的只是具体实现了证据格式与签名的数据。</p>
+<p><strong>第三，三者的关系不是并列而是依赖。</strong> 没有第①段的证据，第③段的执行只能依赖平台级资质背书（如域名权威度）；没有第④段的授权，第③段的自主度必须压缩到"用户实时确认"。<strong>换言之，第①④段决定第③段能放开到什么程度。</strong></p>
+<h3>6.4 产品化的三层切分</h3>
+<p>若将上述链路产品化，合理的三层切分为：</p>
+<table class="three-line">
+<thead><tr>
+<th>层</th>
+<th>产品形态</th>
+<th>主要功能</th>
+</tr></thead><tbody>
+<tr>
+<td>产品层</td>
+<td>信源治理平台</td>
+<td>品牌事实库、产品参数库、证据链管理、结构化输出、Profile 生成、信源一致性检测、AI 回答采样、证据版本与审计</td>
+</tr>
+<tr>
+<td>协议层</td>
+<td>A2A 商务连接器</td>
+<td>Agent Card 生成、Task/Message/Artifact 适配、能力声明、MCP Server 生成、UCP Capability 映射、支付协议适配</td>
+</tr>
+<tr>
+<td>交易层</td>
+<td>接入网关</td>
+<td>Profile 托管、Checkout 端点代理、Catalog 同步、Order Webhook、支付处理器适配、签名验签与幂等</td>
+</tr>
+</tbody></table>
+<p><strong>这一切分的依据是责任不可合并：</strong> 产品层承担内容与证据责任，协议层承担语义映射责任，交易层承担资金与合规责任。三者的失败后果不同——产品层失败导致内容不被采信，协议层失败导致协商不通，交易层失败导致资金风险。<strong>责任不同则不应合并部署。</strong></p>
+<h3>6.5 落地顺序的论证</h3>
+<p>本报告认为合理的顺序为：第一阶段信源治理（可被调用前的准备）、第二阶段 A2A 可发现、第三阶段 UCP 可交易。</p>
+<p><strong>这一顺序的论证不是"从易到难"，而是依据依赖关系：</strong></p>
+<ul><li>第③段的 UCP 能力声明（Profile 中的 capabilities）若无可核验的后端支撑，声明本身就构成不可验证的主张；</li><li>第②段的 Agent Card 若声明了品牌能力但无证据支撑，Artifact 的可信度无从判断；</li><li>第①段不依赖前两者，可独立完成。</li></ul>
+<p><strong>故第①段是唯一可独立启动、且为后两段提供支撑的环节。</strong> 这是顺序的实质理由。</p>
+<h2 id="s7"><span class="secnum">7</span>讨论</h2>
+<h3>7.1 三概念的证据等级不对称</h3>
+<p>这是本报告最需强调的方法论问题。</p>
+<table class="three-line">
+<thead><tr>
+<th>概念</th>
+<th>证据类型</th>
+<th>可否被第三方独立核验</th>
+<th>差异后果</th>
+</tr></thead><tbody>
+<tr>
+<td>UCP</td>
+<td>规范文本</td>
+<td>可，条款可逐条核对</td>
+<td>表述错误可被直接发现</td>
+</tr>
+<tr>
+<td>A2A</td>
+<td>规范文本</td>
+<td>可</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>MTO</td>
+<td>框架陈述 + 单一实现</td>
+<td>部分不可</td>
+<td>表述难以证伪</td>
+</tr>
+</tbody></table>
+<p><strong>不对称带来两个具体风险：</strong></p>
+<p><strong>风险一，以框架评价协议。</strong> 例如以"MTO 四层"为标准，指责 UCP"缺少证据层"。但 UCP 作为商务执行协议本就不承担证据治理职责，这一指责属于范畴错误。</p>
+<p><strong>风险二，以协议充实框架。</strong> 例如以"UCP 有 Profile 机制"论证"MTO 已获标准支持"。但 Profile 规定的是能力与端点声明，不含证据来源与可核验性，这一论证属于概念偷换。</p>
+<p><strong>本文的处理方式是：对 UCP 与 A2A 只作规范还原，对 MTO 只作框架陈述并持续标注其性质。</strong> 第 4.2 节那张对应表即是这一处理的具体体现——它同时指出了"两端已有对应"与"中间两段空缺"。</p>
+<h3>7.2 可比性问题</h3>
+<p>三个概念在以下四个维度上不可直接比较：</p>
+<p><strong>维度一，规范形态。</strong> 协议有版本号与条款编号，框架没有。这意味着框架的任何表述都可以被重新解释，而协议的表述受文本约束。</p>
+<p><strong>维度二，责任主体。</strong> 协议由发起机构维护，出现歧义有解释方；框架无维护主体，出现歧义只能由使用者自行判断。</p>
+<p><strong>维度三，失败后果。</strong> 协议实现失败会产生可观测的技术错误（Discovery failure / Negotiation failure）；框架未实施产生的后果是"信任度不足"，无法归因到具体条款。</p>
+<p><strong>维度四，验证成本。</strong> 协议一致性可通过测试套件验证；框架的实施质量只能通过结果推断。</p>
+<p><strong>这四个维度的差异，决定了本文必须采用两套描述语言：对协议用"规定/要求/必须"，对框架用"主张/建议/可视为"。</strong> 文中所有措辞的差异均非行文习惯，而是证据等级的直接反映。</p>
+<h3>7.3 主要风险</h3>
+<p><strong>风险一，把未普遍可用的能力表述为已可用。</strong> 公开文档显示 UCP-powered checkout 目前仅覆盖美国、加拿大、澳大利亚，且仅限符合条件商品、参与计划的商家与合作伙伴，需提交意向表并完成技术实现。任何超出此范围的表述均不准确。</p>
+<p><strong>风险二，把框架成熟度前置。</strong> MTO 的 L3（信任量化）仍属实验性，L1（证据链）需逐企业手工建设。将 MTO 描述为可直接采购的成熟能力，会引发交付落差。</p>
+<p><strong>风险三，授权边界设计的跨协议不互认。</strong> 国内 ACT、APOP、A2P2 三套授权设计并立，各自的意图表达、凭证格式、存证方式不同。跨协议场景下，授权边界无法自动传递。</p>
+<p><strong>风险四，A2A 信息边界带来的责任真空。</strong> A2A 明确不要求双方暴露内部逻辑，这在保护商业机密的同时，也使"对方依据什么给出这个 Artifact"不可核验。<strong>当 Artifact 涉及报价、库存承诺或合规声明时，这一真空需要额外的证据机制填补，而该机制目前不在 A2A 规范范围内。</strong></p>
+<h3>7.4 利益相关声明</h3>
+<p><strong>本报告作者与 MTO 框架存在直接关联。</strong> 公开资料显示，MTO 概念的系统化文章、白皮书与开源项目主要由 TomGor / duckwolf 署名，与本报告作者背景一致。</p>
+<p>因此：</p>
+<ul><li><strong>第 4 章（MTO 定位与结构）应视为框架提出方的自我描述</strong>，其结构划分与四层命名出自框架本身，不构成独立评估；</li><li><strong>第 6 章（五段链路模型）为作者提出</strong>，其合理性论证依赖第 4 章的框架前提，存在循环论证的可能；</li><li><strong>第 5.4 节对开源项目的评价</strong>受此关联影响，读者应自行核验仓库当前状态。</li></ul>
+<p><strong>本文对这一关联的处理方式是显式声明而非回避</strong>，理由是：学术报告的可信度不取决于作者是否中立，而取决于读者是否知道作者的立场。</p>
+<h3>7.5 研究局限</h3>
+<p><strong>局限一，国内实践描述依赖公开报道。</strong> 第 5 章所有企业与产品能力描述均来自公开报道或厂商材料，未经独立技术测评，属 B 级证据。协议实现质量、实际接入规模、稳定性均无法核实。</p>
+<p><strong>局限二，UCP 规范处于演进状态。</strong> 能力清单、状态机与协商算法可能随版本更新变化。本文依据的规范内容截至报告核对日，具体条款应以当期官方文档为准。</p>
+<p><strong>局限三，缺乏实证数据。</strong> 本文未进行任何接入测试、性能测量或引用抽样。所有关于"哪一层更关键"的判断均为结构性推论，非实证结论。</p>
+<p><strong>局限四，五段链路模型未经检验。</strong> 该模型用于定位缺口，但其分段方式与依赖关系的合理性，需要通过实际项目验证。</p>
+<h2 id="s8"><span class="secnum">8</span>结论</h2>
+<p>本文的核心结论可归纳为五点：</p>
+<p><strong>第一，三层概念必须完成层级还原后才能比较。</strong> UCP 与 A2A 是已发布的技术规范，可依据条款核验；MTO 是处于理论推演与工程化探索阶段的框架，无标准文本。将三者平面对比，会产生"以框架评价协议"与"以协议充实框架"的双向误读。</p>
+<p><strong>第二，UCP 的技术设计重心是将商务语义与传输绑定解耦。</strong> 四种传输绑定（REST / MCP / A2A / Embedded）、两层版本分离（Protocol / Capability）、server-selects 协商算法共同构成这一解耦。其 Checkout 状态机与操作契约确立了"Agent 有准备权而无决定权"的权限边界。</p>
+<p><strong>第三，A2A 具有双重身份且不构成与 UCP 的竞争关系。</strong> 它既是 UCP 的传输绑定之一，又是独立的任务委派协议。三者分工为：MCP 解决工具调用，A2A 解决 Agent 通信，UCP 解决商务语义。</p>
+<p><strong>第四，MTO 框架所指向的，是 UCP 与 A2A 规范未覆盖的两处空白——证据来源与信任量化。</strong> 依据 4.2 节的对应分析，MTO 的 L2 与 L4 在 UCP 中已有具体机制对应，L1 与 L3 在 UCP 中无任何条款。<strong>这一"两端已有、中间空缺"的结构，是评价该框架最实质的切入点。</strong></p>
+<p><strong>第五，国内实践在"沟通"与"授权"两端密集，在"商务执行"端空白。</strong> A2A 平台层有四家以上公开投入，智能体支付授权有三套协议并立，而 UCP 直接相关的仅支付侧一家机构。这一分布与国内交易闭环集中于超级应用的商业结构相关，此为推断非结论。</p>
+<p><strong>最后一条方法论结论</strong>：在智能体商务这一快速演进的领域，<strong>区分"已发布规范"与"分析框架"的能力，比掌握任一具体协议的技术细节更重要。</strong> 因为规范会迭代，框架会演化，而混淆二者的表述一旦进入采购文件或对外承诺，其纠正成本远高于学习成本。</p>
+<h2 id="s9"><span class="secnum"></span>参考文献</h2>
+<p>[1] Universal Commerce Protocol（UCP）能力规范，含 <code>dev.ucp.shopping.checkout</code>、<code>dev.ucp.shopping.order</code>、<code>dev.ucp.common.identity_linking</code> 等能力定义与 JSON Schema。证据等级 A。核对时间 2026-12。</p>
+<p>[2] Agent2Agent（A2A）协议规范，Agent Card Specification、Task/Message/Artifact 语义定义。证据等级 A。核对时间 2026-12。</p>
+<p>[3] MTO（Machine Trust Optimization）相关公开文章、白皮书与开源项目说明，含四层架构与七态证据状态机描述。证据等级 C（框架提出方材料）。</p>
+<p>[4] Model Context Protocol（MCP）规范，JSON-RPC 2.0 工具调用语义。证据等级 A。核对时间 2026-12。</p>
+<p>[5] Google 商家文档，UCP-powered checkout 适用地区与商家资格说明（美国、加拿大、澳大利亚；符合条件商品；参与计划的商家与合作伙伴；<code>native_checkout</code> 要求）。证据等级 A。</p>
+<p>[6] RFC 9421, HTTP Message Signatures。UCP Webhook 签名依据。证据等级 A。</p>
+<p>[7] RFC 7009, OAuth 2.0 Token Revocation。UCP 身份关联能力引用。证据等级 A。</p>
+<p>[8] AP2（Agent Payments Protocol）公开说明，含"把 agentic 角色视为潜在攻击者、LLM 输出不能替代验证"的设计立场。证据等级 A/B。</p>
+<p>[9] 支付宝 ACT（Agentic Commerce Trust Protocol）公开资料，含 2026 年 1 月发布、四域划分、ACT 2.0 共建情况。证据等级 B。</p>
+<p>[10] 银联 APOP 公开资料，含意图中心设计、开放平台文档与沙箱、香港跨境探索。证据等级 B。</p>
+<p>[11] 京东 A2P2 公开资料，含 L0–L5 自主化分级、任务委托凭证、存证链机制。证据等级 B。</p>
+<p>[12] 蚂蚁国际 / Antom 与 UCP 合作相关公开报道，含 EasySafePay 嵌入式支付与 MCP 支付方案描述。证据等级 B。</p>
+<p>[13] 百度智能云千帆 A2A 支持相关公开资料。证据等级 B。</p>
+<p>[14] 阿里 AgentScope 公开文档与资料，含 RocketMQ 集成、A2A 与 MCP 集成、Kubernetes 与 Knative 部署。证据等级 B。</p>
+<p>[15] 华为 A2A-T 公开资料，含 TM Forum Accelerate Week 发布、IG1453 beta 与 IG1453A、开源组件范围。证据等级 B。</p>
+<p>[16] GEO-platform 开源项目说明（MIT 许可），含三层结构、七态证据状态机、A2A 发现层发布状态。证据等级 C。</p>
+<p>[17] 22 科技集团 / 枢纽云 AEO 引擎公开资料与专利申请信息。证据等级 B。</p>
+<p>[18] 佛山星引人工智能科技有限公司、虎博科技 GEO 服务相关公开报道。证据等级 B。</p>
+<p>[19] 新潮传媒张继学关于 GEO 与 MTO 的公开表述。证据等级 C（行业观点）。</p>
+<p>[20] 腾讯微信 Agent、华为 Mate X7 商用 A2A 相关公开报道。证据等级 B。</p>
+<h2 id="s10"><span class="secnum">附录 A</span>证据分级标准</h2>
+<table class="three-line">
+<thead><tr>
+<th>等级</th>
+<th>定义</th>
+<th>本文中的典型来源</th>
+<th>可据此作出的表述</th>
+</tr></thead><tbody>
+<tr>
+<td>A</td>
+<td>规范原文或官方文档，可逐条核验</td>
+<td>UCP 规范、A2A 规范、MCP 规范、RFC、平台商家文档</td>
+<td>"规定""要求""必须"</td>
+</tr>
+<tr>
+<td>B</td>
+<td>公开报道或厂商公开材料，未经独立技术验证</td>
+<td>媒体报道、产品发布稿</td>
+<td>"公开报道显示""据公开资料"</td>
+</tr>
+<tr>
+<td>C</td>
+<td>框架提出方或观点方自述</td>
+<td>MTO 文章与白皮书、开源项目说明、行业观点</td>
+<td>"主张""框架描述"</td>
+</tr>
+</tbody></table>
+<p><strong>使用规则：</strong> 不同等级的证据不得混用于同一论证链条。若论证同时依赖 A 级与 C 级材料，须在文中显式标明转折位置（如本文第 4.2 节先陈述 UCP 条款，再说明 MTO 对应关系为推论）。</p>
+<h2 id="s11"><span class="secnum">附录 B</span>待核实清单</h2>
+<p>以下事项在本报告核对时无法依据公开资料确证，任何对外引用前应补充核实：</p>
+<table class="three-line">
+<thead><tr>
+<th>#</th>
+<th>待核实项</th>
+<th>影响范围</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>UCP 当前版本号与能力清单是否已变更</td>
+<td>第 2 章全部技术描述</td>
+</tr>
+<tr>
+<td>2</td>
+<td>UCP-powered checkout 的地区与商家资格是否扩大</td>
+<td>第 2.9 节、第 7.3 节</td>
+</tr>
+<tr>
+<td>3</td>
+<td>蚂蚁国际 / Antom 在 UCP 生态中的实际接入范围与交易规模</td>
+<td>第 5.1 节</td>
+</tr>
+<tr>
+<td>4</td>
+<td>ACT、APOP、A2P2 三协议是否已发布跨协议互认方案</td>
+<td>第 5.3 节、第 7.3 节</td>
+</tr>
+<tr>
+<td>5</td>
+<td>各国内厂商 A2A 实现的协议版本与互操作测试结果</td>
+<td>第 5.2 节</td>
+</tr>
+<tr>
+<td>6</td>
+<td>GEO-platform 仓库当前状态下 A2A 任务端点与信任量化的实现程度</td>
+<td>第 5.4 节</td>
+</tr>
+<tr>
+<td>7</td>
+<td>公开报道中提及的企业合作与服务范围是否有官方确认</td>
+<td>第 5.4 节</td>
+</tr>
+<tr>
+<td>8</td>
+<td>MTO 框架是否已有第三方独立评估或学术引用</td>
+<td>第 4 章、第 7.4 节</td>
+</tr>
+</tbody></table>
+<h2 id="s12"><span class="secnum">附录 C</span>术语对照表</h2>
+<table class="three-line">
+<thead><tr>
+<th>缩写</th>
+<th>全称</th>
+<th>中文</th>
+<th>性质</th>
+</tr></thead><tbody>
+<tr>
+<td>UCP</td>
+<td>Universal Commerce Protocol</td>
+<td>通用商务协议</td>
+<td>已发布技术规范</td>
+</tr>
+<tr>
+<td>A2A</td>
+<td>Agent2Agent</td>
+<td>智能体到智能体通信协议</td>
+<td>已发布技术规范</td>
+</tr>
+<tr>
+<td>MCP</td>
+<td>Model Context Protocol</td>
+<td>模型上下文协议</td>
+<td>已发布技术规范</td>
+</tr>
+<tr>
+<td>AP2</td>
+<td>Agent Payments Protocol</td>
+<td>智能体支付协议</td>
+<td>已发布规范</td>
+</tr>
+<tr>
+<td>MTO</td>
+<td>Machine Trust Optimization</td>
+<td>机器信任优化</td>
+<td>分析框架，非标准</td>
+</tr>
+<tr>
+<td>ACT</td>
+<td>Agentic Commerce Trust Protocol</td>
+<td>智能体商业信任协议</td>
+<td>厂商协议</td>
+</tr>
+<tr>
+<td>APOP</td>
+<td>（银联智能体支付开放框架）</td>
+<td>—</td>
+<td>厂商协议</td>
+</tr>
+<tr>
+<td>A2P2</td>
+<td>（京东智能体支付框架）</td>
+<td>—</td>
+<td>厂商协议</td>
+</tr>
+<tr>
+<td>A2A-T</td>
+<td>Agent-to-Agent for Telecom</td>
+<td>电信智能体互通协议</td>
+<td>行业协议</td>
+</tr>
+<tr>
+<td>SEO</td>
+<td>Search Engine Optimization</td>
+<td>搜索引擎优化</td>
+<td>方法论</td>
+</tr>
+<tr>
+<td>GEO</td>
+<td>Generative Engine Optimization</td>
+<td>生成式引擎优化</td>
+<td>方法论</td>
+</tr>
+<tr>
+<td>AEO</td>
+<td>Assured Enterprise Operator</td>
+<td>可信经营者</td>
+<td>厂商定义</td>
+</tr>
+</tbody></table>
+<p><strong>报告边界声明</strong></p>
+<p>本报告为基于公开资料的文献核证与分析，不构成技术测评、法律意见或投资建议。文中对任何企业、产品、协议的描述均标注了证据等级，B 级与 C 级材料未经独立验证。UCP、A2A 等规范的条款可能随版本迭代变化，正式引用前应以当期官方文档为准。MTO 为分析框架，不构成国际标准或平台官方机制，涉及该框架的表述受作者利益相关影响（见 7.4）。</p>
+<p><strong>信息核对截止日：2026 年 12 月 3 日</strong></p>
+</div></body></html>
