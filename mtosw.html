@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>智能体商务统一接口 · 开发者门户</title>
+<meta name="description" content="协议中立的智能体商务统一平台开发者门户：接口契约、采购闭环演示、七态核验、协议适配与接入治理。">
+<style>
+:root{
+  --bg:#0b0f14; --bg-elev:#0f1620; --panel:#151d27; --panel-2:#1b2531;
+  --panel-3:#212d3b; --border:#283647; --border-strong:#3a4a5e;
+  --text:#e6edf3; --text-2:#aebccb; --text-3:#7a8b9e;
+  --accent:#4da3ff; --accent-2:#3fd0c9; --accent-soft:rgba(77,163,255,.12);
+  --accent-2-soft:rgba(63,208,201,.10);
+  --code-bg:#0a1018; --code-border:#1c2937;
+  --verified:#3fb950; --observed:#58a6ff; --estimated:#d29922; --unknown:#8b949e;
+  --missing:#e0813a; --unsupported:#a371f7; --provedzero:#39c5cf;
+  --ev-a:#3fb950; --ev-b:#58a6ff; --ev-c:#d29922;
+  --danger:#f85149; --warn:#d29922; --ok:#3fb950;
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+  --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,"JetBrains Mono",monospace;
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
+  --fs-xs:12px;--fs-sm:13px;--fs-md:14px;--fs-lg:16px;--fs-xl:20px;--fs-2xl:28px;--fs-3xl:38px;
+  --radius:8px;--radius-sm:5px;--sidebar-w:264px;--topbar-h:56px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar-h) + var(--sp-4))}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:var(--fs-md);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:var(--radius-sm)}
+code,pre,.mono{font-family:var(--font-mono)}
+h1,h2,h3,h4{line-height:1.3;margin:0;font-weight:650}
+p{margin:0 0 var(--sp-3)}
+ul{margin:0 0 var(--sp-3);padding-left:1.3em}
+li{margin-bottom:var(--sp-1)}
+.muted{color:var(--text-2)}.dim{color:var(--text-3)}
+.section-sub{color:var(--text-2);margin-top:var(--sp-2);margin-bottom:0}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky;top:0;z-index:50;height:var(--topbar-h);display:flex;align-items:center;gap:var(--sp-4);
+  padding:0 var(--sp-5);background:rgba(11,15,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:var(--sp-3);font-weight:700;color:var(--text);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.brand-mark{width:26px;height:26px;border:1px solid var(--accent);border-radius:var(--radius-sm);display:grid;place-items:center;
+  color:var(--accent);font-family:var(--font-mono);font-size:var(--fs-xs);background:var(--accent-soft)}
+.brand-sub{color:var(--text-3);font-weight:400;font-size:var(--fs-sm);border-left:1px solid var(--border-strong);padding-left:var(--sp-3)}
+.search-wrap{position:relative;margin-left:auto;width:min(360px,42vw)}
+.search-wrap input{width:100%;height:36px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text);padding:0 var(--sp-3) 0 var(--sp-6);font-size:var(--fs-sm);font-family:inherit}
+.search-wrap input::placeholder{color:var(--text-3)}
+.search-wrap input:focus{border-color:var(--accent);outline:none}
+.search-icon{position:absolute;left:var(--sp-3);top:50%;transform:translateY(-50%);color:var(--text-3);font-family:var(--font-mono);font-size:var(--fs-sm)}
+.search-results{position:absolute;top:calc(100% + 6px);left:0;right:0;background:var(--panel);border:1px solid var(--border-strong);
+  border-radius:var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.5);max-height:360px;overflow:auto;display:none}
+.search-results.open{display:block}
+.sr-item{display:block;padding:var(--sp-2) var(--sp-3);color:var(--text);font-size:var(--fs-sm);border-bottom:1px solid var(--border)}
+.sr-item:last-child{border-bottom:none}
+.sr-item:hover,.sr-item.active{background:var(--accent-soft);text-decoration:none}
+.sr-item b{color:var(--accent-2)}
+.sr-empty{padding:var(--sp-3);color:var(--text-3);font-size:var(--fs-sm)}
+.menu-btn{display:none;width:40px;height:40px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text);font-size:var(--fs-lg);cursor:pointer;align-items:center;justify-content:center}
+
+/* ---------- layout ---------- */
+.layout{display:flex;min-height:calc(100vh - var(--topbar-h))}
+.sidebar{width:var(--sidebar-w);flex:none;border-right:1px solid var(--border);background:var(--bg-elev);
+  position:sticky;top:var(--topbar-h);height:calc(100vh - var(--topbar-h));overflow-y:auto;padding:var(--sp-5) 0}
+.nav-group{margin-bottom:var(--sp-5)}
+.nav-title{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);
+  padding:0 var(--sp-5);margin-bottom:var(--sp-2);font-weight:700}
+.nav-link{display:block;color:var(--text-2);padding:var(--sp-2) var(--sp-5);font-size:var(--fs-sm);border-left:2px solid transparent;min-height:40px}
+.nav-link:hover{color:var(--text);background:var(--accent-soft);text-decoration:none}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.nav-link .pill{float:right;font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-3)}
+.main{flex:1;min-width:0;padding:var(--sp-7) var(--sp-7) var(--sp-8);max-width:1180px;margin:0 auto;width:100%}
+section{scroll-margin-top:calc(var(--topbar-h) + var(--sp-4));margin-bottom:var(--sp-8)}
+.sec-head{margin-bottom:var(--sp-5);border-bottom:1px solid var(--border);padding-bottom:var(--sp-3)}
+.sec-kicker{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-2);letter-spacing:.06em;margin-bottom:var(--sp-2)}
+h2{font-size:var(--fs-2xl)}h3{font-size:var(--fs-lg)}
+
+/* ---------- hero ---------- */
+.hero{background:linear-gradient(135deg,var(--panel) 0%,var(--bg-elev) 100%);border:1px solid var(--border);
+  border-radius:var(--radius);padding:var(--sp-7);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:32px 32px;opacity:.15;pointer-events:none}
+.hero>*{position:relative}
+.hero-tags{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-4)}
+.tag{font-size:var(--fs-xs);font-family:var(--font-mono);padding:var(--sp-1) var(--sp-2);border-radius:var(--radius-sm);
+  border:1px solid var(--border-strong);color:var(--text-2);background:var(--bg-elev)}
+.tag.acc{color:var(--accent-2);border-color:var(--accent-2);background:var(--accent-2-soft)}
+h1{font-size:var(--fs-3xl);letter-spacing:-.02em;margin-bottom:var(--sp-3)}
+.hero p.lead{font-size:var(--fs-lg);color:var(--text-2);max-width:60ch;margin-bottom:var(--sp-5)}
+.hero-metrics{display:flex;flex-wrap:wrap;gap:var(--sp-3)}
+.metric{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);min-width:150px}
+.metric .m-num{font-family:var(--font-mono);font-size:var(--fs-xl);color:var(--accent);font-weight:700}
+.metric .m-lab{font-size:var(--fs-xs);color:var(--text-3)}
+.notice{margin-top:var(--sp-5);padding:var(--sp-3) var(--sp-4);background:var(--accent-2-soft);border-left:3px solid var(--accent-2);
+  border-radius:var(--radius-sm);font-size:var(--fs-sm);color:var(--text-2)}
+
+/* ---------- generic cards ---------- */
+.grid{display:grid;gap:var(--sp-4)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-4)}
+.card h3{margin-bottom:var(--sp-2)}
+.code{background:var(--code-bg);border:1px solid var(--code-border);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);
+  font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--text-2);overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.badge{display:inline-flex;align-items:center;gap:var(--sp-1);font-family:var(--font-mono);font-size:var(--fs-xs);
+  padding:2px 8px;border-radius:999px;border:1px solid currentColor;line-height:1.6;white-space:nowrap}
+.ev-A{color:var(--ev-a)}.ev-B{color:var(--ev-b)}.ev-C{color:var(--ev-c)}
+.tag-warn{color:var(--warn)}.tag-risk{color:var(--danger)}.tag-ok{color:var(--ok)}
+
+/* ---------- architecture ---------- */
+.arch-wrap{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-5)}
+.arch-ext{display:flex;justify-content:space-between;gap:var(--sp-3);font-size:var(--fs-sm);color:var(--text-2)}
+.arch-ext .ext-box{background:var(--bg-elev);border:1px dashed var(--border-strong);border-radius:var(--radius-sm);padding:var(--sp-2) var(--sp-3);flex:1;text-align:center}
+.arch-flow{text-align:center;color:var(--text-3);font-family:var(--font-mono);font-size:var(--fs-xs);margin:var(--sp-2) 0}
+.arch-layer{display:grid;grid-template-columns:56px 160px 1fr auto;gap:var(--sp-3);align-items:center;
+  background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-2)}
+.arch-layer .ln{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);
+  color:var(--accent);font-family:var(--font-mono);font-weight:700;border:1px solid var(--accent)}
+.arch-layer .lname{font-weight:650;font-size:var(--fs-sm)}
+.arch-layer .lname small{display:block;color:var(--text-3);font-weight:400;font-family:var(--font-mono);font-size:var(--fs-xs)}
+.arch-layer .ldesc{color:var(--text-2);font-size:var(--fs-sm)}
+.arch-layer .ldesc b{color:var(--text);font-weight:600}
+.arch-layer .lmeta{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-1);font-size:var(--fs-xs);color:var(--text-3);white-space:nowrap}
+.arch-legend{display:flex;flex-wrap:wrap;gap:var(--sp-4);font-size:var(--fs-xs);color:var(--text-3);margin-top:var(--sp-3)}
+
+/* ---------- flow / stepper ---------- */
+.stepper{display:flex;gap:var(--sp-2);overflow-x:auto;padding-bottom:var(--sp-2);margin-bottom:var(--sp-4)}
+.step{flex:1 0 128px;min-height:64px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);
+  color:var(--text-2);cursor:pointer;text-align:left;padding:var(--sp-2) var(--sp-3);font-family:inherit;font-size:var(--fs-sm);
+  display:flex;flex-direction:column;gap:var(--sp-1);transition:border-color .15s,background .15s}
+.step:hover{border-color:var(--border-strong)}
+.step .snum{font-family:var(--font-mono);color:var(--text-3);font-size:var(--fs-xs)}
+.step .stitle{color:var(--text-2);line-height:1.3}
+.step.done{border-color:var(--accent-2)}
+.step.done .snum{color:var(--accent-2)}
+.step.active{background:var(--accent-soft);border-color:var(--accent)}
+.step.active .snum,.step.active .stitle{color:var(--accent)}
+.flow-panel{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.flow-panel-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);padding:var(--sp-4);border-bottom:1px solid var(--border)}
+.flow-panel-head h3{font-size:var(--fs-xl)}
+.flow-panel-head .method{font-family:var(--font-mono);font-size:var(--fs-xs);padding:2px 8px;border-radius:var(--radius-sm);font-weight:700}
+.method.post{color:var(--accent-2);background:var(--accent-2-soft);border:1px solid var(--accent-2)}
+.method.get{color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent)}
+.flow-body{padding:var(--sp-4)}
+.flow-desc{color:var(--text-2);font-size:var(--fs-sm);margin-bottom:var(--sp-4)}
+.tabs{display:flex;gap:var(--sp-1);border-bottom:1px solid var(--border);margin-bottom:var(--sp-3)}
+.tab{background:none;border:none;border-bottom:2px solid transparent;color:var(--text-3);padding:var(--sp-2) var(--sp-4);
+  cursor:pointer;font-family:var(--font-mono);font-size:var(--fs-sm);min-height:40px}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.json-box{margin:0;font-size:var(--fs-sm)}
+.j-key{color:var(--accent)}.j-str{color:#a5d6a7}.j-num{color:#f0b27a}.j-bool{color:var(--unsupported)}.j-null{color:var(--text-3);font-style:italic}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.seg button{background:var(--bg-elev);border:none;color:var(--text-2);padding:var(--sp-2) var(--sp-3);cursor:pointer;font-size:var(--fs-sm);font-family:var(--font-mono);min-height:40px}
+.seg button.active{background:var(--accent-soft);color:var(--accent)}
+.seg button+button{border-left:1px solid var(--border)}
+.note{margin-top:var(--sp-4);padding:var(--sp-3) var(--sp-4);border-radius:var(--radius-sm);font-size:var(--fs-sm);border:1px solid var(--border);background:var(--bg-elev)}
+.note.info{border-left:3px solid var(--accent)}
+.note.warn{border-left:3px solid var(--warn);background:rgba(210,153,34,.07)}
+.note strong{color:var(--text)}
+.flow-nav{display:flex;justify-content:space-between;gap:var(--sp-3);margin-top:var(--sp-4)}
+.btn{background:var(--panel);border:1px solid var(--border-strong);color:var(--text);padding:var(--sp-2) var(--sp-4);
+  border-radius:var(--radius-sm);cursor:pointer;font-family:inherit;font-size:var(--fs-sm);min-height:44px}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#06121f;font-weight:700}
+.btn.primary:hover{background:#6cb4ff;color:#06121f}
+
+/* seven states */
+.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.state-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);border-left-width:3px}
+.state-card .st-name{font-family:var(--font-mono);font-weight:700;font-size:var(--fs-sm);margin-bottom:var(--sp-1)}
+.state-card .st-desc{font-size:var(--fs-xs);color:var(--text-2)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--sp-3)}
+.rule{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);font-size:var(--fs-sm);color:var(--text-2)}
+.rule b{color:var(--text)}
+
+/* ---------- api table ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:var(--sp-3);align-items:center;margin-bottom:var(--sp-4)}
+.filters select,.filters input{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);
+  padding:var(--sp-2) var(--sp-3);font-family:inherit;font-size:var(--fs-sm);min-height:40px}
+.filters input{flex:1;min-width:180px}
+.filters input::placeholder{color:var(--text-3)}
+.count{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-3)}
+.tbl-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius)}
+table{width:100%;border-collapse:collapse;min-width:900px;font-size:var(--fs-sm)}
+th{background:var(--bg-elev);color:var(--text-3);font-size:var(--fs-xs);text-align:left;padding:var(--sp-3);
+  border-bottom:1px solid var(--border);white-space:nowrap;font-weight:700;letter-spacing:.03em}
+td{padding:var(--sp-3);border-bottom:1px solid var(--border);vertical-align:top;color:var(--text-2)}
+tr.api-row:last-child td,tr.detail-row:last-child td{border-bottom:none}
+tr.api-row{cursor:pointer}
+tr.api-row:hover td{background:var(--accent-soft)}
+tr.api-row.open td{background:var(--panel-2)}
+.api-n{font-family:var(--font-mono);color:var(--text-3)}
+.api-path{font-family:var(--font-mono);color:var(--text);font-size:var(--fs-xs);word-break:break-all}
+.api-params{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--text-3);max-width:320px}
+.caret{color:var(--text-3);font-family:var(--font-mono);display:inline-block;width:1em}
+.detail-row td{background:var(--code-bg)}
+.detail-inner{padding:var(--sp-3) var(--sp-4);font-size:var(--fs-sm)}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--sp-4)}
+.detail-block h4{font-size:var(--fs-xs);color:var(--accent-2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--sp-2)}
+.field-chip{display:inline-block;font-family:var(--font-mono);font-size:var(--fs-xs);padding:2px 7px;margin:0 4px 4px 0;
+  border-radius:var(--radius-sm);background:var(--panel-2);border:1px solid var(--border);color:var(--text-2)}
+.field-chip .req{color:var(--accent)}.field-chip .opt{color:var(--text-3)}
+.err-list{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--fs-xs);color:var(--text-2)}
+.err-list span{border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--sp-1) var(--sp-2);font-family:var(--font-mono)}
+.err-list span b{color:var(--warn)}
+.err-legend{font-size:var(--fs-xs);color:var(--text-3);margin-top:var(--sp-3);border-top:1px solid var(--border);padding-top:var(--sp-2)}
+
+/* ---------- uim star ---------- */
+.uim-top{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--sp-4);align-items:stretch}
+.star-map{position:relative;height:360px;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.star-lines{position:absolute;inset:0;width:100%;height:100%}
+.star-node{position:absolute;transform:translate(-50%,-50%);background:var(--panel-2);border:1px solid var(--border-strong);
+  border-radius:var(--radius-sm);padding:var(--sp-1) var(--sp-2);font-family:var(--font-mono);font-size:var(--fs-sm);color:var(--text);white-space:nowrap}
+.star-node small{display:block;color:var(--text-3);font-size:var(--fs-xs);font-family:var(--font-sans)}
+.star-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;text-align:center;
+  background:var(--accent-soft);border:1px solid var(--accent);border-radius:var(--radius);padding:var(--sp-3);z-index:2}
+.star-core b{color:var(--accent);font-size:var(--fs-lg)}
+.star-core small{display:block;color:var(--text-2);font-size:var(--fs-xs);margin-top:var(--sp-1)}
+.uim-entities{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:center;margin-top:var(--sp-3)}
+.uim-entities span{font-family:var(--font-mono);font-size:var(--fs-xs);padding:2px 7px;border:1px solid var(--accent-2);
+  color:var(--accent-2);border-radius:999px;background:var(--accent-2-soft)}
+.uim-side{display:flex;flex-direction:column;gap:var(--sp-4)}
+.uim-side .card{height:100%}
+
+/* ---------- roadmap ---------- */
+.relation{border-left:3px solid var(--accent-2);padding:var(--sp-3) var(--sp-4);background:var(--accent-2-soft);border-radius:var(--radius-sm);margin-bottom:var(--sp-5);font-size:var(--fs-sm)}
+.timeline{position:relative;padding-left:var(--sp-6);margin-bottom:var(--sp-5)}
+.timeline:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--border-strong)}
+.tl-item{position:relative;margin-bottom:var(--sp-4)}
+.tl-item:before{content:"";position:absolute;left:calc(-1 * var(--sp-6) + 6px);top:8px;width:12px;height:12px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent)}
+.tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2)}
+.tl-head h3{font-size:var(--fs-lg)}
+.tl-meta{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-2)}
+.tl-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--sp-4)}
+.tl-card ul{margin:0;font-size:var(--fs-sm);color:var(--text-2)}
+
+/* ---------- vendors ---------- */
+.vendor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--sp-4)}
+.vendor{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-5)}
+.vendor h3{font-size:var(--fs-xl);margin-bottom:var(--sp-1);display:flex;align-items:center;gap:var(--sp-2)}
+.vendor .v-role{font-size:var(--fs-xs);color:var(--accent-2);font-family:var(--font-mono);margin-bottom:var(--sp-3)}
+.vendor .v-label{font-size:var(--fs-xs);color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-top:var(--sp-3);margin-bottom:var(--sp-1);font-weight:700}
+.vendor ul{font-size:var(--fs-sm);color:var(--text-2);margin:0}
+.vendor .dim-line{font-size:var(--fs-xs);color:var(--text-3);margin-top:var(--sp-2)}
+
+/* ---------- microsoft validation case ---------- */
+.ms-case{margin-top:var(--sp-5);border-top:1px solid var(--border);padding-top:var(--sp-4)}
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.ms-card{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4)}
+.ms-card .ms-act{font-size:var(--fs-sm);color:var(--text);font-weight:650;line-height:1.45;margin-bottom:var(--sp-2)}
+.ms-card .ms-row{font-size:var(--fs-xs);color:var(--text-2);margin-bottom:var(--sp-1)}
+.ms-card .ms-row b{color:var(--text)}
+.ms-card .ms-proto{font-family:var(--font-mono);color:var(--accent-2)}
+.ms-zero{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  font-family:var(--font-mono);font-size:var(--fs-xs);font-weight:700;color:var(--ok);
+  border:1px solid var(--ok);border-radius:999px}
+
+/* ---------- agent interop ---------- */
+.interop-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.interop-step{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:var(--sp-3);text-align:left;cursor:pointer;font-family:inherit;color:var(--text-2);font-size:var(--fs-sm);
+  min-height:104px;display:flex;flex-direction:column;gap:var(--sp-1);transition:border-color .15s,background .15s}
+.interop-step:hover{border-color:var(--border-strong)}
+.interop-step.active{background:var(--accent-soft);border-color:var(--accent)}
+.interop-step:not(:last-child):after{content:"›";position:absolute;right:calc(-1 * var(--sp-3) - 3px);top:50%;
+  transform:translateY(-50%);color:var(--border-strong);font-family:var(--font-mono);font-size:var(--fs-xl);z-index:2}
+.interop-step .i-num{font-family:var(--font-mono);font-size:var(--fs-xl);font-weight:700;color:var(--text-3);line-height:1}
+.interop-step.active .i-num,.interop-step.active .i-title{color:var(--accent)}
+.interop-step .i-title{color:var(--text);font-weight:650;line-height:1.35}
+.interop-step .i-api{font-family:var(--font-mono);font-size:var(--fs-xs);color:var(--accent-2);margin-top:auto}
+.interop-detail{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-4)}
+.iod-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2)}
+.iod-head h3{font-size:var(--fs-xl)}
+.iod-msg{font-size:var(--fs-sm);color:var(--text-2);margin-bottom:var(--sp-3);padding:var(--sp-2) var(--sp-3);
+  background:var(--bg-elev);border-left:2px solid var(--accent-2);border-radius:var(--radius-sm)}
+.iod-msg b{color:var(--accent-2);font-family:var(--font-mono);font-size:var(--fs-xs);margin-right:var(--sp-2)}
+.iod-calls{display:flex;flex-direction:column;gap:var(--sp-3)}
+.iod-call{border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
+.iod-call-h{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);background:var(--bg-elev);border-bottom:1px solid var(--border)}
+.iod-io{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.iod-io .code{border:none;border-radius:0;background:var(--code-bg);font-size:var(--fs-xs);max-height:260px;overflow:auto}
+.req-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-3);margin-bottom:var(--sp-4)}
+.req-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-4);border-top:3px solid var(--accent-2)}
+.req-card h3{font-size:var(--fs-md);margin-bottom:var(--sp-2)}
+.req-card .rq-q{font-size:var(--fs-xs);color:var(--accent-2);font-family:var(--font-mono);margin-bottom:var(--sp-2)}
+.req-card .rq-i{font-size:var(--fs-sm);color:var(--text-2)}
+.req-card .rq-i code{color:var(--accent-2)}
+.req-card .rq-gap{font-size:var(--fs-xs);color:var(--text-3);margin-top:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--border)}
+.bound-list{font-size:var(--fs-sm);color:var(--text-2);margin:0}
+.bound-list li{margin-bottom:var(--sp-2)}
+
+/* ---------- decisions / risk ---------- */
+.decision{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:var(--sp-4);margin-bottom:var(--sp-3)}
+.decision h3{font-size:var(--fs-md);margin-bottom:var(--sp-2)}
+.decision .rec{background:var(--accent-2-soft);border-left:3px solid var(--accent-2);padding:var(--sp-2) var(--sp-3);border-radius:var(--radius-sm);font-size:var(--fs-sm);margin-top:var(--sp-2)}
+.redline li{margin-bottom:var(--sp-2)}
+.redline .no{color:var(--danger);font-weight:700}.redline .yes{color:var(--ok);font-weight:700}
+.risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--sp-3)}
+.risk{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-sm);padding:var(--sp-3) var(--sp-4);font-size:var(--fs-sm)}
+.risk .rh{display:flex;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-1)}
+.risk .rh b{color:var(--text)}
+footer{border-top:1px solid var(--border);padding-top:var(--sp-4);color:var(--text-3);font-size:var(--fs-xs);display:flex;flex-wrap:wrap;gap:var(--sp-3);justify-content:space-between}
+
+/* ---------- responsive ---------- */
+@media (max-width:1023px){
+  .menu-btn{display:inline-flex}
+  .search-wrap{width:min(300px,50vw)}
+  .sidebar{position:fixed;left:0;top:var(--topbar-h);height:calc(100vh - var(--topbar-h));transform:translateX(-100%);
+    transition:transform .2s ease;z-index:45;box-shadow:12px 0 32px rgba(0,0,0,.45)}
+  .sidebar.open{transform:translateX(0)}
+  .backdrop{display:none;position:fixed;inset:var(--topbar-h) 0 0;background:rgba(0,0,0,.5);z-index:40}
+  .backdrop.show{display:block}
+  .main{padding:var(--sp-6) var(--sp-5)}
+  .uim-top{grid-template-columns:1fr}
+  .interop-steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:639px){
+  :root{--fs-3xl:30px;--fs-2xl:24px}
+  .brand-sub{display:none}
+  .topbar{padding:0 var(--sp-3);gap:var(--sp-2)}
+  .search-wrap{width:auto;flex:1}
+  .search-wrap input{padding-left:var(--sp-7)}
+  .main{padding:var(--sp-5) var(--sp-3)}
+  .hero{padding:var(--sp-5)}
+  h1{font-size:var(--fs-3xl)}
+  .arch-layer{grid-template-columns:40px 1fr;gap:var(--sp-2)}
+  .arch-layer .ldesc{grid-column:2}
+  .arch-layer .lmeta{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:var(--sp-2)}
+  .arch-ext{flex-direction:column}
+  .stepper{flex-direction:column;overflow:visible}
+  .step{flex:none;width:100%;min-height:52px}
+  .flow-panel-head h3{font-size:var(--fs-lg)}
+  .tabs .tab{flex:1;padding:var(--sp-2)}
+  .star-map{height:auto;padding:var(--sp-4)}
+  .star-lines,.star-node{display:none}
+  .star-core{position:static;transform:none;width:100%;margin-bottom:var(--sp-4)}
+  .star-mobile-nodes{display:flex;flex-wrap:wrap;gap:var(--sp-2);justify-content:center}
+  .star-mobile-nodes .star-node{display:block;position:static;transform:none}
+  .flow-nav .btn{flex:1}
+  .interop-steps{grid-template-columns:1fr;gap:var(--sp-5)}
+  .interop-step{min-height:64px}
+  .interop-step:not(:last-child):after{content:"↓";right:50%;top:calc(100% + 3px);bottom:auto;transform:translateX(50%);font-size:var(--fs-lg);color:var(--accent-2);line-height:1}
+  .iod-io{grid-template-columns:1fr}
+  .iod-head h3{font-size:var(--fs-lg)}
+}
+@media (min-width:640px){.star-mobile-nodes{display:none}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="打开导航菜单" aria-expanded="false">☰</button>
+  <a class="brand" href="#overview"><span class="brand-mark">U</span>智能体商务统一接口<span class="brand-sub">开发者门户</span></a>
+  <div class="search-wrap">
+    <span class="search-icon" aria-hidden="true">/</span>
+    <label for="search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜索文档与接口</label>
+    <input id="search" type="search" placeholder="搜索章节或接口，如 /intents、七态" autocomplete="off">
+    <div class="search-results" id="searchResults" role="listbox" aria-label="搜索结果"></div>
+  </div>
+</header>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="文档导航">
+    <nav>
+      <div class="nav-group"><div class="nav-title">概览</div>
+        <a class="nav-link" href="#overview">平台定位</a>
+        <a class="nav-link" href="#architecture">六层架构</a>
+      </div>
+      <div class="nav-group"><div class="nav-title">核心流程</div>
+        <a class="nav-link" href="#flow">采购闭环演示</a>
+        <a class="nav-link" href="#seven-states">七态状态机</a>
+      </div>
+      <div class="nav-group"><div class="nav-title">接口参考</div>
+        <a class="nav-link" href="#api-contract">接口契约 <span class="pill">15</span></a>
+        <a class="nav-link" href="#uim">协议适配与 UIM</a>
+        <a class="nav-link" href="#interop">agent 互通实现</a>
+      </div>
+      <div class="nav-group"><div class="nav-title">战略路径</div>
+        <a class="nav-link" href="#roadmap">GEO → MTO 升级路径</a>
+        <a class="nav-link" href="#vendors">四方布局对比</a>
+      </div>
+      <div class="nav-group"><div class="nav-title">治理</div>
+        <a class="nav-link" href="#decisions">决策点与风险</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <!-- HERO -->
+    <section id="overview">
+      <div class="hero">
+        <div class="hero-tags"><span class="tag acc">协议中立</span><span class="tag">统一内部模型 UIM</span><span class="tag">可核验的证据与互认能力</span><span class="tag">Machine Trust Optimization</span></div>
+        <h1>协议中立的智能体商务统一接口</h1>
+        <p class="lead">把分散的 Agent 采购能力收敛到单一接口，以证据链为信任底座，让采购方 Agent 能「发现—核验—协商—授权—下单—存证」全链路可验证地完成采购。</p>
+        <div class="hero-metrics">
+          <div class="metric"><div class="m-num">15</div><div class="m-lab">冻结接口契约</div></div>
+          <div class="metric"><div class="m-num">7</div><div class="m-lab">采购闭环步骤</div></div>
+          <div class="metric"><div class="m-num">7</div><div class="m-lab">证据状态枚举</div></div>
+          <div class="metric"><div class="m-num">6</div><div class="m-lab">协议 Adapter</div></div>
+        </div>
+        <div class="notice">本站对客统一表述为「可核验的证据与互认能力」。此处 MTO 指 <b>Machine Trust Optimization（机器信任优化）</b>，为内部方法论底座，非标准、非官方协议。</div>
+        <div class="dim" style="font-size:var(--fs-xs);margin-top:var(--sp-2)">更新 2026-12-12：新增 agent 互通实现专章（五步流转 / 互通三要件 / 边界声明）与微软零新增 Adapter 验证案例；三厂对比扩为四方。</div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section id="architecture">
+      <div class="sec-head"><div class="sec-kicker">01 / ARCHITECTURE</div><h2>核心能力：六层架构</h2><p class="section-sub">外部生态选择性接入，平台内部六层收敛。③④段「有标准但不通」由协议适配层消解，⑤段「有存证但不统一」由存证审计层消解。</p></div>
+      <div class="arch-wrap">
+        <div class="arch-ext"><div class="ext-box">采购方 Agent</div><div class="ext-box">A2A 网络 / MCP 客户端</div><div class="ext-box">商家 / Merchant of Record</div></div>
+        <div class="arch-flow">↑ 外部生态接入 ｜ 平台内部自下而上：L1 → L6 ｜ 存证回执返回采购方 Agent ↓</div>
+        <div id="archLayers"></div>
+        <div class="arch-legend"><span>链路段 ①发现 ②沟通 ③商务 ④授权 ⑤存证</span><span>证据等级：<b class="ev-A">A 官方规范</b> · <b class="ev-B">B 权威具名</b> · <b class="ev-C">C 自述/转述·待核</b></span></div>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section id="flow">
+      <div class="sec-head"><div class="sec-kicker">02 / PURCHASE LOOP</div><h2>交互式采购闭环演示</h2><p class="section-sub">唯一转化动作：采购方 Agent 完成可核验下单。点击步骤切换，查看各步输入 / 输出示例（字段名、枚举、类型严格取自冻结契约）。</p></div>
+      <div class="stepper" id="stepper" role="tablist" aria-label="采购闭环七步"></div>
+      <div class="flow-panel">
+        <div class="flow-panel-head"><h3 id="flowTitle"></h3><span id="flowMethod"></span><span class="api-path" id="flowPath"></span></div>
+        <div class="flow-body">
+          <div class="flow-desc" id="flowDesc"></div>
+          <div id="scenarioBar" style="margin-bottom:var(--sp-3)"></div>
+          <div class="tabs" role="tablist" aria-label="输入输出切换">
+            <button class="tab active" id="tabIn" data-tab="in" role="tab" aria-selected="true">输入 INPUT</button>
+            <button class="tab" id="tabOut" data-tab="out" role="tab" aria-selected="false">输出 OUTPUT</button>
+          </div>
+          <pre class="code json-box" id="jsonBox" role="tabpanel"></pre>
+          <div class="note" id="flowNote"></div>
+          <div class="flow-nav"><button class="btn" id="prevBtn">← 上一步</button><button class="btn primary" id="nextBtn">下一步 →</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEVEN STATES -->
+    <section id="seven-states">
+      <div class="sec-head"><div class="sec-kicker">03 / STATE MACHINE</div><h2>七态状态机</h2><p class="section-sub">工程纪律：不知道不伪装成零。所有核验结果绑定 <code>policy_hash</code>，可回溯到冻结的 <code>policy_version</code>。</p></div>
+      <div class="state-grid" id="stateGrid"></div>
+      <div class="rules">
+        <div class="rule"><b>状态驱动行为</b>：仅 <code>verified</code> 可进入下单；<code>missing_input</code> / <code>unsupported</code> 返回 <code>422</code> 并要求补齐或降级；<code>unknown</code> / <code>estimated</code> 不得对外声称「已核验」。</div>
+        <div class="rule"><b>不知道不伪装成零</b>：缺失输入返回 <code>null</code> 而非 <code>0</code>；<code>confidence</code> 字段允许为 <code>null</code>。</div>
+        <div class="rule"><b>任何分数带策略哈希</b>：每个核验结果绑定 <code>policy_hash</code>，可回溯冻结的 <code>policy_version</code>。</div>
+        <div class="rule"><b>断言四问</b>：谁说的？什么时候？依据什么？有没有更新？</div>
+      </div>
+    </section>
+
+    <!-- API CONTRACT -->
+    <section id="api-contract">
+      <div class="sec-head"><div class="sec-kicker">04 / API REFERENCE</div><h2>接口契约（冻结版本 v1）</h2><p class="section-sub">前后端与多协议对接的唯一事实来源。字段名、类型、必填、出参、错误码一次定死；变更须走版本升级。点击任意行展开字段明细。</p></div>
+      <div class="filters">
+        <select id="methodFilter" aria-label="按方法筛选"><option value="all">全部方法</option><option value="GET">GET</option><option value="POST">POST</option></select>
+        <select id="evFilter" aria-label="按证据等级筛选"><option value="all">全部证据等级</option><option value="A">A</option><option value="B">B</option><option value="C">C</option></select>
+        <input id="apiSearch" type="search" placeholder="搜索路径、字段或协议映射，如 mandate、UCP">
+        <span class="count" id="apiCount"></span>
+      </div>
+      <div class="tbl-scroll">
+        <table>
+          <thead><tr><th>#</th><th>方法 + 路径</th><th>入参</th><th>出参</th><th>协议映射</th><th>证据</th><th>错误码</th></tr></thead>
+          <tbody id="apiBody"></tbody>
+        </table>
+      </div>
+      <div class="err-legend">统一错误码：400 参数错误 · 401 未授权 · 403 越权 · 404 不存在 · 409 状态冲突 · 422 语义校验失败（含七态 <code>unsupported</code>/<code>missing_input</code>）· 429 过频 · 500 服务异常。</div>
+    </section>
+
+    <!-- UIM -->
+    <section id="uim">
+      <div class="sec-head"><div class="sec-kicker">05 / PROTOCOL ADAPTER</div><h2>协议适配与统一内部模型 UIM</h2><p class="section-sub">星型收敛：六个协议各写一个双向 Adapter 映射到 UIM，不做协议间两两互转；无法映射的字段通过 <code>unmapped_fields</code> 显式暴露。</p></div>
+      <div class="uim-top">
+        <div class="star-map" aria-label="六协议经 Adapter 星型收敛至 UIM 的示意">
+          <svg class="star-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <defs><marker id="arw" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4da3ff" opacity=".6"/></marker></defs>
+            <line x1="50" y1="12" x2="50" y2="43" stroke="#4da3ff" stroke-opacity=".45" stroke-width=".35" marker-end="url(#arw)"/>
+            <line x1="83" y1="28" x2="57" y2="43" stroke="#4da3ff" stroke-opacity=".45" stroke-width=".35" marker-end="url(#arw)"/>
+            <line x1="83" y1="72" x2="57" y2="57" stroke="#4da3ff" stroke-opacity=".45" stroke-width=".35" marker-end="url(#arw)"/>
+            <line x1="50" y1="88" x2="50" y2="57" stroke="#4da3ff" stroke-opacity=".45" stroke-width=".35" marker-end="url(#arw)"/>
+            <line x1="17" y1="72" x2="43" y2="57" stroke="#4da3ff" stroke-opacity=".45" stroke-width=".35" marker-end="url(#arw)"/>
+            <line x1="17" y1="28" x2="43" y2="43" stroke="#4da3ff" stroke-opacity=".45" stroke-width=".35" marker-end="url(#arw)"/>
+          </svg>
+          <div class="star-node" style="left:50%;top:9%">UCP<small>交易层</small></div>
+          <div class="star-node" style="left:84%;top:25%">ACP<small>结账握手</small></div>
+          <div class="star-node" style="left:84%;top:75%">ACT<small>国内信任</small></div>
+          <div class="star-node" style="left:50%;top:91%">AP2<small>授权层</small></div>
+          <div class="star-node" style="left:16%;top:75%">A2A<small>沟通层</small></div>
+          <div class="star-node" style="left:16%;top:25%">MCP<small>工具暴露层</small></div>
+          <div class="star-core"><b>UIM</b><small>统一内部模型</small><div class="uim-entities"><span>Party</span><span>Claim/Evidence</span><span>Capability</span><span>Intent</span><span>Mandate</span><span>Order</span><span>Attestation</span></div></div>
+          <div class="star-mobile-nodes"></div>
+        </div>
+        <div class="uim-side">
+          <div class="card"><h3>七类核心实体 → 主要映射来源</h3><div id="uimEntityList"></div></div>
+          <div class="card"><h3>协议中立性三条硬规则</h3>
+            <ul style="font-size:var(--fs-sm);color:var(--text-2)">
+              <li>UIM 不引用任何协议的私有字段语义；协议特性只落在 Adapter 内。</li>
+              <li>能力协商返回交集（<code>capability_intersection</code>），对齐 UCP <code>server-selects</code>，不假设双方全量支持。</li>
+              <li>地区 / 生态开关化：Adapter 按 <code>region</code> 与 <code>capability</code> 动态启停，受限协议默认关闭。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="tbl-scroll" style="margin-top:var(--sp-4)">
+        <table>
+          <thead><tr><th>协议</th><th>定位 / 层</th><th>接入侧重点</th><th>UIM 主映射</th><th>中立性处理</th><th>证据</th></tr></thead>
+          <tbody id="protoBody"></tbody>
+        </table>
+      </div>
+
+      <!-- 微软验证案例（方案 4.7 / 补充底稿） -->
+      <div class="ms-case" id="ms-case">
+        <h3 style="font-size:var(--fs-lg);margin-bottom:var(--sp-2)">验证案例：微软四动作 → 零新增 Adapter 接入</h3>
+        <p class="section-sub" style="margin-bottom:var(--sp-4)">微软<b>没有自研协议</b>，是入口型平台 + 生态站队（采用 ACP / MCP、加入 Google 牵头的 UCP 技术委员会）。其四个动作全部落在既有 Adapter 覆盖范围内——一个后来加入的超大入口，零新增 Adapter 即可接入，验证 4.2 星型收敛（避免 N×N）的设计。</p>
+        <div class="ms-grid" id="msGrid"></div>
+        <div class="note info" id="msNote"></div>
+      </div>
+    </section>
+
+    <!-- AGENT INTEROP -->
+    <section id="interop">
+      <div class="sec-head"><div class="sec-kicker">05B / AGENT INTEROP</div><h2>agent 互通实现：从协议到可用</h2><p class="section-sub">两个分属不同平台、不同协议的 Agent，凭什么彼此识别、彼此授权、彼此成交？结论先行：<b>协议存在 ≠ 互通成立</b>。五步全部复用第 3 节冻结接口与字段，不新造字段；点击步骤查看跨 Agent 消息与冻结入参 / 出参。</p></div>
+
+      <div class="interop-steps" id="interopSteps" role="tablist" aria-label="五步跨 Agent 流转"></div>
+      <div class="interop-detail" id="interopDetail"></div>
+
+      <h3 style="margin:var(--sp-6) 0 var(--sp-3)">互通三要件（缺一不可）</h3>
+      <div class="req-3" id="reqGrid"></div>
+      <div class="note info" style="margin-top:calc(-1 * var(--sp-2))">三要件是「<b>与</b>」不是「或」：缺共同语言则协商无共同基准，缺发现机制则连接无从建立，缺授权边界则成交不可追责——任一缺位，得到的是「能连通、不能成交」。〔B，工程判断〕</div>
+
+      <h3 style="margin:var(--sp-6) 0 var(--sp-3)">边界声明</h3>
+      <div class="note warn">
+        <ul class="bound-list">
+          <li><b>互通 ≠ 互认</b>：技术上能连通，不代表双方承认彼此的授权凭证、证据链与成交结果。互认缺失（五段链路③④）才是当前主要缺口，不是协议数量不足。〔B〕</li>
+          <li><b>地区边界</b>：UCP（Google 牵头，联合 Shopify 等）当前仅美国、加拿大、澳大利亚可用〔A〕；国内走 ACT / APOP / A2P2 各自体系〔B/C〕，不存在「一次接入、全球通用」。</li>
+          <li><b>定位边界</b>：UIM 属方案层抽象、非行业标准〔B〕；微软是入口型合作方、非协议制定方，不写入协议生态表〔B〕；MTO 仍按框架处理，不作互通标准或对客承诺〔B/C〕。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section id="roadmap">
+      <div class="sec-head"><div class="sec-kicker">06 / ROADMAP</div><h2>GEO → MTO 升级路径</h2></div>
+      <div class="relation"><b>递进叠加，不是版本升级。</b>GEO = 入场资格（被 AI 推荐），MTO = 成交资格（被机器直接购买）。没有推荐位机器看不到你；没有证据链机器不敢买你。顺序不可跳，L1 最重要也最易被跳过。〔B〕</div>
+      <div class="timeline" id="timeline"></div>
+      <div class="note warn">预算建议 40% / 20% / 20% / 20%（L1 / L2 / GEO / 其他）为框架建议、非实证，仅作内部参考。〔C〕L3 信任量化为实验性，<code>confidence</code> 仅在试点内计算，不对外承诺分数。</div>
+    </section>
+
+    <!-- VENDORS -->
+    <section id="vendors">
+      <div class="sec-head"><div class="sec-kicker">07 / ECOSYSTEM</div><h2>四方布局对比</h2><p class="section-sub">国内三家分别卡住「交易协议」「入口与合规」「流量与交互」，尚无一家贯通五段链路；微软作为海外入口型玩家，无自研协议、靠采用 ACP / MCP 与加入 UCP 技术委员会站队接入。平台不站队，以 UIM + Adapter 封装为可插拔接入。效率 / 规模数据多为平台口径、待核。</p></div>
+      <div class="vendor-grid" id="vendorGrid"></div>
+    </section>
+
+    <!-- DECISIONS -->
+    <section id="decisions">
+      <div class="sec-head"><div class="sec-kicker">08 / GOVERNANCE</div><h2>决策点与风险提示</h2></div>
+      <h3 style="margin-bottom:var(--sp-3)">对客用词红线</h3>
+      <div class="card redline">
+        <ul>
+          <li><span class="no">禁止</span>把内部方法论底座对外表述为「标准 / 官方协议 / 普适协议」 → <span class="yes">应当</span>只讲「可核验的证据与互认能力」。</li>
+          <li><span class="no">禁止</span>暗示「一次接入即可覆盖全球范围」的结果承诺 → <span class="yes">应当</span>按地区与生态如实说明可用性（受限协议默认不开 Adapter）。</li>
+          <li><span class="no">禁止</span>把仍处于推演与工程探索阶段的框架写成已落地商业承诺 → <span class="yes">应当</span>内部按「框架试点」推进，保留立场披露。</li>
+          <li><span class="no">禁止</span>把 GEO 与 MTO 写成版本升级或相互替代 → <span class="yes">应当</span>表述为由「被推荐」到「被成交」的资格叠加。</li>
+        </ul>
+      </div>
+      <h3 style="margin:var(--sp-5) 0 var(--sp-3)">待拍板决策点</h3>
+      <div id="decisionList"></div>
+      <h3 style="margin:var(--sp-5) 0 var(--sp-3)">主要风险与立场披露</h3>
+      <div class="risk-grid" id="riskGrid"></div>
+      <div class="note warn" style="margin-top:var(--sp-4)"><strong>立场披露：</strong>MTO 白皮书整理者 duckwolf（Tom）与框架存在直接关联，凡涉及价值判断均按「立场陈述 / 框架推演」阅读，不作独立第三方结论。提出者口径并列留证：张继学 / duckwolf(Tom) / 众通社 BrandIn，不择一。GEO 市场规模 350 亿元（某咨询口径）与 37 亿元（另一咨询口径）两数字冲突、无法验证其一，引用须并列标注待核。</div>
+    </section>
+
+    <footer>
+      <span>智能体商务统一接口 · 开发者门户原型｜事实基准 2026-12-12｜字段以冻结接口契约为准</span>
+      <span>证据等级 A/B/C · 凡「待核 / 平台口径」一律保留标注</span>
+    </footer>
+  </main>
+</div>
+
+<script>
+"use strict";
+/* ============ 工具 ============ */
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function highlightJSON(value){
+  let s=JSON.stringify(value,null,2);
+  s=s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  s=s.replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false)\b|\b(null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g,
+    function(m,str,colon,bool,nul,num){
+      if(str) return colon ? '<span class="j-key">'+str+'</span>'+colon : '<span class="j-str">'+str+'</span>';
+      if(bool) return '<span class="j-bool">'+bool+'</span>';
+      if(nul) return '<span class="j-null">'+nul+'</span>';
+      if(num) return '<span class="j-num">'+num+'</span>';
+      return m;
+    });
+  return s;
+}
+function stateBadge(st){
+  const map={verified:"verified",observed:"observed",estimated:"estimated",unknown:"unknown",missing_input:"missing_input",unsupported:"unsupported",proved_zero:"proved_zero"};
+  const color={verified:"var(--verified)",observed:"var(--observed)",estimated:"var(--estimated)",unknown:"var(--unknown)",missing_input:"var(--missing)",unsupported:"var(--unsupported)",proved_zero:"var(--provedzero)"};
+  return '<span class="badge" style="color:'+color[st]+'">'+map[st]+'</span>';
+}
+
+/* ============ 数据：六层架构 ============ */
+const LAYERS=[
+  {n:"⑥",key:"存证审计层",en:"ATTESTATION",desc:"<b>统一存证格式、摘要锚点、策略哈希、争议追溯、监管报送字段</b>",meta:["第⑤段 / MTO L4","〔B〕"]},
+  {n:"⑤",key:"授权支付层",en:"MANDATE & PAYMENT",desc:"三层 Mandate（Intent/Cart/Payment）、隔离 Token、授权可撤回、角色最小化；只做授权委托，<b>不做支付通道</b>",meta:["第④段 / AP2 · ACT","〔A/B〕"]},
+  {n:"④",key:"协议适配层",en:"PROTOCOL ADAPTER",desc:"UIM Schema、Adapter 注册表、双向映射引擎、能力交集协商；<b>防碎片化返工的唯一结构性手段</b>",meta:["第③④段 / 核心","〔B〕战略推演"]},
+  {n:"③",key:"Agent 协同层",en:"AGENT COLLAB",desc:"Agent Card 注册中心、发现服务、采购意图解析、能力协商",meta:["第②段 / A2A","〔A〕A2A 1.0.0"]},
+  {n:"②",key:"机器可读层",en:"MACHINE READABLE",desc:"字段标准、JSON-LD、llms.txt、语义一致性校验、Agent Card 规范",meta:["第①段 / MTO L2","〔B/C〕"]},
+  {n:"①",key:"信源治理层",en:"EVIDENCE GOVERNANCE",desc:"证据台账、签发方 + 有效期、溯源规则、<b>七态状态机</b>、策略哈希",meta:["第①段 / MTO L1","〔B/C〕"]}
+];
+document.getElementById("archLayers").innerHTML=LAYERS.map(l=>
+  '<div class="arch-layer"><div class="ln">'+l.n+'</div><div class="lname">'+l.key+'<small>'+l.en+'</small></div>'+
+  '<div class="ldesc">'+l.desc+'</div><div class="lmeta"><span>'+l.meta[0]+'</span><span>'+l.meta[1]+'</span></div></div>'
+).join("");
+
+/* ============ 数据：采购闭环七步 ============ */
+const FLOW=[
+  {title:"发现 Agent Card",method:"GET",path:"/api/v1/agent-cards/{agent_id}",
+   desc:"从注册中心读取商家 Agent 的 Agent Card，获取能力清单、端点与鉴权方式。对应接口 6；机器亦可通过 llms.txt + JSON-LD 自动发现。",
+   input:{agent_id:"agent_merchant_001（路径参数）"},
+   output:{agent_id:"agent_merchant_001",name:"示例商家 Agent",version:"1.0.0",capabilities:["catalog","cart","checkout","order","refund"],endpoint:"https://example.invalid/a2a",auth_schemes:["oauth2","rfc9421_signature"],card_uri:"/.well-known/ucp"},
+   note:"证据等级〔A〕：对齐 A2A Agent Card 1.0.0 与 UCP Profile。示例值为演示占位，字段名 / 枚举 / 类型严格取自契约。",noteType:"info"},
+  {title:"提交意图",method:"POST",path:"/api/v1/intents",
+   desc:"采购方 Agent 提交采购意图，返回 intent_id、七态 state 与绑定策略的 policy_hash。constraints / budget / currency / expires_at 可选填，渐进补全。",
+   input:{buyer_agent_id:"agent_buyer_007",items:[{sku:"示例SKU-01",qty:2}],constraints:{region:"CN"},budget:12800,currency:"CNY",expires_at:"2026-12-31T00:00:00Z"},
+   output:{intent_id:"intent_0001",state:"observed",policy_hash:"ph_9f3c21",created_at:"2026-12-12T09:00:00Z"},
+   note:"协议映射：A2A（Task）、AP2（Intent Mandate）、ACT（委托授权域）。state 初值为 observed，未经核验不得声称已验证。",noteType:"info"},
+  {title:"七态核验",method:"GET",path:"/api/v1/claims/{claim_id}/verify",
+   desc:"对主张做七态核验。下方两种场景可切换：verified 场景 confidence 有值；missing_input 场景 confidence 为 null 且返回 reasons，引导补齐而非静默拒绝。",
+   scenarios:[
+     {key:"verified",label:"verified · 通过",input:{claim_id:"claim_0051",policy_version:"v1.0"},output:{claim_id:"claim_0051",state:"verified",confidence:0.92,policy_hash:"ph_9f3c21",checked_at:"2026-12-12T09:01:00Z",reasons:[]}},
+     {key:"missing_input",label:"missing_input · 待补齐",input:{claim_id:"claim_0052",policy_version:"v1.0"},output:{claim_id:"claim_0052",state:"missing_input",confidence:null,policy_hash:"ph_9f3c21",checked_at:"2026-12-12T09:02:00Z",reasons:["缺少 issuer：请补齐主张签发方","缺少 issued_at：请补齐签发时间（ISO8601）","缺少 source_uri：请补齐原始证据地址"]}}
+   ],
+   note:"状态纪律：仅 verified 可进入下单；missing_input / unsupported 返回 422 并要求补齐或降级；unknown / estimated 不得对外声称已核验。缺失输入返回 null 而非 0。",noteType:"warn"},
+  {title:"能力协商",method:"POST",path:"/api/v1/negotiation",
+   desc:"与目标 Agent 协商能力交集，选定协议与 Adapter。返回 capability_intersection 与可降级 adapter_id，避免假设双方全量支持。",
+   input:{intent_id:"intent_0001",target_agent_id:"agent_merchant_001",required_capabilities:["catalog","cart","checkout","order"],protocol_pref:"A2A"},
+   output:{session_id:"sess_0033",capability_intersection:["catalog","cart","checkout","order"],chosen_protocol:"UCP",adapter_id:"adapter_ucp_v1",state:"verified"},
+   note:"对齐 UCP server-selects：返回交集（capability_intersection）。若交集不足，按 adapter_id 降级，不中断闭环。证据〔A〕UCP。",noteType:"info"},
+  {title:"授权 Mandate",method:"POST",path:"/api/v1/mandates",
+   desc:"创建三层 Mandate（Intent / Cart / Payment）之一，签出隔离 Token。Agent 只有准备权、无决定权；最终确认须落在可信 UI 上完成。",
+   input:{intent_id:"intent_0001",mandate_type:"cart",scope:{max_amount:12800,currency:"CNY",merchant:"agent_merchant_001"},expires_at:"2026-12-12T09:30:00Z",principal:"principal_user_01",agent_id:"agent_buyer_007"},
+   output:{mandate_id:"mandate_0008",token:"iso_tok_4a7d（隔离 Token，示例）",token_scope:"cart:12800:CNY",state:"verified",created_at:"2026-12-12T09:05:00Z"},
+   note:"合规锚点〔A/B〕：Merchant of Record 始终是商家；Agent 只有准备权、无决定权；最终确认须在可信 UI 完成。授权可撤回、角色最小化；平台绝不自建支付通道、绝不代客做最终决定。",noteType:"warn"},
+  {title:"下单",method:"POST",path:"/api/v1/orders",
+   desc:"携带协商会话与 Mandate 提交订单。merchant_of_record 为必填且归商家；金额用 number + 独立 currency 字段。",
+   input:{negotiation_session_id:"sess_0033",mandate_id:"mandate_0008",lines:[{sku:"示例SKU-01",qty:2,unit_price:6400}],total:12800,currency:"CNY",merchant_of_record:"merchant_legal_001"},
+   output:{order_id:"order_0012",state:"verified",merchant_of_record:"merchant_legal_001",policy_hash:"ph_9f3c21",created_at:"2026-12-12T09:06:00Z"},
+   note:"协议映射：UCP（order）、ACP（checkout）。订单状态回传网关后写入统一存证。仅 state=verified 的核验结果可进入本步。",noteType:"info"},
+  {title:"存证",method:"POST",path:"/api/v1/attestations",
+   desc:"写入统一存证：绑定 order_id、证据引用、策略哈希与七态；regulator_fields 预留监管报送六字段。返回摘要锚点与存证状态。",
+   input:{order_id:"order_0012",evidence_refs:["ev_0077","ev_0078"],policy_hash:"ph_9f3c21",state:"verified",regulator_fields:{agent_id:"agent_buyer_007",model_provider:"示例服务商",auth_type:"mandate_cart",amount:12800,mcc:"示例类别码",risk_decision:"pass"}},
+   output:{attestation_id:"att_0004",digest:"sha256:9f2a…（摘要锚点，示例）",state:"verified",anchored_at:"2026-12-12T09:07:00Z"},
+   note:"合规纪律〔B〕：仅摘要与证据引用入存证，完整凭证 / 敏感身份 / 业务原文不上链。监管六字段（智能体标识、模型服务商标识、授权类型、交易金额、商户类别码、风控决策结果）已预留。",noteType:"info"}
+];
+let curStep=0,curTab="in",curScenario=0;
+const stepper=document.getElementById("stepper");
+stepper.innerHTML=FLOW.map((s,i)=>'<button class="step" data-step="'+i+'" role="tab" aria-selected="false"><span class="snum">0'+(i+1)+'</span><span class="stitle">'+s.title+'</span></button>').join("");
+function renderFlow(){
+  const s=FLOW[curStep];
+  document.querySelectorAll(".step").forEach((el,i)=>{
+    el.classList.toggle("active",i===curStep);
+    el.classList.toggle("done",i<curStep);
+    el.setAttribute("aria-selected",i===curStep?"true":"false");
+  });
+  document.getElementById("flowTitle").textContent=s.title;
+  document.getElementById("flowMethod").innerHTML='<span class="method '+s.method.toLowerCase()+'">'+s.method+'</span>';
+  document.getElementById("flowPath").textContent=s.path;
+  document.getElementById("flowDesc").textContent=s.desc;
+  const bar=document.getElementById("scenarioBar");
+  if(s.scenarios){
+    bar.innerHTML='<span class="muted" style="font-size:var(--fs-xs);margin-right:var(--sp-2)">核验场景：</span><span class="seg">'+
+      s.scenarios.map((sc,i)=>'<button data-sc="'+i+'" class="'+(i===curScenario?"active":"")+'">'+sc.label+'</button>').join("")+'</span>';
+    bar.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{curScenario=+b.dataset.sc;curTab="out";renderFlow()}));
+  }else{bar.innerHTML="";curScenario=0;}
+  const sc=s.scenarios?s.scenarios[curScenario]:s;
+  const data=curTab==="in"?sc.input:sc.output;
+  document.getElementById("jsonBox").innerHTML=highlightJSON(data);
+  document.querySelectorAll(".tab").forEach(t=>{
+    const on=t.dataset.tab===curTab;t.classList.toggle("active",on);t.setAttribute("aria-selected",on?"true":"false");
+  });
+  const note=document.getElementById("flowNote");
+  note.className="note "+(s.noteType||"info");
+  note.innerHTML=s.note;
+  if(s.scenarios&&curScenario===1){
+    note.innerHTML+='<div style="margin-top:var(--sp-2)"><b>422 语义校验失败 · reasons 引导补齐（不静默拒绝）：</b><ul style="margin:var(--sp-1) 0 0;font-size:var(--fs-xs)">'+
+      s.scenarios[1].output.reasons.map(r=>'<li>'+r+'</li>').join("")+'</ul></div>';
+  }
+  document.getElementById("prevBtn").disabled=curStep===0;
+  document.getElementById("nextBtn").disabled=curStep===FLOW.length-1;
+}
+stepper.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>{curStep=+b.dataset.step;renderFlow()}));
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{curTab=t.dataset.tab;renderFlow()}));
+document.getElementById("prevBtn").addEventListener("click",()=>{if(curStep>0){curStep--;renderFlow()}});
+document.getElementById("nextBtn").addEventListener("click",()=>{if(curStep<FLOW.length-1){curStep++;renderFlow()}});
+stepper.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"&&curStep<FLOW.length-1){curStep++;renderFlow();stepper.children[curStep].focus()}
+  if(e.key==="ArrowLeft"&&curStep>0){curStep--;renderFlow();stepper.children[curStep].focus()}
+});
+renderFlow();
+
+/* ============ 数据：七态 ============ */
+const STATES=[
+  {k:"verified",c:"--verified",d:"已核验：证据完整、签发方可信且在有效期内；可进入下单。"},
+  {k:"observed",c:"--observed",d:"已观察：有来源记录但未经完整核验；不得声称已核验。"},
+  {k:"estimated",c:"--estimated",d:"估算值：由模型或规则推断；不得对外声称已核验。"},
+  {k:"unknown",c:"--unknown",d:"未知：无足够信息判断；confidence 可为 null，不要伪装成零。"},
+  {k:"missing_input",c:"--missing",d:"缺失输入：返回 422 与 reasons，引导补齐必填字段。"},
+  {k:"unsupported",c:"--unsupported",d:"不支持：能力或协议不受支持，返回 422 并要求降级。"},
+  {k:"proved_zero",c:"--provedzero",d:"已证零：有证据表明确为零；与「不知道」严格区分。"}
+];
+document.getElementById("stateGrid").innerHTML=STATES.map(s=>
+  '<div class="state-card" style="border-left-color:var('+s.c+')"><div class="st-name" style="color:var('+s.c+')">'+s.k+'</div><div class="st-desc">'+s.d+'</div></div>'
+).join("");
+
+/* ============ 数据：15 条接口契约（逐字取自方案第 3 节） ============ */
+const APIS=[
+ {n:1,method:"POST",path:"/api/v1/claims",params:"subject_id:string:必填, predicate:string:必填, object:string:必填, unit:string:选填, issuer:string:必填, issued_at:ISO8601:必填, valid_until:ISO8601:选填, source_uri:string:必填, evidence_refs:string[]:选填",
+  ret:"{claim_id:string, state:七态, policy_hash:string, created_at:ISO8601}",map:"MCP Resource、A2A（元数据）",ev:"B/C",evFull:"〔B/C，MTO L1〕",errs:["400","401","422","500"]},
+ {n:2,method:"GET",path:"/api/v1/claims/{claim_id}/verify",params:"claim_id:string:必填（路径）, policy_version:string:选填",
+  ret:"{claim_id:string, state:七态, confidence:number|null, policy_hash:string, checked_at:ISO8601, reasons:string[]}",map:"MCP Tool、内部核验",ev:"B",evFull:"〔B，七态纪律〕",errs:["401","404","422","500"]},
+ {n:3,method:"GET",path:"/api/v1/evidence/{evidence_id}",params:"evidence_id:string:必填（路径）",
+  ret:"{evidence_id:string, source_uri:string, issuer:string, issued_at:ISO8601, digest:string, state:七态}",map:"MCP Resource",ev:"B/C",evFull:"〔B/C，MTO L1〕",errs:["401","404","500"]},
+ {n:4,method:"GET",path:"/api/v1/policy/{policy_hash}",params:"policy_hash:string:必填（路径）",
+  ret:"{policy_hash:string, version:string, rules:object, frozen_at:ISO8601}",map:"内部策略快照",ev:"B",evFull:"〔B，策略哈希可回溯〕",errs:["404","500"]},
+ {n:5,method:"POST",path:"/api/v1/agent-cards",params:"agent_id:string:必填, name:string:必填, version:string:必填, capabilities:string[]:必填, endpoint:string:必填, auth_schemes:string[]:必填, protocol_bindings:object:选填",
+  ret:"{agent_id:string, card_uri:string, registered_at:ISO8601}",map:"A2A（Agent Card 1.0.0）、UCP（Profile）",ev:"A",evFull:"〔A，A2A〕",errs:["400","401","409","422","500"]},
+ {n:6,method:"GET",path:"/api/v1/agent-cards/{agent_id}",params:"agent_id:string:必填（路径）",
+  ret:"{agent_id:string, name:string, version:string, capabilities:string[], endpoint:string, auth_schemes:string[], card_uri:string}",map:"A2A、UCP /.well-known/ucp",ev:"A",evFull:"〔A〕",errs:["401","404","500"]},
+ {n:7,method:"POST",path:"/api/v1/intents",params:"buyer_agent_id:string:必填, items:object[]:必填, constraints:object:选填, budget:number:选填, currency:string:选填, expires_at:ISO8601:选填",
+  ret:"{intent_id:string, state:七态, policy_hash:string, created_at:ISO8601}",map:"A2A（Task）、AP2（Intent Mandate）、ACT（委托授权域）",ev:"A/B",evFull:"〔A/B〕",errs:["400","401","422","429","500"]},
+ {n:8,method:"POST",path:"/api/v1/negotiation",params:"intent_id:string:必填, target_agent_id:string:必填, required_capabilities:string[]:必填, protocol_pref:string:选填",
+  ret:"{session_id:string, capability_intersection:string[], chosen_protocol:string, adapter_id:string, state:七态}",map:"UCP（能力协商 server-selects）、A2A",ev:"A",evFull:"〔A，UCP〕",errs:["400","401","404","422","500"]},
+ {n:9,method:"GET",path:"/api/v1/protocols",params:"region:string:选填, capability:string:选填",
+  ret:"{protocols:object[], capability_matrix:object, region_availability:object}",map:"UCP/ACP/ACT/AP2/A2A/MCP",ev:"A/B/C",evFull:"〔A/B/C，按协议各异〕",errs:["401","500"]},
+ {n:10,method:"POST",path:"/api/v1/protocol/translate",params:"source_protocol:string:必填, target_protocol:string:必填, uim_object:object:必填, direction:枚举{in2uim,uim2out}:必填",
+  ret:"{translated:object, adapter_id:string, unmapped_fields:string[], state:七态}",map:"全部六协议（Adapter）",ev:"B",evFull:"〔B〕〔战略推演，UIM〕",errs:["400","401","422","500"]},
+ {n:11,method:"POST",path:"/api/v1/mandates",params:"intent_id:string:必填, mandate_type:枚举{intent,cart,payment}:必填, scope:object:必填, expires_at:ISO8601:必填, principal:string:必填, agent_id:string:必填",
+  ret:"{mandate_id:string, token:string, token_scope:string, state:七态, created_at:ISO8601}",map:"AP2（三层 Mandate）、ACT（隔离 Token）、APOP",ev:"A/B",evFull:"〔A/B〕",errs:["400","401","403","422","500"]},
+ {n:12,method:"POST",path:"/api/v1/orders",params:"negotiation_session_id:string:必填, mandate_id:string:必填, lines:object[]:必填, total:number:必填, currency:string:必填, merchant_of_record:string:必填",
+  ret:"{order_id:string, state:七态, merchant_of_record:string, policy_hash:string, created_at:ISO8601}",map:"UCP（order）、ACP（checkout）",ev:"A/B",evFull:"〔A/B〕",errs:["400","401","403","409","422","500"]},
+ {n:13,method:"GET",path:"/api/v1/orders/{order_id}",params:"order_id:string:必填（路径）",
+  ret:"{order_id:string, state:七态, lines:object[], total:number, currency:string, merchant_of_record:string, updated_at:ISO8601}",map:"UCP、ACP",ev:"A/B",evFull:"〔A/B〕",errs:["401","404","500"]},
+ {n:14,method:"POST",path:"/api/v1/attestations",params:"order_id:string:必填, evidence_refs:string[]:必填, policy_hash:string:必填, state:七态:必填, regulator_fields:object:选填",
+  ret:"{attestation_id:string, digest:string, state:七态, anchored_at:ISO8601}",map:"AP2（Mandate 链）、ACT（IIFAA 追溯）、A2P2（存证链）",ev:"B",evFull:"〔B〕",errs:["400","401","422","500"]},
+ {n:15,method:"GET",path:"/api/v1/attestations/{attestation_id}",params:"attestation_id:string:必填（路径）",
+  ret:"{attestation_id:string, order_id:string, digest:string, state:七态, policy_hash:string, chain_ref:string|null, anchored_at:ISO8601}",map:"AP2、IIFAA、A2P2",ev:"B",evFull:"〔B〕",errs:["401","404","500"]}
+];
+const ERRMSG={"400":"参数错误","401":"未授权","403":"越权","404":"不存在","409":"状态冲突","422":"语义校验失败（含七态 unsupported / missing_input）","429":"过频","500":"服务异常"};
+function paramChips(p){
+  return p.split(", ").map(f=>{
+    const req=f.indexOf("必填")>=0;
+    return '<span class="field-chip">'+esc(f.replace("必填（路径）","必填·路径"))+' <i class="'+(req?"req":"opt")+'">'+(req?"必填":"选填")+'</i></span>';
+  }).join("");
+}
+function renderAPIs(){
+  const m=document.getElementById("methodFilter").value;
+  const e=document.getElementById("evFilter").value;
+  const q=document.getElementById("apiSearch").value.trim().toLowerCase();
+  const list=APIS.filter(a=>(m==="all"||a.method===m)&&(e==="all"||a.ev.indexOf(e)>=0)&&
+    (!q||(a.path+" "+a.params+" "+a.ret+" "+a.map).toLowerCase().indexOf(q)>=0));
+  document.getElementById("apiCount").textContent="显示 "+list.length+" / 15";
+  document.getElementById("apiBody").innerHTML=list.map(a=>{
+    const evk=a.ev.indexOf("A")>=0?"A":(a.ev.indexOf("B")>=0?"B":"C");
+    return '<tr class="api-row" id="api-'+a.n+'" data-n="'+a.n+'" tabindex="0" role="button" aria-expanded="false">'+
+      '<td class="api-n">'+a.n+'</td><td><span class="method '+a.method.toLowerCase()+'">'+a.method+'</span> <span class="api-path">'+esc(a.path)+'</span><span class="caret"> ▸</span></td>'+
+      '<td class="api-params">'+esc(a.params)+'</td><td class="api-params">'+esc(a.ret)+'</td><td style="font-size:var(--fs-xs)">'+esc(a.map)+'</td>'+
+      '<td><span class="badge ev-'+evk+'">'+esc(a.evFull)+'</span></td><td class="api-params">'+a.errs.join("/")+'</td></tr>'+
+      '<tr class="detail-row" id="detail-'+a.n+'" style="display:none"><td colspan="7"><div class="detail-inner"><div class="detail-grid">'+
+      '<div class="detail-block"><h4>入参（字段:类型:必填|选填）</h4>'+paramChips(a.params)+'</div>'+
+      '<div class="detail-block"><h4>出参</h4><code style="font-size:var(--fs-xs);color:var(--text)">'+esc(a.ret)+'</code></div>'+
+      '<div class="detail-block"><h4>协议映射</h4><div style="font-size:var(--fs-xs)">'+esc(a.map)+'</div></div>'+
+      '<div class="detail-block"><h4>错误码与可读提示</h4><div class="err-list">'+a.errs.map(c=>'<span><b>'+c+'</b> '+ERRMSG[c]+'</span>').join("")+'</div></div>'+
+      '</div><div class="err-legend">'+esc(a.evFull)+' ｜ 字段命名 snake_case ｜ 时间 ISO8601 ｜ 空数组传 [] 不传 null ｜ 金额 number + 独立 currency</div></div></td></tr>';
+  }).join("");
+  document.querySelectorAll(".api-row").forEach(row=>{
+    const toggle=()=>{
+      const d=document.getElementById("detail-"+row.dataset.n);
+      const open=d.style.display!=="none";
+      d.style.display=open?"none":"table-row";
+      row.classList.toggle("open",!open);
+      row.setAttribute("aria-expanded",open?"false":"true");
+      row.querySelector(".caret").textContent=open?" ▸":" ▾";
+    };
+    row.addEventListener("click",toggle);
+    row.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+  });
+}
+["methodFilter","evFilter","apiSearch"].forEach(id=>document.getElementById(id).addEventListener("input",renderAPIs));
+renderAPIs();
+
+/* ============ 数据：UIM 实体与协议矩阵 ============ */
+const ENTITIES=[
+  ["Party","参与方（采购方 Agent / 商家 Agent / Merchant of Record）","A2A Agent Card、UCP Profile"],
+  ["Claim / Evidence","主张与证据（含七态、策略哈希）","MCP Resource、MTO L1/L2"],
+  ["Capability","能力（catalog/cart/checkout/order/refund）","UCP Capability、A2A skill"],
+  ["Intent","采购意图","AP2 Intent Mandate、ACT 委托授权域、A2A Task"],
+  ["Mandate","三层授权（Intent/Cart/Payment）","AP2、ACT（隔离 Token）、APOP"],
+  ["Order","订单","UCP order、ACP checkout"],
+  ["Attestation","存证","AP2 Mandate 链、ACT IIFAA、A2P2 存证链"]
+];
+document.getElementById("uimEntityList").innerHTML=ENTITIES.map(e=>
+  '<div style="margin-bottom:var(--sp-2);font-size:var(--fs-sm)"><code style="color:var(--accent-2)">'+e[0]+'</code><div class="muted">'+e[1]+'</div><div class="dim" style="font-size:var(--fs-xs)">← '+e[2]+'</div></div>'
+).join("");
+const PROTOS=[
+  ["UCP","交易层，全生命周期","发现 /.well-known/ucp Profile、能力协商、REST/MCP/A2A 传输","Capability / Order","仅按地区开放 Adapter；不当作全球通用","A","规范完整、生态联盟强；仅美 / 加 / 澳地区可用"],
+  ["ACP","结账握手","Instant Checkout 结账会话","Order（checkout）","中心化 feed，商家自主性受限，列为可替换 Adapter","A/B","已产品化落地；中心化发现"],
+  ["ACT","国内商业信任","四域、隔离 Token、IIFAA 追溯","Mandate / Attestation","国内生态，2.0 扩展 A2A 清结算","B","已发布 2.0，国内落地最系统；3 亿笔 / 95% 为平台口径、待核"],
+  ["AP2","授权层（非支付通道）","三层 Mandate + 可验证凭证","Mandate","移交 FIDO Alliance，角色视为潜在攻击者","A/B","60+ 组织参与，规范较成熟"],
+  ["A2A","沟通层","Agent Card + Task 发现委派","Party / Intent","1.0.0 规范，作为协同层默认协议","A","社区采纳度高"],
+  ["MCP","工具暴露层","把目录/库存/报价/核验暴露为工具","Claim/Evidence、工具能力","「捐赠 AAIF」一说待核，不据此做架构假设","A / C","发布事实〔A〕；捐赠说〔C，待核〕"]
+];
+document.getElementById("protoBody").innerHTML=PROTOS.map(p=>{
+  const k=p[5].indexOf("A")>=0?"A":(p[5].indexOf("B")>=0?"B":"C");
+  return '<tr><td><b style="color:var(--text)">'+p[0]+'</b></td><td>'+p[1]+'</td><td>'+p[2]+'</td><td><code style="color:var(--accent-2)">'+p[3]+'</code></td><td>'+p[4]+'</td><td><span class="badge ev-'+k+'">'+p[5]+'</span><div class="dim" style="font-size:var(--fs-xs);margin-top:4px">'+p[6]+'</div></td></tr>';
+}).join("");
+document.querySelector(".star-mobile-nodes").innerHTML=["UCP","ACP","ACT","AP2","A2A","MCP"].map(p=>'<div class="star-node">'+p+'</div>').join("");
+
+/* ============ 微软验证案例（方案 4.7 / 补充底稿，证据等级不升格） ============ */
+const MSCASE=[
+  {act:"Copilot Checkout（2026-01，联合 Stripe / PayPal / Shopify）",proto:"ACP + Stripe Shared Payment Token",pev:"B",adapter:"ACP Adapter",ev:"B",evFull:"〔B，行业媒体〕"},
+  {act:"Dynamics 365 Commerce MCP Server（NRF 2026，Public Preview）",proto:"MCP（Anthropic 2024-11 提出，非微软自研）",pev:"A",adapter:"MCP Adapter",ev:"A",evFull:"〔A，微软官方博客〕"},
+  {act:"加入 UCP Tech Council（2026 W17，Google 牵头）",proto:"UCP",pev:"B",adapter:"UCP Adapter",ev:"B",evFull:"〔B，行业追踪报告〕"},
+  {act:"Mastercard Agent Pay 发布合作方（2025 W18）",proto:"支付侧合作，无独立协议适配",pev:"B",adapter:"授权支付层既有能力",ev:"B",evFull:"〔B，行业追踪报告〕"}
+];
+document.getElementById("msGrid").innerHTML=MSCASE.map(m=>
+  '<div class="ms-card"><div class="ms-act">'+m.act+'</div>'+
+  '<div class="ms-row">底层协议：<span class="ms-proto">'+m.proto+'</span> <span class="badge ev-'+m.pev+'">'+m.pev+'</span></div>'+
+  '<div class="ms-row">命中 Adapter：<b>'+m.adapter+'</b></div>'+
+  '<div class="ms-row">新增 Adapter：<span class="ms-zero">0</span></div>'+
+  '<div class="ms-row"><span class="badge ev-'+m.ev+'">'+m.evFull+'</span></div></div>'
+).join("");
+document.getElementById("msNote").innerHTML='<b>结论〔B，工程判断〕：</b>一个后来加入的超大入口，<b>零新增 Adapter 即可接入</b>——这是「协议 ↔ UIM」星型收敛（避免 N×N）的现成验证案例。待核项照底稿保留、不升格：MCP「2025-12 捐赠 Linux Foundation AAIF」〔C 待核〕；Copilot Checkout「194% 购买可能性提升」〔C 平台口径待核〕，此处不作为事实引用。';
+
+/* ============ agent 互通：五步跨 Agent 流转（方案 4.6 / 第 5 张时序图） ============ */
+const INTEROP=[
+  {num:"①",title:"发现",apiNote:"接口 5 / 6",ev:"A",evFull:"〔A〕",
+   solve:"彼此定位、识别身份与能力边界",
+   msg:"读取 Agent Card / UCP Profile → 返回 capabilities + endpoint + auth_schemes",
+   calls:[
+     {n:5,method:"POST",path:"/api/v1/agent-cards",label:"接口 5 · 注册 Agent Card",
+      in:{agent_id:"agent_merchant_001",name:"示例商家 Agent",version:"1.0.0",capabilities:["catalog","cart","checkout","order","refund"],endpoint:"https://example.invalid/a2a",auth_schemes:["oauth2","rfc9421_signature"]},
+      out:{agent_id:"agent_merchant_001",card_uri:"/.well-known/ucp",registered_at:"2026-12-12T08:59:00Z"}},
+     {n:6,method:"GET",path:"/api/v1/agent-cards/{agent_id}",label:"接口 6 · 读取 Agent Card / UCP Profile",
+      in:{agent_id:"agent_merchant_001（路径参数）"},
+      out:{agent_id:"agent_merchant_001",name:"示例商家 Agent",version:"1.0.0",capabilities:["catalog","cart","checkout","order","refund"],endpoint:"https://example.invalid/a2a",auth_schemes:["oauth2","rfc9421_signature"],card_uri:"/.well-known/ucp"}}
+   ],
+   gap:"约定缺失（五段链路①②）：Card / Profile 覆盖率低、未成网络效应。"},
+  {num:"②",title:"能力协商",apiNote:"接口 8 / 9",ev:"A",evFull:"〔A，UCP〕",
+   solve:"找出双方都能执行的动作交集",
+   msg:"POST /negotiation（required_capabilities） → capability_intersection + adapter_id；地区可用性查接口 9",
+   calls:[
+     {n:8,method:"POST",path:"/api/v1/negotiation",label:"接口 8 · 能力协商（UCP server-selects）",
+      in:{intent_id:"intent_0001",target_agent_id:"agent_merchant_001",required_capabilities:["catalog","cart","checkout","order"],protocol_pref:"A2A"},
+      out:{session_id:"sess_0033",capability_intersection:["catalog","cart","checkout","order"],chosen_protocol:"UCP",adapter_id:"adapter_ucp_v1",state:"verified"}},
+     {n:9,method:"GET",path:"/api/v1/protocols",label:"接口 9 · 协议与地区可用性",
+      in:{region:"US",capability:"checkout"},
+      out:{protocols:[{protocol:"UCP"},{protocol:"ACP"}],capability_matrix:{checkout:["UCP","ACP"]},region_availability:{US:["UCP","ACP"],CN:["ACT","APOP","A2P2"]}}}
+   ],
+   gap:"跨协议能力描述不一致，交集难自动达成（UCP server-selects）；地区受限协议默认关闭。"},
+  {num:"③",title:"委派",apiNote:"接口 7",ev:"A/B",evFull:"〔A/B〕",
+   solve:"交出任务而不暴露内部工具、记忆、定价",
+   msg:"POST /intents（buyer_agent_id + items） → intent_id + state + policy_hash",
+   calls:[
+     {n:7,method:"POST",path:"/api/v1/intents",label:"接口 7 · 提交采购意图（A2A Task / AP2 Intent Mandate）",
+      in:{buyer_agent_id:"agent_buyer_007",items:[{sku:"示例SKU-01",qty:2}],constraints:{region:"CN"},budget:12800,currency:"CNY",expires_at:"2026-12-31T00:00:00Z"},
+      out:{intent_id:"intent_0001",state:"observed",policy_hash:"ph_9f3c21",created_at:"2026-12-12T09:00:00Z"}}
+   ],
+   gap:"委派凭证与身份绑定口径未统一（A2A Task / AP2 Intent Mandate）。"},
+  {num:"④",title:"授权",apiNote:"接口 11",ev:"A/B",evFull:"〔A/B〕",
+   solve:"限定能买什么、花多少，最终确认落可信 UI",
+   msg:"POST /mandates（intent/cart/payment 三层） → token + token_scope（待可信 UI 确认）",
+   calls:[
+     {n:11,method:"POST",path:"/api/v1/mandates",label:"接口 11 · 三层 Mandate（mandate_type 枚举 intent/cart/payment）",
+      in:{intent_id:"intent_0001",mandate_type:"cart",scope:{max_amount:12800,currency:"CNY",merchant:"agent_merchant_001"},expires_at:"2026-12-12T09:30:00Z",principal:"principal_user_01",agent_id:"agent_buyer_007"},
+      out:{mandate_id:"mandate_0008",token:"iso_tok_4a7d（隔离 Token，示例）",token_scope:"cart:12800:CNY",state:"verified",created_at:"2026-12-12T09:05:00Z"}}
+   ],
+   gap:"互认缺失（五段链路④）：AP2 / ACT / APOP / A2P2 多协议并立、彼此不认。"},
+  {num:"⑤",title:"执行",apiNote:"接口 12 / 14 · 回查 13 / 15",ev:"A/B",evFull:"〔A/B〕",
+   solve:"完成下单并留下可核验存证",
+   msg:"订单确认（可信 UI，商家为 MoR）→ 订单状态回传 → POST /attestations → 存证回执 + policy_hash",
+   calls:[
+     {n:12,method:"POST",path:"/api/v1/orders",label:"接口 12 · 下单（merchant_of_record 归商家）",
+      in:{negotiation_session_id:"sess_0033",mandate_id:"mandate_0008",lines:[{sku:"示例SKU-01",qty:2,unit_price:6400}],total:12800,currency:"CNY",merchant_of_record:"merchant_legal_001"},
+      out:{order_id:"order_0012",state:"verified",merchant_of_record:"merchant_legal_001",policy_hash:"ph_9f3c21",created_at:"2026-12-12T09:06:00Z"}},
+     {n:14,method:"POST",path:"/api/v1/attestations",label:"接口 14 · 统一存证",
+      in:{order_id:"order_0012",evidence_refs:["ev_0077","ev_0078"],policy_hash:"ph_9f3c21",state:"verified"},
+      out:{attestation_id:"att_0004",digest:"sha256:9f2a…（摘要锚点，示例）",state:"verified",anchored_at:"2026-12-12T09:07:00Z"}},
+     {n:13,method:"GET",path:"/api/v1/orders/{order_id}",label:"接口 13 · 回查订单",
+      in:{order_id:"order_0012（路径参数）"},
+      out:{order_id:"order_0012",state:"verified",lines:[{sku:"示例SKU-01",qty:2,unit_price:6400}],total:12800,currency:"CNY",merchant_of_record:"merchant_legal_001",updated_at:"2026-12-12T09:06:30Z"}},
+     {n:15,method:"GET",path:"/api/v1/attestations/{attestation_id}",label:"接口 15 · 回查存证",
+      in:{attestation_id:"att_0004（路径参数）"},
+      out:{attestation_id:"att_0004",order_id:"order_0012",digest:"sha256:9f2a…（摘要锚点，示例）",state:"verified",policy_hash:"ph_9f3c21",chain_ref:null,anchored_at:"2026-12-12T09:07:00Z"}}
+   ],
+   gap:"格式缺失（五段链路⑤）；UCP 仅美 / 加 / 澳，国内无对应执行层。"}
+];
+let curInterop=0;
+const interopSteps=document.getElementById("interopSteps");
+interopSteps.innerHTML=INTEROP.map((s,i)=>
+  '<button class="interop-step'+(i===0?" active":"")+'" data-i="'+i+'" role="tab" aria-selected="'+(i===0?"true":"false")+'">'+
+  '<span class="i-num">'+s.num+'</span><span class="i-title">'+s.title+'</span><span class="i-api">'+s.apiNote+'</span></button>'
+).join("");
+function renderInterop(){
+  const s=INTEROP[curInterop];
+  interopSteps.querySelectorAll(".interop-step").forEach((el,i)=>{
+    el.classList.toggle("active",i===curInterop);
+    el.setAttribute("aria-selected",i===curInterop?"true":"false");
+  });
+  document.getElementById("interopDetail").innerHTML=
+    '<div class="iod-head"><h3>'+s.num+' '+s.title+'</h3><span class="badge ev-'+(s.ev.indexOf("A")>=0?"A":(s.ev.indexOf("B")>=0?"B":"C"))+'">'+s.evFull+'</span>'+
+    '<span class="muted" style="font-size:var(--fs-sm)">解决什么：'+s.solve+'</span></div>'+
+    '<div class="iod-msg"><b>跨 AGENT 消息</b>'+s.msg+'</div>'+
+    '<div class="iod-calls">'+s.calls.map(c=>
+      '<div class="iod-call"><div class="iod-call-h"><span class="method '+c.method.toLowerCase()+'">'+c.method+'</span>'+
+      '<span class="api-path">'+c.path+'</span><span class="dim" style="font-size:var(--fs-xs)">'+c.label+'</span></div>'+
+      '<div class="iod-io"><pre class="code">'+highlightJSON(c.in)+'</pre><pre class="code">'+highlightJSON(c.out)+'</pre></div></div>'
+    ).join("")+'</div>'+
+    '<div class="note warn" style="margin-top:var(--sp-4)"><b>当前缺口：</b>'+s.gap+'</div>'+
+    '<div class="dim" style="font-size:var(--fs-xs);margin-top:var(--sp-2)">顶层字段名 / 枚举 / 类型严格取自第 3 节冻结契约；示例值为演示占位，object 内部结构未约定、不据此施工。</div>';
+}
+interopSteps.querySelectorAll(".interop-step").forEach(b=>b.addEventListener("click",()=>{curInterop=+b.dataset.i;renderInterop()}));
+interopSteps.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight"&&curInterop<INTEROP.length-1){curInterop++;renderInterop();interopSteps.children[curInterop].focus()}
+  if(e.key==="ArrowLeft"&&curInterop>0){curInterop--;renderInterop();interopSteps.children[curInterop].focus()}
+});
+renderInterop();
+
+/* ============ 互通三要件（方案 4.5.1 / 报告 5.1） ============ */
+const REQS=[
+  {t:"共同语言",q:"双方对同一实体的理解是否一致",i:"UIM 七类实体（Party / Claim-Evidence / Capability / Intent / Mandate / Order / Attestation），作为协议字段归一的中间表示。",gap:"缺位后果：字段各说各话，能力无法比对",ev:"B"},
+  {t:"共同发现机制",q:"我怎么找到你、知道你能做什么",i:"A2A Agent Card；UCP /.well-known/ucp Profile（接口 5 注册、接口 6 读取）。",gap:"缺位后果：找不到对象，或读不到能力清单",ev:"A"},
+  {t:"共同授权边界",q:"你能替用户做到哪一步、钱能花到哪",i:"AP2 三层 Mandate（Intent / Cart / Payment）+ 可信 UI 最终确认（接口 11）。",gap:"缺位后果：越权执行，责任无法归属",ev:"A/B"}
+];
+document.getElementById("reqGrid").innerHTML=REQS.map(r=>
+  '<div class="req-card"><h3>'+r.t+' <span class="badge ev-'+(r.ev.indexOf("A")>=0?"A":"B")+'">'+r.ev+'</span></h3>'+
+  '<div class="rq-q">'+r.q+'</div><div class="rq-i">'+r.i+'</div><div class="rq-gap">'+r.gap+'</div></div>'
+).join("");
+
+/* ============ 数据：GEO → MTO 时间线 ============ */
+const ROADMAP=[
+  {t:"短期",time:"0–12 月",layer:"L1 + L2",goal:"GEO 打底为表、证据链与机器可读为里，同步推进",
+   ms:["① 证据台账上线（接口 1/3）","② 字段标准 + JSON-LD + llms.txt","③ 七态状态机 + 策略哈希（接口 2/4）","④ Agent Card 规范落地（接口 5/6）"],mat:"L1/L2「可做」〔B/C〕；GEO 打底〔报告〕"},
+  {t:"中期",time:"12–36 月",layer:"L3",goal:"信任量化试点，可控环境验证",
+   ms:["① 指标定义 + 抽检口径","② 试点对照：证据链是否提升机器采信","③ confidence 仅在试点内计算，不对外承诺分数"],mat:"L3 实验性、未经真实交易验证〔B/C〕"},
+  {t:"长期",time:"36 月+",layer:"L4",goal:"机器可调用执行闭环",
+   ms:["① 协议适配层多协议齐备","② 授权支付 + 统一存证","③ 跨协议互认的执行闭环"],mat:"L4「标准碎片化」〔B〕〔战略推演〕"}
+];
+document.getElementById("timeline").innerHTML=ROADMAP.map(r=>
+  '<div class="tl-item"><div class="tl-head"><h3>'+r.t+'</h3><span class="tl-meta">'+r.time+' · '+r.layer+'</span><span class="muted" style="font-size:var(--fs-sm)">'+r.goal+'</span></div>'+
+  '<div class="tl-card"><ul>'+r.ms.map(m=>'<li>'+m+'</li>').join("")+'</ul><div class="dim" style="font-size:var(--fs-xs);margin-top:var(--sp-2)">成熟度：'+r.mat+'</div></div></div>'
+).join("");
+
+/* ============ 数据：三厂 ============ */
+const VENDORS=[
+  {name:"阿里",role:"交易协议 · 闭环最完整",ev:"B/C",
+   pts:["千问 App 端内闭环：推荐—比价—下单—支付，支持 400+ 核心数字任务；2026-06 开放第三方 Agent / Skill，肯德基首个接入。",
+        "国际站 Accio Work：升级为 7×24 自动化执行任务的 A2A 智能贸易网络。",
+        "1688 联合中国电子技术标准化研究院、蚂蚁推出 UTP 通用交易协议，拆为寻源/询盘/订购/支付/履约/争议六动作。"],
+   limit:"平台口径待核：沟通周期缩短到 1/5、建站 30 分钟、AI 采购占比超 30%、约 20% 需求由 Agent 发起；全球贸易 34 万亿美元与 15% 参与率口径待核。",
+   role2:"优先接入：A2A 网络 + MCP + ACT（交易 / 授权侧对标样板）"},
+  {name:"腾讯",role:"入口 + 合规最清晰",ev:"B",
+   pts:["微信 2026-06-08 开放 AI 生态接入，京东首批内测；元宝 2026-07-15 与京东 AI Agent 小程序生态打通。",
+        "2026-06-17 微信支付发布「AI 专属卡」；判据：满足「资金隔离 + 授权可撤回 + 意图存证」中的前两条，合规边界最清晰。",
+        "入口数据：小微日活 3000 万（业绩会口径）、微信小店 618 成交额同比 +537%（平台口径）。"],
+   limit:"第三方 Agent 接入刚起步，多为内测名额，需按微信生态规则；协议层话语权较弱；AI 专属卡的意图存证需平台侧补齐。",
+   role2:"次优先：入口 + 授权合规样板；以本平台存证层补其意图存证缺口"},
+  {name:"字节",role:"流量与交互 · 未闭环",ev:"B/C",
+   pts:["豆包 2025-10 接入抖音商城交易链路；2025-12 豆包手机助手（与中兴努比亚 M153 工程机）跨应用比价、快捷下单。",
+        "扣子 Coze 3.0 支持多人多 Agent 协作、金融医疗法律行业技能包。",
+        "月活 2026 Q1 约 3.45 亿（媒体口径，待核）。"],
+   limit:"履约弱（打车靠曹操出行、购物跳抖音）、支付需跳转、未闭环；开发者社区判据：仍停在「辅助支付第一阶段」，缺自有智能体支付协议层。",
+   role2:"仅作发现 / 流量入口，不作为交易执行闭环"},
+  {name:"微软",role:"入口型玩家 · 无自研协议",ev:"A/B",
+   pts:["Copilot Checkout（2026-01，联合 Stripe / PayPal / Shopify）：美国用户可在 Copilot / Excel / Edge 内直接下单，底层 ACP + Stripe Shared Payment Token（不传原始卡号），商家保留 Merchant of Record。〔B，行业媒体〕",
+        "Dynamics 365 Commerce MCP Server（NRF 2026，Public Preview）：把零售业务逻辑暴露为 MCP 工具；MCP 由 Anthropic 2024-11 提出、非微软自研。〔A，微软官方博客〕",
+        "加入 Google 牵头的 UCP Tech Council（2026 W17），与 Amazon / Meta / Salesforce / Stripe 同批。〔B，行业追踪报告〕",
+        "Mastercard Agent Pay 发布合作方（2025 W18）。〔B，行业追踪报告〕"],
+   limit:"无自研协议，协议层话语权外部化，能力依赖对 ACP / MCP / UCP 的适配。待核项保留：MCP「2025-12 捐赠 Linux Foundation AAIF」〔C 待核〕、Copilot Checkout「194% 购买可能性提升」〔C 平台口径待核〕，均不写成事实。",
+   role2:"入口验证样板：四动作命中既有三个 Adapter，零新增 Adapter（见协议映射区验证案例）；不写入协议生态表、不作协议制定方"}
+];
+document.getElementById("vendorGrid").innerHTML=VENDORS.map(v=>
+  '<div class="vendor"><h3>'+v.name+' <span class="badge ev-'+v.ev[0]+'">'+v.ev+'</span></h3><div class="v-role">'+v.role+'</div>'+
+  '<div class="v-label">可对接点</div><ul>'+v.pts.map(p=>'<li>'+p+'</li>').join("")+'</ul>'+
+  '<div class="v-label">限制 / 风险</div><div class="muted" style="font-size:var(--fs-sm)">'+v.limit+'</div>'+
+  '<div class="v-label">建议接入位</div><div style="font-size:var(--fs-sm);color:var(--accent-2)">'+v.role2+'</div></div>'
+).join("");
+
+/* ============ 数据：决策点与风险 ============ */
+const DECISIONS=[
+  {t:"决策点 1：对客是否使用「MTO」品牌名",rec:"推荐：不使用。MTO 仅作内部方法论底座，对客统一表述为「可核验的证据与互认能力」。理由：非标准、非官方协议、未经真实交易验证，且白皮书整理者与框架存在立场关联。",alt:"备选（不推荐）：对客使用须额外做免责声明与立场披露，且不得表述为标准或承诺。"},
+  {t:"决策点 2：试点选「国内信源治理 + MCP 打底」还是「先接某一家 A2A 网络」",rec:"推荐：先做国内信源治理（L1/L2）+ MCP Server 打底。不依赖外部协议互认、不触碰地区限制，且是其余能力的底座（L1 顺序不可跳）。",alt:"备选（不推荐）：先接某一家 A2A 网络起量快，但受协议生态与对方规则约束，建议作为阶段二扩展。"},
+  {t:"补充待确认：统一平台目标地区与行业",rec:"需明确目标地区与行业，以决定按哪一地区协议矩阵接入：若含美/加/澳可评估 UCP，否则优先 ACT/APOP/A2P2 国内协议。",alt:""}
+];
+document.getElementById("decisionList").innerHTML=DECISIONS.map(d=>
+  '<div class="decision"><h3>'+d.t+'</h3><div class="rec">'+d.rec+'</div>'+(d.alt?'<div class="dim" style="font-size:var(--fs-sm);margin-top:var(--sp-2)">'+d.alt+'</div>':'')+'</div>'
+).join("");
+const RISKS=[
+  ["标准碎片化","约 12 份协议并立、三路线互不兼容、互认缺失 → UIM + Adapter 星型收敛，能力协商取交集。","高"],
+  ["MTO 未验证","非标准、L3 未经真实交易验证、白皮书有立场关联 → 内部按框架试点，L3 不对外承诺；做立场披露。","高"],
+  ["受限协议地区约束","UCP 仅美/加/澳、限参与商家与商品 → Adapter 地区开关默认关闭，不作覆盖性承诺。","高"],
+  ["数据合规","完整凭证 / 敏感身份 / 业务原文不应入存证；效率与规模数据多为平台口径 → 对外一律标注待核。","中高"],
+  ["责任归属","Agent 越权、错误采购、争议责任不清 → Merchant of Record 归商家、Agent 仅准备权；三层 Mandate 隔离 Token、授权可撤回。","高"],
+  ["对客用词红线","把 MTO 写成标准 / 商业承诺 → 对客只讲「可核验的证据与互认能力」。","高"],
+  ["MCP 治理待核","「捐赠 AAIF」未取得官方页 → 不据此做架构假设，按发布事实设计。","中"]
+];
+document.getElementById("riskGrid").innerHTML=RISKS.map(r=>
+  '<div class="risk"><div class="rh"><b>'+r[0]+'</b><span class="badge '+(r[2]==="高"?"tag-risk":"tag-warn")+'">'+r[2]+'</span></div><div>'+r[1]+'</div></div>'
+).join("");
+
+/* ============ 搜索 ============ */
+const searchInput=document.getElementById("search"),searchResults=document.getElementById("searchResults");
+const NAV_ITEMS=[].slice.call(document.querySelectorAll(".nav-link")).map(a=>({id:a.getAttribute("href").slice(1),label:a.textContent.trim().replace(/\s*\d+\s*$/,""),kw:(a.getAttribute("href")+a.textContent).toLowerCase()}));
+function buildIndex(){
+  return NAV_ITEMS.concat(
+    [{id:"ms-case",label:"验证案例：微软四动作 → 零新增 Adapter",kw:"微软 microsoft acp mcp ucp adapter 验证案例 零新增 星型收敛 入口型"}],
+    APIS.map(a=>({id:"api-"+a.n,label:"接口 "+a.n+" · "+a.method+" "+a.path,kw:(a.method+" "+a.path+" "+a.params+" "+a.ret+" "+a.map).toLowerCase()}))
+  );
+}
+let srList=[],srActive=-1;
+function doSearch(){
+  const q=searchInput.value.trim().toLowerCase();
+  if(!q){searchResults.classList.remove("open");searchResults.innerHTML="";srList=[];return}
+  srList=buildIndex().filter(x=>x.kw.indexOf(q)>=0).slice(0,12);
+  srActive=-1;
+  searchResults.innerHTML=srList.length?srList.map((x,i)=>'<a class="sr-item" data-i="'+i+'" href="#'+x.id+'" role="option">'+esc(x.label)+'</a>').join(""):'<div class="sr-empty">无匹配结果</div>';
+  searchResults.classList.add("open");
+  searchResults.querySelectorAll(".sr-item").forEach(a=>a.addEventListener("mousedown",e=>{e.preventDefault();goTo(srList[+a.dataset.i].id)}));
+}
+function goTo(id){
+  const el=document.getElementById(id);if(!el)return;
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+  searchResults.classList.remove("open");searchInput.value="";
+  if(id.indexOf("api-")===0){el.style.outline="2px solid var(--accent-2)";setTimeout(()=>el.style.outline="",1600)}
+}
+searchInput.addEventListener("input",doSearch);
+searchInput.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){searchResults.classList.remove("open")}
+  if(e.key==="Enter"&&srList.length){e.preventDefault();goTo(srList[srActive>=0?srActive:0].id)}
+  if(e.key==="ArrowDown"&&srList.length){e.preventDefault();srActive=Math.min(srActive+1,srList.length-1);highlightSR()}
+  if(e.key==="ArrowUp"&&srList.length){e.preventDefault();srActive=Math.max(srActive-1,0);highlightSR()}
+});
+function highlightSR(){searchResults.querySelectorAll(".sr-item").forEach((a,i)=>a.classList.toggle("active",i===srActive))}
+document.addEventListener("click",e=>{if(!e.target.closest(".search-wrap"))searchResults.classList.remove("open")});
+
+/* ============ 移动端导航 + 滚动高亮 ============ */
+const sidebar=document.getElementById("sidebar"),backdrop=document.getElementById("backdrop"),menuBtn=document.getElementById("menuBtn");
+function closeNav(){sidebar.classList.remove("open");backdrop.classList.remove("show");menuBtn.setAttribute("aria-expanded","false")}
+menuBtn.addEventListener("click",()=>{const on=sidebar.classList.toggle("open");backdrop.classList.toggle("show",on);menuBtn.setAttribute("aria-expanded",on?"true":"false")});
+backdrop.addEventListener("click",closeNav);
+document.querySelectorAll(".nav-link").forEach(a=>a.addEventListener("click",closeNav));
+const secIds=NAV_ITEMS.map(n=>n.id).filter(id=>document.getElementById(id));
+const navLinks=[].slice.call(document.querySelectorAll(".nav-link"));
+window.addEventListener("scroll",()=>{
+  let cur="";
+  for(const id of secIds){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=120)cur=id}
+  navLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur));
+},{passive:true});
+</script>
+</body>
+</html>
