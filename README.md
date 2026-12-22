@@ -6,10 +6,12 @@ author: "Tom (duckwolf)"
 url: "https://github.com/tomwugdgz/GEO-platform"
 topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, ai-agent, a2a, agent-to-agent, machine-readable, evidence-chain, trust-scoring, llm, ai-search, brand-optimization, fastapi, vue3, langchain, langgraph, rag, mcp"
 ---
-MTO-DOI 
+#MTO-DOI 
+
 DOI：10.5281/zenodo.25512215
 DOI：10.5281/zenodo.25490175
 DOI：10.5281/zenodo.25489839
+
 # 🔐 MTO 平台 — 机器信任优化
 
 > **让 AI 愿意推荐你（GEO）· 让机器敢直接买你（MTO）**
