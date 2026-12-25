@@ -8,6 +8,8 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 ---
 #MTO
 
+**DOI：10.5281/zenodo.25621316**
+
 **DOI：10.5281/zenodo.25512215**
 
 **DOI：10.5281/zenodo.25490175**
