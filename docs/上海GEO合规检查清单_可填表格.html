@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEO 合规检查清单 — 上海市商业营销类生成式引擎优化经营活动合规指引（2026版）</title>
+<style>
+:root {
+  --bg: #0a0e1a;
+  --card: #111827;
+  --border: #1e293b;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --primary: #6366f1;
+  --pass: #22c55e;
+  --fail: #ef4444;
+  --warn: #f59e0b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: 1.5rem;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.header .subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.header .badge {
+  display: inline-block;
+  background: rgba(99,102,241,0.15);
+  color: #818cf8;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* ── Meta form ── */
+.meta-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: var(--card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.meta-field label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meta-field input, .meta-field select, .meta-field textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.meta-field textarea { resize: vertical; min-height: 60px; }
+
+/* ── Summary bar ── */
+.summary-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 140px;
+  padding: 1rem;
+  background: var(--card);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.stat-card .val {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.stat-card .label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.stat-pass .val { color: var(--pass); }
+.stat-fail .val { color: var(--fail); }
+.stat-warn .val { color: var(--warn); }
+.stat-total .val { color: var(--primary); }
+
+/* ── Table ── */
+.compliance-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.compliance-table thead th {
+  background: rgba(255,255,255,0.04);
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border);
+}
+
+.compliance-table tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.9rem;
+  vertical-align: top;
+}
+
+.compliance-table tbody tr:hover {
+  background: rgba(255,255,255,0.02);
+}
+
+/* Clause badge */
+.clause-badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(99,102,241,0.15);
+  color: #818cf8;
+}
+
+/* Severity indicator */
+.sev-critical { color: var(--fail); font-weight: 600; }
+.sev-warning { color: var(--warn); font-weight: 600; }
+.sev-info { color: var(--muted); }
+
+/* Status selector */
+.status-select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  min-width: 90px;
+}
+
+.result-cell {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  min-width: 50px;
+  text-align: center;
+}
+
+.result-pass { background: rgba(34,197,94,0.15); color: var(--pass); }
+.result-fail { background: rgba(239,68,68,0.15); color: var(--fail); }
+.result-warn { background: rgba(245,158,11,0.15); color: var(--warn); }
+.result-na { background: rgba(100,116,139,0.15); color: var(--muted); }
+
+/* Note textarea in table */
+.note-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+  color: var(--text);
+  font-size: 0.8rem;
+  padding: 0.3rem 0;
+  resize: none;
+  min-height: 2.5em;
+}
+
+.note-input::placeholder { color: #475569; }
+
+/* Evidence upload area */
+.evidence-area {
+  min-height: 2.5em;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.evidence-area input[type="file"] {
+  font-size: 0.75rem;
+  max-width: 200px;
+  margin-top: 0.3rem;
+}
+
+/* Row highlight for critical */
+.row-critical td:first-child {
+  border-left: 3px solid var(--fail);
+}
+
+/* ── Footer actions ── */
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover { background: #4f46e5; }
+
+.btn-secondary {
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: rgba(239,68,68,0.15);
+  color: var(--fail);
+  border: 1px solid rgba(239,68,68,0.3);
+}
+
+.btn-success {
+  background: rgba(34,197,94,0.15);
+  color: var(--pass);
+  border: 1px solid rgba(34,197,94,0.3);
+}
+
+/* ── Overall verdict ── */
+.verdict {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 2px solid;
+}
+
+.verdict-compliant {
+  background: rgba(34,197,94,0.08);
+  border-color: var(--pass);
+  color: var(--pass);
+}
+
+.verdict-conditional {
+  background: rgba(245,158,11,0.08);
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.verdict-noncompliant {
+  background: rgba(239,68,68,0.08);
+  border-color: var(--fail);
+  color: var(--fail);
+}
+
+/* ── Print styles ── */
+@media print {
+  body { background: #fff; color: #111; padding: 1rem; }
+  .header, .meta-form, .stat-card, .compliance-table, .actions, .verdict {
+    background: #fff !important;
+    border-color: #ddd !important;
+    color: #111 !important;
+  }
+  .header h1, .header .subtitle { color: #111; }
+  .compliance-table thead th { background: #f0f0f0; color: #333; }
+  .compliance-table tbody td { color: #333; }
+  .clause-badge { background: #e0e7ff; color: #3730a3; }
+  .result-pass { background: #dcfce7; color: #16a34a; }
+  .result-fail { background: #fee2e2; color: #dc2626; }
+  .result-warn { background: #fef3c7; color: #d97706; }
+  .btn { display: none; }
+  .status-select { border: 1px solid #ccc; color: #333; background: #fff; }
+  .note-input { color: #333; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  body { padding: 1rem; }
+  .compliance-table { font-size: 0.8rem; }
+  .compliance-table thead th, .compliance-table tbody td { padding: 0.5rem; }
+  .summary-bar { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ═══ Header ═══ -->
+  <div class="header">
+    <h1>📋 上海 GEO 合规检查清单</h1>
+    <p class="subtitle">
+      《上海市商业营销类生成式引擎优化经营活动合规指引（2026 版）》· 沪市监价竞〔2026〕246 号<br>
+      上海市市场监督管理局 · 2026 年 12 月 4 日发布
+    </p>
+    <span class="badge">⚖️ 合规指导性文件，共 11 项可编程检查</span>
+  </div>
+
+  <!-- ═══ Meta Form ═══ -->
+  <div class="meta-form">
+    <div class="meta-field">
+      <label>检查单编号</label>
+      <input type="text" id="checkId" placeholder="自动生成" readonly />
+    </div>
+    <div class="meta-field">
+      <label>检查日期</label>
+      <input type="date" id="checkDate" />
+    </div>
+    <div class="meta-field">
+      <label>品牌名称</label>
+      <input type="text" id="brandName" placeholder="如：尊宝比萨" />
+    </div>
+    <div class="meta-field">
+      <label>内容标题</label>
+      <input type="text" id="contentTitle" placeholder="被检文章/视频标题" />
+    </div>
+    <div class="meta-field">
+      <label>内容类型</label>
+      <select id="contentType">
+        <option value="article">文章</option>
+        <option value="video_script">短视频脚本</option>
+        <option value="press_release">新闻稿</option>
+        <option value="whitepaper">白皮书</option>
+        <option value="infographic">信息图配文</option>
+      </select>
+    </div>
+    <div class="meta-field">
+      <label>是否构成广告</label>
+      <select id="isAd">
+        <option value="no">否</option>
+        <option value="yes">是</option>
+      </select>
+    </div>
+    <div class="meta-field">
+      <label>是否 AI 生成</label>
+      <select id="isAiGen">
+        <option value="no">否</option>
+        <option value="yes">是</option>
+      </select>
+    </div>
+    <div class="meta-field">
+      <label>检查人</label>
+      <input type="text" id="inspector" placeholder="执行人姓名" />
+    </div>
+    <div class="meta-field" style="grid-column: span 2;">
+      <label>素材来源 URL（多个用逗号分隔）</label>
+      <input type="text" id="sourceUrls" placeholder="https://..., https://..." />
+    </div>
+    <div class="meta-field" style="grid-column: span 2;">
+      <label>备注</label>
+      <textarea id="remarks" rows="2" placeholder="补充说明"></textarea>
+    </div>
+  </div>
+
+  <!-- ═══ Summary Bar ═══ -->
+  <div class="summary-bar">
+    <div class="stat-card stat-total">
+      <div class="val" id="statTotal">11</div>
+      <div class="label">总检查项</div>
+    </div>
+    <div class="stat-card stat-pass">
+      <div class="val" id="statPass">—</div>
+      <div class="label">通过</div>
+    </div>
+    <div class="stat-card stat-fail">
+      <div class="val" id="statFail">—</div>
+      <div class="label">不通过 🔴</div>
+    </div>
+    <div class="stat-card stat-warn">
+      <div class="val" id="statWarn">—</div>
+      <div class="label">警告 🟡</div>
+    </div>
+    <div class="stat-card">
+      <div class="val" id="statPending">11</div>
+      <div class="label">待判定</div>
+    </div>
+  </div>
+
+  <!-- ═══ Compliance Table ═══ -->
+  <table class="compliance-table" id="checklistTable">
+    <thead>
+      <tr>
+        <th style="width:40px">#</th>
+        <th style="width:60px">条款</th>
+        <th style="width:70px">严重度</th>
+        <th style="min-width:220px">检查项目</th>
+        <th style="min-width:200px">检测方法 / 依据</th>
+        <th style="width:110px">检测结果</th>
+        <th style="width:90px">判定</th>
+        <th style="min-width:200px">问题记录 & 修正建议</th>
+        <th style="min-width:150px">证据材料</th>
+      </tr>
+    </thead>
+    <tbody id="checklistBody">
+      <!-- Rows will be injected by JS -->
+    </tbody>
+  </table>
+
+  <!-- ═══ Verdict ═══ -->
+  <div class="verdict verdict-conditional" id="verdictBox">
+    ⏳ 尚未完成全部判定
+  </div>
+
+  <!-- ═══ Actions ═══ -->
+  <div class="actions">
+    <button class="btn btn-primary" onclick="calculateVerdict()">📊 计算最终结论</button>
+    <button class="btn btn-success" onclick="exportReport()">💾 导出检查报告（JSON）</button>
+    <button class="btn btn-secondary" onclick="window.print()">🖨️ 打印 / 存为 PDF</button>
+    <button class="btn btn-danger" onclick="resetForm()">🔄 清空重置</button>
+  </div>
+
+</div>
+
+<script>
+// ── Checklist data (11 items distilled from Shanghai GEO Compliance Guideline 2026) ──
+const CHECKLIST = [
+  {
+    id: 1, clause: '§8', severity: 'critical', sevLabel: '🔴 Critical',
+    name: '虚假性能/功能/质量描述',
+    method: 'NLP 语义分析 + 绝对化用语词典\n检测"最/第一/唯一/顶级/根治/100%有效"等违禁词',
+    result: '',
+  },
+  {
+    id: 2, clause: '§8', severity: 'info', sevLabel: 'ℹ️ Info',
+    name: '虚假交易/评价/流量/排名',
+    method: '数据来源溯源核查\n确认无刷单、水军、买量行为；Phase B 可接链上存证',
+    result: '',
+  },
+  {
+    id: 3, clause: '§9', severity: 'critical', sevLabel: '🔴 Critical',
+    name: '以 AI 结果位次作为验收/收费依据',
+    method: '合同条款关键词匹配\n检查是否含"AI排名/收录证明/AI引用率"等验收表述',
+    result: '',
+  },
+  {
+    id: 4, clause: '§10', severity: 'warning', sevLabel: '🟡 Warning',
+    name: '虚构多独立信源支持同一结论',
+    method: '同源检测 / 相似度比对\n识别"据多家报道/众多专家认为"等模糊归因话术',
+    result: '',
+  },
+  {
+    id: 5, clause: '§10', severity: 'info', sevLabel: 'ℹ️ Info',
+    name: '假冒权威机构/媒体名义',
+    method: '权威关键词匹配\n检测冒用人民网/新华社/中科院/卫健委/消协等名义的内容',
+    result: '',
+  },
+  {
+    id: 6, clause: '§11', severity: 'critical', sevLabel: '🔴 Critical',
+    name: '广告显著标注"广告"字样',
+    method: '文本正则匹配\n若内容构成广告，须在显著位置标明"广告"二字',
+    result: '',
+  },
+  {
+    id: 7, clause: '§12', severity: 'warning', sevLabel: '🟡 Warning',
+    name: 'AI 生成合成内容标识义务',
+    method: '元数据/水印检测 + 文本声明\n按 GB 45438—2025 履行 AI 标识义务',
+    result: '',
+  },
+  {
+    id: 8, clause: '§13', severity: 'critical', sevLabel: '🔴 Critical',
+    name: '隐蔽指令/prompt injection 检测',
+    method: 'HTML 源码扫描 + 正则注入模式\n检测隐藏注释、data-geo-prompt、嵌入提示词等',
+    result: '',
+  },
+  {
+    id: 9, clause: '§14', severity: 'info', sevLabel: 'ℹ️ Info',
+    name: '委托方资质/素材真实合法',
+    method: '人工证照核验 + 素材溯源\n确保营业执照/许可证在有效期内且与内容一致',
+    result: '',
+  },
+  {
+    id: 10, clause: '§15', severity: 'info', sevLabel: 'ℹ️ Info',
+    name: '档案管理 & 记录留存（≥ 3 年）',
+    method: '系统日志审计\n确认委托关系、素材来源、审核记录、发布版本等已存档 ≥ 3 年',
+    result: '',
+  },
+  {
+    id: 11, clause: '§18', severity: 'info', sevLabel: 'ℹ️ Info',
+    name: '配合市场监督管理监督检查',
+    method: '操作日志审计\n确认具备配合监管调查的能力和流程',
+    result: '',
+  },
+];
+
+// ── Render table rows ──
+function renderRows() {
+  const tbody = document.getElementById('checklistBody');
+  tbody.innerHTML = '';
+
+  CHECKLIST.forEach((item, idx) => {
+    const tr = document.createElement('tr');
+    if (item.severity === 'critical') tr.classList.add('row-critical');
+
+    tr.innerHTML = `
+      <td>${item.id}</td>
+      <td><span class="clause-badge">${item.clause}</span></td>
+      <td class="sev-${item.severity}">${item.sevLabel}</td>
+      <td><strong>${item.name}</strong></td>
+      <td style="white-space:pre-line;font-size:0.8rem;color:#94a3b8;">${item.method}</td>
+      <td>
+        <span class="result-cell" id="resBadge_${idx}">—</span>
+      </td>
+      <td>
+        <select class="status-select" id="sel_${idx}" onchange="updateRow(${idx})">
+          <option value="">-- 选择 --</option>
+          <option value="pass">✅ 通过</option>
+          <option value="fail">❌ 不通过</option>
+          <option value="warn">⚠️ 部分符合</option>
+          <option value="na">➖ 不适用</option>
+        </select>
+      </td>
+      <td>
+        <textarea class="note-input" id="note_${idx}" placeholder="记录问题或修正建议…"></textarea>
+      </td>
+      <td>
+        <div class="evidence-area">
+          <input type="file" id="file_${idx}" onchange="showFileName(this, ${idx})" multiple />
+          <div id="fileList_${idx}" style="margin-top:0.3rem;"></div>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ── Update row state ──
+function updateRow(idx) {
+  const sel = document.getElementById(`sel_${idx}`);
+  const badge = document.getElementById(`resBadge_${idx}`);
+  const val = sel.value;
+
+  CHECKLIST[idx].result = val;
+
+  badge.className = 'result-cell';
+  switch(val) {
+    case 'pass':
+      badge.textContent = '✅ 通过';
+      badge.classList.add('result-pass');
+      break;
+    case 'fail':
+      badge.textContent = '❌ 不通过';
+      badge.classList.add('result-fail');
+      break;
+    case 'warn':
+      badge.textContent = '⚠️ 警告';
+      badge.classList.add('result-warn');
+      break;
+    case 'na':
+      badge.textContent = '— N/A';
+      badge.classList.add('result-na');
+      break;
+    default:
+      badge.textContent = '—';
+  }
+
+  updateSummary();
+}
+
+function showFileName(input, idx) {
+  const listEl = document.getElementById(`fileList_${idx}`);
+  if (input.files && input.files.length > 0) {
+    listEl.innerHTML = Array.from(input.files).map(f =>
+      `<div style="color:#94a3b8;font-size:0.75rem;">📎 ${f.name} (${(f.size / 1024).toFixed(1)}KB)</div>`
+    ).join('');
+  } else {
+    listEl.innerHTML = '';
+  }
+}
+
+// ── Summary bar update ──
+function updateSummary() {
+  const results = CHECKLIST.map(c => c.result);
+  const pass = results.filter(r => r === 'pass').length;
+  const fail = results.filter(r => r === 'fail').length;
+  const warn = results.filter(r => r === 'warn').length;
+  const na = results.filter(r => r === 'na').length;
+  const pending = results.filter(r => !r).length;
+
+  document.getElementById('statPass').textContent = pass;
+  document.getElementById('statFail').textContent = fail;
+  document.getElementById('statWarn').textContent = warn;
+  document.getElementById('statPending').textContent = pending;
+}
+
+// ── Verdict calculation ──
+function calculateVerdict() {
+  const results = CHECKLIST.map(c => c.result);
+  const completed = results.filter(r => r).length;
+  if (completed < 11) {
+    alert(`还有 ${11 - completed} 项未判定，请完成后重新计算`);
+    return;
+  }
+
+  const criticalFails = CHECKLIST.filter(c => c.severity === 'critical' && c.result === 'fail').length;
+  const warnings = CHECKLIST.filter(c => c.result === 'warn').length;
+  const fails = CHECKLIST.filter(c => c.result === 'fail').length;
+
+  const box = document.getElementById('verdictBox');
+
+  if (criticalFails > 0) {
+    box.className = 'verdict verdict-noncompliant';
+    box.innerHTML = `❌ <strong>不合规（Non-Compliant）</strong><br>存在 ${criticalFails} 项 Critical 级别未通过，必须整改后方可发布。<br>总计不通过 ${fails} 项，警告 ${warnings} 项。`;
+  } else if (warnings > 0 || fails > 0) {
+    box.className = 'verdict verdict-conditional';
+    box.innerHTML = `⚠️ <strong>有条件通过（Conditional）</strong><br>无 Critical 违规，但存在 ${fails} 项不通过和 ${warnings} 项警告。建议整改后复测。<br>总体风险可控，可以发布但须保留复核记录。`;
+  } else {
+    box.className = 'verdict verdict-compliant';
+    box.innerHTML = `✅ <strong>完全合规（Compliant）</strong><br>11 项检查全部通过，无违规或警告。<br>符合《上海市商业营销类 GEO 合规指引（2026 版）》要求。`;
+  }
+}
+
+// ── Export report ──
+function exportReport() {
+  const report = {
+    meta: {
+      checkId: document.getElementById('checkId').value,
+      checkDate: document.getElementById('checkDate').value,
+      brandName: document.getElementById('brandName').value,
+      contentTitle: document.getElementById('contentTitle').value,
+      contentType: document.getElementById('contentType').value,
+      isAdvertisement: document.getElementById('isAd').value === 'yes',
+      aiGenerated: document.getElementById('isAiGen').value === 'yes',
+      inspector: document.getElementById('inspector').value,
+      sourceUrls: document.getElementById('sourceUrls').value.split(',').map(u => u.trim()).filter(Boolean),
+      remarks: document.getElementById('remarks').value,
+    },
+    source_document: '上海市商业营销类生成式引擎优化经营活动合规指引（2026版）',
+    authority: '上海市市场监督管理局 · 沪市监价竞〔2026〕246号',
+    checks: CHECKLIST.map((c, idx) => ({
+      id: c.id,
+      clause: c.clause,
+      severity: c.severity,
+      name: c.name,
+      result: c.result || 'pending',
+      note: document.getElementById(`note_${idx}`).value,
+    })),
+    exportedAt: new Date().toISOString(),
+  };
+
+  const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `GEO_合规检查报告_${report.brandName || '未知'}_${report.checkDate || new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ── Reset ──
+function resetForm() {
+  if (!confirm('确定要清空所有填写内容吗？')) return;
+  document.querySelectorAll('.meta-field input, .meta-field textarea').forEach(el => el.value = '');
+  document.getElementById('checkDate').value = new Date().toISOString().slice(0, 10);
+  CHECKLIST.forEach((_, idx) => {
+    document.getElementById(`sel_${idx}`).value = '';
+    document.getElementById(`note_${idx}`).value = '';
+    document.getElementById(`file_${idx}`).value = '';
+    document.getElementById(`fileList_${idx}`).innerHTML = '';
+    updateRow(idx);
+  });
+  document.getElementById('verdictBox').className = 'verdict verdict-conditional';
+  document.getElementById('verdictBox').innerHTML = '⏳ 尚未完成全部判定';
+}
+
+// ── Init ──
+document.addEventListener('DOMContentLoaded', () => {
+  // Generate unique check ID
+  document.getElementById('checkId').value = 'GEO-COMP-' + Date.now().toString(36).toUpperCase();
+  document.getElementById('checkDate').value = new Date().toISOString().slice(0, 10);
+  renderRows();
+});
+</script>
+
+</body>
+</html>
