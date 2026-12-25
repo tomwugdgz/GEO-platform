@@ -46,6 +46,11 @@ from app.models.trend import MetricSnapshot  # noqa: E402,F401
 # GEOInflow 借鉴资产：爬取观测与身份核验证据（新增）
 from app.models.geoinflow_evidence import CrawlerObservation  # noqa: E402,F401
 
+# 内容资产沉淀 & 多平台分发
+from app.models.geo import (  # noqa: E402,F401
+    ContentAsset, PublicationRecord, DistributionChannel, DistributionTask,
+)
+
 
 def init_db():
     """初始化数据库表（启动时调用一次即可）"""

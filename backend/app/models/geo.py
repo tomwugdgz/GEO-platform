@@ -361,3 +361,104 @@ class FeedTask(Base):
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     started_at = Column(DateTime)
     completed_at = Column(DateTime)
+
+
+# ─────────────────────────────────────────────────────────────
+# 9. 内容资产沉淀（功能4：登记/截图存证/AI 引用追踪）
+# ─────────────────────────────────────────────────────────────
+
+class ContentAsset(Base):
+    """
+    内容资产 — 记录每一篇已发布内容的归属、状态与证据。
+    对应「内容资产沉淀」功能：登记官网/媒体发布记录、截图存证、大模型引用截图。
+    一条 ContentAsset 可关联多篇 PublicationRecord（同一篇文章在多个媒体发布）。
+    """
+    __tablename__ = "geo_content_assets"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id = Column(UUID(as_uuid=True), ForeignKey("geo_tenants.id", ondelete="CASCADE"), nullable=False, index=True)
+    brand_id = Column(UUID(as_uuid=True), ForeignKey("geo_brands.id", ondelete="CASCADE"), nullable=False, index=True)
+    content_piece_id = Column(UUID(as_uuid=True), ForeignKey("geo_content_pieces.id", ondelete="SET NULL"))  # 关联原始内容生产
+    title = Column(String(256), nullable=False)
+    asset_type = Column(String(32), nullable=False, default="article")     # article / video / whitepaper / infographic / press_release
+    url = Column(String(512))                                              # 发布页面 URL
+    body_md = Column(Text)                                                 # 正文摘要
+    source_platform = Column(String(64))                                   # 发布平台（人民网/新华网/公众号...）
+    publish_date = Column(DateTime)                                        # 实际发布日期
+    status = Column(String(16), default="draft")                           # draft/published/cited/archived/rejected
+    ai_citation_screenshot_urls = Column(JSON, default=list)               # 大模型引用截图 URL 列表
+    evidence_file_urls = Column(JSON, default=list)                        # 存证文件 URL（截图/PDF 等）
+    tags = Column(JSON, default=list)                                      # 自定义标签
+    notes = Column(Text)                                                   # 运营备注
+    geo_score_snapshot = Column(Float)                                     # 发布时的 GEO 得分快照
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    records = relationship("PublicationRecord", back_populates="asset", cascade="all, delete-orphan")
+
+
+class PublicationRecord(Base):
+    """
+    分发记录 — 一篇文章在某个渠道的发布状态追踪。
+    对应「多平台分发」功能：创建分发任务、选择渠道、跟踪发布状态。
+    """
+    __tablename__ = "geo_publication_records"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id = Column(UUID(as_uuid=True), ForeignKey("geo_tenants.id", ondelete="CASCADE"), nullable=False, index=True)
+    brand_id = Column(UUID(as_uuid=True), ForeignKey("geo_brands.id", ondelete="CASCADE"), nullable=False, index=True)
+    asset_id = Column(UUID(as_uuid=True), ForeignKey("geo_content_assets.id", ondelete="CASCADE"), nullable=False, index=True)
+    channel_id = Column(UUID(as_uuid=True), ForeignKey("geo_distribution_channels.id", ondelete="SET NULL"))
+    channel_name = Column(String(128), nullable=False)                     # 渠道名称（冗余，便于展示）
+    task_name = Column(String(256))                                        # 分发任务名称
+    publish_url = Column(String(512))                                      # 最终上线 URL
+    status = Column(String(16), default="pending")                         # pending / contacting / submitted / published / rejected / withdrawn
+    submit_date = Column(DateTime)                                         # 提交日期
+    publish_date = Column(DateTime)                                        # 实际上线日期
+    rejection_reason = Column(Text)                                        # 驳回原因
+    operator_notes = Column(Text)                                          # 操作备注
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    asset = relationship("ContentAsset", back_populates="records")
+
+
+class DistributionChannel(Base):
+    """
+    分发渠道库 — 151 家媒体的结构化登记。
+    预置人民网、新华网、中新网、新浪、搜狐等主流媒体渠道。
+    """
+    __tablename__ = "geo_distribution_channels"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    name = Column(String(128), nullable=False)                             # 渠道名
+    category = Column(String(32))                                          # central_media / local_portal / social / self_media / industry_media
+    tier = Column(Integer, default=1)                                      # 权重等级 1-3
+    contact_info = Column(JSON, default=dict)                              # {url, email, api_endpoint}
+    publish_method = Column(String(16), default="manual")                  # manual / api / feed
+    cost_per_article = Column(Float)                                       # 单篇费用（元），null = 免费
+    is_active = Column(Boolean, default=True)
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+
+class DistributionTask(Base):
+    """
+    分发任务 — 一次批量分发的全局任务。
+    一个任务包含多条 PublicationRecord（每个渠道一条）。
+    """
+    __tablename__ = "geo_distribution_tasks"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    tenant_id = Column(UUID(as_uuid=True), ForeignKey("geo_tenants.id", ondelete="CASCADE"), nullable=False, index=True)
+    brand_id = Column(UUID(as_uuid=True), ForeignKey("geo_brands.id", ondelete="CASCADE"), nullable=False, index=True)
+    task_name = Column(String(256), nullable=False)
+    asset_ids = Column(JSON, default=list)                                 # 选中的文章资产 ID 列表
+    channel_ids = Column(JSON, default=list)                               # 选中的渠道 ID 列表
+    scheduled_at = Column(DateTime)                                        # 计划发布时间
+    status = Column(String(16), default="pending")                         # pending / in_progress / completed / cancelled
+    total_count = Column(Integer, default=0)                               # 总记录数 = len(asset_ids) * len(channel_ids)
+    published_count = Column(Integer, default=0)                           # 已上线数
+    failed_count = Column(Integer, default=0)                              # 失败数
+    created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+    started_at = Column(DateTime)
+    completed_at = Column(DateTime)

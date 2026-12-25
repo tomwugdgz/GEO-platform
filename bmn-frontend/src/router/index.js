@@ -41,6 +41,10 @@ const routes = [
   { path: '/geolook', name: 'geolook', component: () => import('@/views/GeoLook.vue') },
   { path: '/web-publishing', name: 'webPublishing', component: () => import('@/views/WebPublishing.vue') },
 
+  // ── 内容资产沉淀 & 多平台分发（开源功能4+5） ──
+  { path: '/assets', name: 'assetInventory', component: () => import('@/views/AssetInventory.vue') },
+  { path: '/distribution-center', name: 'distributionCenter', component: () => import('@/views/DistributionCenter.vue') },
+
   // ── GeoLook 引擎（新增模块） ──
   { path: '/geo/siteaudit', name: 'geoSiteAudit', component: () => import('@/views/GeoLookSiteAudit.vue') },
   { path: '/geo/plan', name: 'geoPlan', component: () => import('@/views/GeoLookPlan.vue') },

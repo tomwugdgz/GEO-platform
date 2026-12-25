@@ -33,6 +33,8 @@ from app.api.web_publishing_routes import router as web_publishing_router
 from app.api.trend_routes import router as trend_router
 from app.api.geoinflow_routes import router as evidence_router
 from app.api.agent_card_routes import router as agent_card_router
+from app.api.asset_routes import router as asset_router
+from app.api.compliance_routes import router as compliance_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -68,6 +70,12 @@ app.include_router(evidence_router, prefix="/api/v2/mto/evidence", tags=["MTO �
 # A2A 发现端点：路径固定为 /.well-known/agent-card.json，故不加前缀
 app.include_router(agent_card_router)
 
+# 内容资产沉淀 & 多平台分发
+app.include_router(asset_router, prefix="/api/v2/geo/assets", tags=["GEO 内容资产与分发"])
+
+# 上海 GEO 合规指引数字化校验
+app.include_router(compliance_router, prefix="/api/v2/geo/compliance", tags=["上海GEO合规校验（沪市监价竞〔2026〕246号）"])
+
 
 @app.on_event("startup")
 async def startup():
@@ -89,6 +97,9 @@ async def startup():
     print(f"🔍 竞品逆向: POST /api/v2/geo/competitor/analyze")
     print(f"🔬 GeoLook引擎: GET /api/v2/geolook/projects")
     print(f"🔎 A2A Agent Card: /.well-known/agent-card.json (discovery only)")
+    print(f"📦 内容资产: GET /api/v2/geo/assets/dashboard-summary")
+    print(f"📡 分发任务: POST /api/v2/geo/assets/dist-tasks")
+    print(f"⚖️  上海GEO合规校验: POST /api/v2/geo/compliance/check")
 
 
 @app.get("/api/health")

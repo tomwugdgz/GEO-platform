@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTO 白皮书 v1.1 · 从被 AI 看见到被机器信任</title>
+<style>
+:root{--bg:#F5F5F7;--fg:#1D1D1F;--accent:#FF5C1A;--panel:#FFFFFF;--line:#E3E3E6;--muted:#6E6E73}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.85;font-size:16px}
+#nav{position:fixed;left:0;top:0;bottom:0;width:278px;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:26px 18px 60px}
+#nav .brand{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin-bottom:6px}
+#nav .ver{font-size:12px;color:var(--muted);margin-bottom:22px}
+#nav a{display:block;text-decoration:none;color:var(--fg);font-size:13px;padding:5px 10px;border-radius:6px;border-left:2px solid transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#nav a:hover{background:#F5F5F7;border-left-color:var(--accent)}
+#nav a.lv2{font-weight:600;margin-top:10px}
+#nav a.lv3{padding-left:22px;color:var(--muted);font-size:12.5px}
+main{margin-left:278px;padding:52px 5vw 100px;max-width:1080px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px 34px;margin-bottom:44px;border-top:3px solid var(--accent)}
+.hero .k{font-size:12px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+.hero h1{font-size:27px;line-height:1.45;margin:12px 0 16px;font-weight:700}
+.hero .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:18px}
+h2{font-size:24px;margin:64px 0 20px;padding-bottom:12px;border-bottom:1px solid var(--line);font-weight:700;scroll-margin-top:24px}
+h3{font-size:19px;margin:38px 0 14px;font-weight:700;scroll-margin-top:24px}
+h4{font-size:16px;margin:26px 0 10px;color:#3A3A3C;font-weight:700;scroll-margin-top:24px}
+p{margin:14px 0}
+strong{font-weight:700}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(255,92,26,.28)}
+a:hover{border-bottom-color:var(--accent)}
+code{background:#EDEDF0;padding:2px 6px;border-radius:4px;font-size:13px;font-family:ui-monospace,Consolas,monospace}
+hr{border:0;border-top:1px solid var(--line);margin:40px 0}
+ul,ol{padding-left:24px;margin:14px 0}
+li{margin:7px 0}
+table{width:100%;border-collapse:collapse;margin:20px 0;background:var(--panel);font-size:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th{background:#EFEFF2;text-align:left;padding:11px 13px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 13px;border-bottom:1px solid #F0F0F2;vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:#FAFAFB}
+blockquote{margin:18px 0;padding:14px 18px;background:var(--panel);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;color:#3A3A3C;font-size:14.5px}
+blockquote.warn{background:#FFF6F1;border-left-color:var(--accent)}
+#top{position:fixed;right:26px;bottom:26px;background:var(--accent);color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;border:0;font-size:18px;box-shadow:0 4px 14px rgba(255,92,26,.32)}
+@media(max-width:900px){#nav{display:none}main{margin-left:0;padding:30px 20px 80px}table{display:block;overflow-x:auto}}
+</style></head><body>
+<nav id="nav"><div class="brand">MTO WHITEPAPER</div><div class="ver">v1.1 · 2026-11-11 修订</div><a class="lv2" href="#sec-1">从「被 AI 看见」到「被机器信任」——智能体自主交易时代的营销基础设施</a><a class="lv2" href="#sec-2">摘要</a><a class="lv2" href="#sec-3">第一章 消费决策的三次迁移</a><a class="lv3" href="#sec-4">1.1 第一代：纯人类决策（过去一百年）</a><a class="lv3" href="#sec-5">1.2 第二代：人机协同决策（当下正在发生）</a><a class="lv3" href="#sec-6">1.3 第三代：纯机器自主决策（未来形态）</a><a class="lv2" href="#sec-7">第二章 营销范式的代际迁移：SEO → GEO → MTO</a><a class="lv3" href="#sec-8">2.1 SEO：让人找到你</a><a class="lv3" href="#sec-9">2.2 GEO：让 AI 看见你</a><a class="lv3" href="#sec-10">2.3 MTO：让机器信任你</a><a class="lv3" href="#sec-11">2.4 AAO：同一场迁移的另一个命名（v1.1 新增）</a><a class="lv3" href="#sec-17">2.5 从 GEO 到 MTO：三条进化线（v1.1 新增）</a><a class="lv2" href="#sec-18">第三章 信任机制的结构性差异</a><a class="lv3" href="#sec-19">3.1 人类如何信任</a><a class="lv3" href="#sec-20">3.2 机器如何信任</a><a class="lv3" href="#sec-21">3.3 不可替代的人本资产</a><a class="lv2" href="#sec-22">第四章 MTO 的四层技术构成</a><a class="lv3" href="#sec-23">4.1 第一层：证据链层（Evidence Chain）</a><a class="lv3" href="#sec-24">4.2 第二层：机器可读层（Machine Readability）</a><a class="lv3" href="#sec-25">4.3 第三层：信任量化层（Trust Scoring）</a><a class="lv3" href="#sec-26">4.4 第四层：协议与执行层（Protocol &amp; Execution）</a><a class="lv2" href="#sec-27">第五章 支撑 MTO 的技术基础设施</a><a class="lv3" href="#sec-28">5.1 MCP：智能体与工具的连接层</a><a class="lv3" href="#sec-29">5.2 A2A：智能体之间的协同层</a><a class="lv3" href="#sec-30">5.3 Agentic Commerce：机器交易的授权与结算层</a><a class="lv3" href="#sec-31">5.4 尚待解决的结构性问题</a><a class="lv3" href="#sec-32">5.5 标准基线：GEO 团标、规范性引用文件与国际规范（v1.1 新增）</a><a class="lv2" href="#sec-38">第六章 市场信号与数据</a><a class="lv3" href="#sec-39">6.1 智能体部署进度</a><a class="lv3" href="#sec-40">6.2 市场规模</a><a class="lv3" href="#sec-41">6.3 机器已开始参与交易</a><a class="lv3" href="#sec-42">6.4 参照历史：品牌与流量的长期回报差异</a><a class="lv2" href="#sec-43">第七章 企业行动框架</a><a class="lv3" href="#sec-44">7.1 短期（0–12 个月）：完成 GEO 打底</a><a class="lv3" href="#sec-45">7.2 中期（12–36 个月）：把证据链资产化</a><a class="lv3" href="#sec-46">7.3 长期（36 个月以上）：建立机器可调用能力</a><a class="lv3" href="#sec-47">7.4 成熟度自评表</a><a class="lv2" href="#sec-48">第八章 成熟度诚实声明与风险边界</a><a class="lv3" href="#sec-49">8.1 成熟度分级</a><a class="lv3" href="#sec-50">8.2 四类风险</a><a class="lv3" href="#sec-51">8.3 时间判断</a><a class="lv2" href="#sec-52">第九章 结论</a><a class="lv2" href="#sec-53">附录 A：术语表</a><a class="lv2" href="#sec-54">附录 B：时间线</a><a class="lv2" href="#sec-55">附录 C：参考文献</a><a class="lv2" href="#sec-56">附录 D：标准速查、证据等级与并列留证清单（v1.1 新增）</a><a class="lv3" href="#sec-57">D.1 标准与规范速查</a><a class="lv3" href="#sec-58">D.2 证据等级（v1.1 新增章节适用）</a><a class="lv3" href="#sec-59">D.3 并列留证与待核清单（不合并、不选边）</a></nav>
+<main>
+<div class="hero"><div class="k">行业研究白皮书 · v1.1</div>
+<h1>从「被 AI 看见」到「被机器信任」<br>智能体自主交易时代的营销基础设施</h1>
+<div class="meta"><span>首发 2026 年 9 月</span><span>修订 2026 年 11 月 11 日</span><span>九章 + 四附录</span><span>约 2.8 万字</span></div></div>
+<p># MTO 白皮书</p>
+<h2 id="sec-1">从「被 AI 看见」到「被机器信任」——智能体自主交易时代的营销基础设施</h2>
+<p><strong>版本</strong>：v1.1（2026 年 11 月 11 日修订） <strong>首发日期</strong>：2026 年 9 月 <strong>修订日期</strong>：2026 年 11 月 11 日 <strong>文档性质</strong>：行业研究白皮书 <strong>适用读者</strong>：企业决策者、品牌与增长负责人、技术架构师、投资机构、标准化与合规从业者</p>
+<blockquote class="warn"><strong>v1.1 修订说明</strong>：本版保留 v1.0 的九章结构、全部成熟度声明与风险边界，新增三处内容——<br>① <strong>§2.4</strong> 裁定 AAO 与 MTO 的关系（AAO 四套定义并列留证、「升级」属行业叙事、二者正交分层且部分重叠）；<br>② <strong>§2.5</strong> 给出 GEO 进化为 MTO 的三条线（概念线 / 标准线 / 协议线），回答"AAO 与 GEO 如何进化为 MTO"；<br>③ <strong>§5.5</strong> 建立标准基线，引用中国广告协会 GEO 三项团体标准原文、其规范性引用文件、以及国际规范与学术基线。<br>材料来源：IMA「MTO&amp;GEO」知识库（<code>ima_kb_HwsiGRHP</code>，639 条）中的三份团标官方 PDF 与深度解读、<br>中国广告协会官网公告，以及 2026-11-11 完成的 16 个一手页面实测。<br>附录 D 给出标准对照矩阵与引用边界；<strong>新增内容不改变 MTO 仍处理论推演阶段这一基本判断</strong>。</blockquote>
+<hr>
+<h2 id="sec-2">摘要</h2>
+<p>过去二十年，营销的技术命题围绕「流量」展开：如何被搜索引擎收录、如何被推荐算法选中、如何被用户看见。这一逻辑在生成式 AI 普及后延伸为 <strong>GEO（Generative Engine Optimization，生成式引擎优化）</strong>——让品牌进入 AI 回答的候选答案池。</p>
+<p>但一个结构性变化正在进行：<strong>按下"购买"键的主体，正在从人迁移到机器</strong>。</p>
+<p>当用户向 AI 提问、由 AI 完成信息筛选、比较与建议时，决策链条已由"人独立完成"变为"机器初筛 + 人终选"。而在可预见的下一个阶段，随着个人健康智能体、生活智能体、购物智能体普及，机器将在用户授权范围内直接完成交易——<strong>购买动作本身不再经过人类</strong>。</p>
+<p>这对营销提出一个此前不存在的问题：<strong>当决策者是一台机器，它凭什么信任你？</strong></p>
+<p>本白皮书提出并系统论述 <strong>MTO（Machine Trust Optimization，机器信任优化）</strong>：一套面向机器自主交易时代的品牌信任资产治理方法论。其核心命题是——</p>
+<blockquote class=""><strong>GEO 解决"让 AI 愿意推荐你"（拿到入场资格）；MTO 解决"让机器敢直接买你"（实现自主交易）。</strong></blockquote>
+<p>全文分为三个层次：<strong>现象层</strong>（消费决策的三次迁移）、<strong>方法层</strong>（MTO 的四层技术构成）、<strong>行动层</strong>（企业从 GEO 到 MTO 的过渡路径），并附成熟度诚实声明、风险边界与参考文献。</p>
+<p><strong>v1.1 补充判断</strong>：2026 年 10 月，中国广告协会三项 GEO 团体标准（T/CAAAD 046 / 047 / 048—2026）发布并实施，GEO 第一次有了可对照的行业自律规范。这三项标准把「真实准确、可追溯、可复核、审慎承诺」写成条款，恰好覆盖 MTO 四层架构的<strong>前三层</strong>，却<strong>完全未触及 L4 协议与执行层</strong>——这正是 GEO 进化为 MTO 的制度接缝。与此同时，2025–2026 年流行的 <strong>AAO 并非标准术语</strong>，而是四套互不等价命名的集合；它与 MTO 是<strong>正交分层、部分重叠</strong>的关系，不是前后接力的两个代际。详见 §2.4 / §2.5 / §5.5。</p>
+<p><strong>本白皮书的立场</strong>：GEO 是当下企业应当立即布局的实操方向；MTO 目前仍处于理论推演与工程化探索阶段，尚未全面落地。任何以 MTO 名义兜售"确定性商业回报"的行为，均不符合本白皮书的判断。</p>
+<hr>
+<h2 id="sec-3">第一章 消费决策的三次迁移</h2>
+<p>理解 MTO 的前提，是理解消费决策的决策主体正在发生变化。这不是渠道变迁，而是<strong>决策权归属</strong>的迁移。</p>
+<h3 id="sec-4">1.1 第一代：纯人类决策（过去一百年）</h3>
+<p>在互联网普及之前，全部消费决策由人类独立完成。这一时代的关键特征是：<strong>决策不依赖可核验数据</strong>。</p>
+<p>人类在信息有限、比价成本极高的条件下做判断，因此只能依赖认知捷径——知名度、美誉度、口碑、品牌故事。企业营销的核心因此长期稳定在"占领人心"：通过广告建立记忆，通过口碑积累信任，通过品牌故事唤起情感认同。</p>
+<p>这套逻辑的有效性建立在两个前提上：其一，消费者无法低成本获取完整的客观信息；其二，品牌声誉是人被欺骗后最有效的长期约束机制。在这一框架下，"品牌心智"不仅是一种营销手段，也是一种<strong>信息不对称条件下的信任替代物</strong>。</p>
+<h3 id="sec-5">1.2 第二代：人机协同决策（当下正在发生）</h3>
+<p>生成式 AI 的普及改变了决策的<strong>信息获取结构</strong>。</p>
+<p>当前用户的典型购买路径已经变为：向 AI 提问 → 由 AI 检索、比较、生成候选建议 → 用户结合自身偏好与品牌认知做出最终选择。</p>
+<p>这一变化的关键不在"用户开始用 AI"，而在于<strong>筛选权发生了转移</strong>：</p>
+<ul><li><strong>机器负责筛选</strong>：机器完成客观上可比较的部分——参数比对、价格区间、评价聚合、合规性核查。机器不理解品牌故事，不被情怀打动，不受广告话术影响。</li><li><strong>人负责终选</strong>：人类在机器给出的候选集中，结合品牌好感、熟悉度、情感需求做出最终决定。</li></ul>
+<p>因此在第二代，<strong>营销被拆成了两个必须分别解决的任务</strong>：既要进入机器给出的候选集（GEO 的命题），又要在候选集中赢得人的最终选择（品牌心智的命题）。二者不可互相替代。</p>
+<h3 id="sec-6">1.3 第三代：纯机器自主决策（未来形态）</h3>
+<p>第三代的核心变化是<strong>终选权也转移给机器</strong>。</p>
+<p>当智能体具备持续记忆与授权能力后，其决策边界将大幅扩展。以健康消费为例，一个健康智能体可以长期跟踪用户的代谢指标、睡眠质量、慢病数据与营养缺口，据此判断某款产品是否适配；购物智能体则可以核验企业资质、验证产品证据链、横向比对全网性价比，并在用户授权范围内直接下单。</p>
+<p>在这一模式下，人类从"决策者"退为"授权者"与"兜底者"。日常重复性采购将不再经过人的逐项选择。</p>
+<p>这对营销是<strong>结构性</strong>而非边际性的冲击：当最终决策者是一台机器时，一百年来围绕"打动人心"构建的整套方法，其作用点消失了。</p>
+<p><strong>三代迁移对照</strong></p>
+<table><thead><tr><th>维度</th><th>第一代 纯人类决策</th><th>第二代 人机协同决策</th><th>第三代 机器自主决策</th></tr></thead><tbody><tr><td>决策主体</td><td>人</td><td>机器初筛 + 人终选</td><td>机器全权决策</td></tr><tr><td>信任来源</td><td>知名度、口碑、品牌故事</td><td>候选集由机器决定，终选由人决定</td><td>可核验证据链</td></tr><tr><td>营销命题</td><td>占领人心</td><td>进入候选集 + 赢得人心</td><td>通过机器核验</td></tr><tr><td>对应方法</td><td>品牌营销</td><td>GEO</td><td><strong>MTO（本白皮书主题）</strong></td></tr><tr><td>成熟度</td><td>成熟</td><td>正在普及</td><td>理论推演阶段，尚未全面落地</td></tr></tbody></table>
+<hr>
+<h2 id="sec-7">第二章 营销范式的代际迁移：SEO → GEO → MTO</h2>
+<p>营销方法的每一次代际更替，都由"决策入口"的变化触发。以决策入口为线索，可以清晰看到三代方法的递进关系。</p>
+<h3 id="sec-8">2.1 SEO：让人找到你</h3>
+<p>搜索引擎时代，入口是"关键词检索"。用户带着明确意图主动搜索，企业通过关键词布局、页面结构优化、外链建设争取更高排名。</p>
+<p>SEO 的信任逻辑是<strong>排名即信任代理</strong>：用户默认排名靠前的结果更权威。企业优化的对象是"被检索到的概率"。</p>
+<h3 id="sec-9">2.2 GEO：让 AI 看见你</h3>
+<p>生成式 AI 时代，入口从"检索列表"变为"综合回答"。用户不再浏览十条链接，而是直接接受一个由模型生成的、已整合完毕的答案。</p>
+<p>GEO 的核心命题是<strong>进入候选答案池</strong>：让品牌在用户提问时被 AI 正确理解、准确引用、合理推荐。</p>
+<p>与 SEO 的关键差异在于：</p>
+<table><thead><tr><th>维度</th><th>SEO</th><th>GEO</th></tr></thead><tbody><tr><td>入口形态</td><td>检索结果列表</td><td>生成式综合回答</td></tr><tr><td>优化对象</td><td>关键词排名</td><td>被引用与被推荐的概率</td></tr><tr><td>内容要求</td><td>关键词相关性、页面权重</td><td>结构化、可抽取、可验证的事实表达</td></tr><tr><td>竞争结果</td><td>抢占首页位置</td><td>进入候选答案池</td></tr><tr><td>失败后果</td><td>无流量</td><td>在 AI 回答中不可见</td></tr></tbody></table>
+<p>GEO 解决的仍是<strong>推荐层</strong>的问题：AI 愿意提到你。但它不解决<strong>交易层</strong>的问题：机器是否愿意为你承担交易责任。</p>
+<h3 id="sec-10">2.3 MTO：让机器信任你</h3>
+<p>当决策主体是机器时，信任的判定机制发生根本改变。</p>
+<p>人类信任的建立依赖情感、熟悉度与声誉；<strong>机器的信任只能建立在可核验的证据上</strong>。机器不"喜欢"任何品牌，它执行的是核验流程：主张是否可被独立验证？资质是否真实有效？链路是否可追溯？是否存在违规或处罚记录？</p>
+<p>MTO 的核心命题因此是：<strong>构建一套机器可验证的品牌信任证据链</strong>，使机器在自主交易时能够核验通过、并选择你。</p>
+<p><strong>三代方法对照</strong></p>
+<table><thead><tr><th>维度</th><th>SEO</th><th>GEO</th><th>MTO</th></tr></thead><tbody><tr><td>决策入口</td><td>搜索引擎</td><td>生成式 AI 问答</td><td>AI 智能体自主交易</td></tr><tr><td>解决的问题</td><td>被找到</td><td>被 AI 看见、被推荐</td><td>被机器信任、被机器选购</td></tr><tr><td>优化对象</td><td>排名</td><td>候选答案池</td><td>机器可验证证据链</td></tr><tr><td>信任基础</td><td>排名权威</td><td>引用可信度</td><td>可核验证据</td></tr><tr><td>类比定位</td><td>目录索引</td><td><strong>入场资格</strong></td><td><strong>交易通行证</strong></td></tr><tr><td>当前成熟度</td><td>成熟</td><td>企业正在布局</td><td>理论推演阶段</td></tr></tbody></table>
+<p><strong>关键判断：三者是叠加关系，不是替代关系。</strong></p>
+<p>SEO 的存量价值不会消失，GEO 不会取代品牌建设，MTO 也不会让 GEO 失效。三代方法服务于不同的决策场景：只要一天还存在"人自己搜索"，SEO 就有价值；只要一天还存在"人问 AI 后自己下单"，GEO 就有价值；只有当机器真正开始自主交易，MTO 才会从方法演变为必需。</p>
+<h3 id="sec-11">2.4 AAO：同一场迁移的另一个命名（v1.1 新增）</h3>
+<p>2025–2026 年，行业里出现了一个与 MTO 高度相似、又常被写成"GEO 下一站"的缩写：<strong>AAO</strong>。若不做裁定，很容易把「AAO 与 GEO 如何进化为 MTO」写成同义反复。本节的结论是：<strong>AAO 不是一个已被标准组织采纳的术语，而是四套互不等价命名的集合；它与 MTO 是正交分层、部分重叠的关系，不是前后接力的两个代际。</strong></p>
+<h4 id="sec-12">2.4.1 四套定义并列留证，不择一、不合并</h4>
+<table><thead><tr><th>#</th><th>全称</th><th>提出/发布主体</th><th>时间（原文口径）</th><th>关键表述</th></tr></thead><tbody><tr><td>A</td><td>AI Agent Optimization</td><td>无可考证首次提出者；可追溯 awoo.ai、fullfan.tw 等</td><td>最早自述 2025-09-09</td><td>让网站更容易被 AI Agent 找到、理解与判断</td></tr><tr><td>B</td><td>Assistive Agent Optimization</td><td>Jason Barnard（Kalicube）/ Search Engine Land</td><td><strong>两值并存</strong>：自有页称 coined 2025；SEL 文章 2026-02-24</td><td>"be chosen when no human is in the loop"</td></tr><tr><td>C</td><td>Agentic Answer Optimization</td><td>环曜 AIVO</td><td>页面自述 2026-08-11</td><td>"GEO 是让人信，AAO 是让机器挑"</td></tr><tr><td>D</td><td>Agentic/Agent Optimization</td><td>众通社 GEO 中心</td><td>V1.0 2026-09-29</td><td>面向各类 Agent 提供可调用事实、参数、库存、报价、转人工规则</td></tr></tbody></table>
+<blockquote class="warn">⚠️ <strong>并列留证</strong>：定义 D 同页出现三种英文全称写法，标题写 4 个缩写却称"五阶演进"；定义 B 的 coined 年份两处不一致。本白皮书<strong>不合并、不选边</strong>。<br><strong>无任何标准组织采纳 AAO 缩写</strong>；机构自述的操作规范亦明示"属机构实践方法论公开版，非国家/行业强制性标准"[R8][R9]。</blockquote>
+<h4 id="sec-13">2.4.2 「AAO 是 GEO 的升级」是行业叙事，不是标准代际</h4>
+<p>三种说法结构互相冲突：</p>
+<table><thead><tr><th>说法</th><th>结构</th><th>判读</th></tr></thead><tbody><tr><td>第四阶（线性接棒）</td><td>SEO → AEO → GEO → AAO → MEO</td><td>层级数与命名各家不同</td></tr><tr><td>嵌套屋顶</td><td>「AAO contains AIEO contains AEO contains SEO」</td><td>与线性说<strong>结构冲突</strong></td></tr><tr><td>结构化升级</td><td>GEO 是信任地基，AAO 是自动化成交引擎</td><td>与本白皮书「递进双层」几乎同构</td></tr></tbody></table>
+<p><strong>「升级」是叙事共识，不是可验证的代际标准。</strong> 更值得注意的是：MTO 自身也定位为「GEO 的递进升级」——两者在这一层是<strong>重叠</strong>，不是两个先后接力的新阶段。</p>
+<h4 id="sec-14">2.4.3 反而是 GEO 有硬锚点</h4>
+<p>Aggarwal 等《GEO: Generative Engine Optimization》（arXiv:2311.09735，KDD 2024，ACM DOI 10.1145/3637528.3671900）是 GEO 的一手学术来源，提出 GEO 框架、可见度指标与 GEO-bench 基准，摘要原文为「boost visibility by <strong>up to 40%</strong>」——这是<strong>上界</strong>，且原文同时声明「efficacy varies across domains」[R6]。</p>
+<blockquote class="warn">⚠️ 广泛流传的「加统计数据 +37%」「专家引述 +22%」「1 万条查询 / 25 领域」等细分数字，未从一手页面核实，<strong>本白皮书不采用</strong>，亦不作为任何效果承诺。</blockquote>
+<h4 id="sec-15">2.4.4 AAO ↔ MTO 关系裁定（AI 推理，非事实陈述）</h4>
+<blockquote class=""><strong>本节为 D 级推理</strong>：基于上述 A/B/C 级材料推演，不写成行业共识。</blockquote>
+<table><thead><tr><th>维度</th><th>MTO</th><th>AAO（四套定义的最大公约数）</th></tr></thead><tbody><tr><td>对 GEO 的表述</td><td>GEO 是地基，MTO 是地基上盖的房子</td><td>GEO 是信任地基，AAO 是自动化成交引擎</td></tr><tr><td>终点</td><td>让机器敢直接买你</td><td>无人介入时仍被选中 / 被实际执行</td></tr><tr><td>关键机制</td><td>验证 → 信任 → 成交</td><td>检索 → 选中 → 调用 → 执行</td></tr></tbody></table>
+<ul><li><strong>高度重叠</strong>：MTO 的 <strong>L2 机器可读层</strong>与 <strong>L4 协议与执行层</strong>。</li><li><strong>MTO 独有</strong>：L1 证据链治理、L3 信任量化。</li><li><strong>AAO 独有</strong>：业务 API、授权与结算、接口分级与人工兜底、以及"被实际执行"的度量。</li></ul>
+<p>因此裁定为<strong>正交分层、部分重叠</strong>：不取「同义不同名」，也不取「互相包含」。AAO 对 MTO 的价值不是换个名字，而是<strong>把 L4 从「接口就绪」补成「可被调用且可复算」，把 L1 从「内部台账」补成「外部可独立核验」</strong>。</p>
+<h4 id="sec-16">2.4.5 边界：三条不写</h4>
+<ol><li>不把 AAO 写成 MTO 的前一阶段，也不把「五阶演进」写成统一层级。</li><li>不引用未核实的厂商基建与效果承诺（如「比 GEO 高 30–50%」）。</li><li>不因本节改动 MTO Score 的四维权重，不把 L3 信任量化写成决策依据。</li></ol>
+<h3 id="sec-17">2.5 从 GEO 到 MTO：三条进化线（v1.1 新增）</h3>
+<p>「进化」容易被理解为一代取代一代。但 §2.3 已判定三者是叠加关系。更准确的说法是：<strong>同一套品牌事实资产，被三层规则逐层加约束，从而从「供人阅读」变成「供机器核验」</strong>。</p>
+<table><thead><tr><th>进化线</th><th>发生了什么</th><th>状态</th></tr></thead><tbody><tr><td><strong>概念线</strong></td><td>SEO（被找到）→ GEO（被 AI 看见）→ MTO（被机器信任）；AAO 是同期另一套命名，不构成必经阶段</td><td>行业叙事，非标准代际</td></tr><tr><td><strong>标准线</strong></td><td>2026 年 GEO 团体标准发布，把「真实准确 / 可追溯 / 可复核 / 审慎承诺」从倡议写成可对照条款</td><td><strong>已落地</strong>，见 §5.5</td></tr><tr><td><strong>协议线</strong></td><td>MCP 连接工具与数据、A2A 发现与协同、Agentic Commerce 授权与结算</td><td>规范已立，生态未收敛</td></tr></tbody></table>
+<p><strong>标准线是本版最关键的发现。</strong> 三项团标覆盖 MTO 的 L1 / L2 / L3，却<strong>集体留白 L4</strong>。这意味着：</p>
+<ul><li>GEO 不再只是"做法"，而有了<strong>制度化的入口要求</strong>：谁能做、怎么测、哪些内容源可信；</li><li>这些要求与 MTO 前三层使用<strong>几乎同一套语言</strong>（证据可溯源、计算可复算、结论可复核）；</li><li>但从「被 AI 引用」到「被机器调用并下单」，中间缺的恰是<strong>协议与执行</strong>——目前<strong>没有任何团体标准、国家标准或国际标准覆盖这一层</strong>。</li></ul>
+<p>因此，GEO 进化为 MTO 不是"把 GEO 做得更好"，而是<strong>在 GEO 已标准化的前三层之上，补出一个尚无标准可依的第四层</strong>。这也解释了为什么 MTO 必须保持理论推演阶段的自我定位：L4 既无标准，也无规模化的真实交易场景可供验证。</p>
+<blockquote class="warn">⚠️ <strong>并列留证</strong>：关于 MTO 概念的提出者，现有材料存在三种口径（张继学 / Tom Wu / 布丁 BrandIn 自研命名）[R17]，本白皮书<strong>并列留证、不选边</strong>，亦不以此作为方法有效性的依据。</blockquote>
+<hr>
+<h2 id="sec-18">第三章 信任机制的结构性差异</h2>
+<p>MTO 之所以是一个独立命题，而非 GEO 的延伸功能，根源在于<strong>人类信任与机器信任的判定机制不同</strong>。</p>
+<h3 id="sec-19">3.1 人类如何信任</h3>
+<p>人类信任是<strong>启发式</strong>的：依赖品牌知名度、他人评价、情感联结、价格信号。它的优势是成本极低，劣势是容易被操纵——广告、话术、虚假流量都可以影响人类判断。</p>
+<h3 id="sec-20">3.2 机器如何信任</h3>
+<p>机器信任是<strong>程序化</strong>的：它不评估"感觉"，只评估"可否验证"。以下要素构成机器核验的主要对象：</p>
+<table><thead><tr><th>证据类别</th><th>具体形态</th><th>机器可验证性</th></tr></thead><tbody><tr><td>结构化产品数据</td><td>成分、规格、参数、标准化的属性表</td><td>高</td></tr><tr><td>第三方检测报告</td><td>权威机构出具的质检、安全、性能报告</td><td>高（可验证签发方）</td></tr><tr><td>合规资质</td><td>生产许可、认证、备案</td><td>高（可对接官方数据库）</td></tr><tr><td>溯源链路</td><td>原料来源、生产批次、物流轨迹</td><td>中高（取决于链路数字化程度）</td></tr><tr><td>真实用户数据</td><td>随访记录、使用效果客观指标</td><td>中（需防伪与样本代表性）</td></tr><tr><td>违规与处罚记录</td><td>行政处罚、诉讼、召回记录</td><td>高</td></tr><tr><td>广告与宣传合规性</td><td>是否存在绝对化用语、虚假宣称</td><td>高</td></tr></tbody></table>
+<p>机器核验的一个关键特性是<strong>否定性证据同样重要</strong>："没有违规记录"与"有检测报告"在机器决策中具有同等权重。这意味着企业不仅要建设正面证据，还必须控制负面记录。</p>
+<h3 id="sec-21">3.3 不可替代的人本资产</h3>
+<p>必须指出：<strong>品牌心智在第三代不会失效，但作用点会后移</strong>。</p>
+<p>在机器初筛后的候选集中，人类仍然偏好熟悉的品牌；在情绪价值类、安全兜底类产品中，品牌依然是最终决策的重要变量。MTO 改变的是"进入候选集的方式"，而非"人心的价值"。</p>
+<hr>
+<h2 id="sec-22">第四章 MTO 的四层技术构成</h2>
+<p>MTO 不是单点工具，而是一套分层能力。以下四层构成其完整技术栈，缺任何一层都无法形成闭环。</p>
+<h3 id="sec-23">4.1 第一层：证据链层（Evidence Chain）</h3>
+<p><strong>目标</strong>：把分散在企业各处的产品主张，重构为可被独立核验的结构化证据。</p>
+<p>企业当前的典型问题是：证据存在，但<strong>不可机器消费</strong>。质检报告是 PDF 扫描件，资质证书是图片，产品参数散落在详情页文案里，溯源信息停留在内部系统。</p>
+<p>本层要完成三件事：</p>
+<ol><li><strong>证据清单化</strong>：明确该品类产品需要哪些证据才算完整（成分、检测、资质、溯源、合规、评价）。</li><li><strong>证据结构化</strong>：把非结构化材料（PDF、图片、文案）转换为带字段说明的结构化数据。</li><li><strong>证据关联化</strong>：把"产品 — 主张 — 证据"三者建立明确映射。任何一条对外主张，都必须能指向支撑它的证据。</li></ol>
+<p><strong>判断标准</strong>：给定一条产品主张，能否在系统中定位到支撑它的原始证据，并验证证据的签发方与有效期。</p>
+<h3 id="sec-24">4.2 第二层：机器可读层（Machine Readability）</h3>
+<p><strong>目标</strong>：让机器能够<strong>无歧义地读取</strong>上述证据。</p>
+<p>机器可读不是"把内容放到网上"，而是要求：字段命名标准化、单位与口径明确、语义无歧义、可被程序直接解析。</p>
+<p>本层的具体工作包括：</p>
+<ul><li>采用结构化数据格式描述产品属性与证据</li><li>建立企业级事实库，保证同一事实在不同渠道的表述一致</li><li>避免依赖图片、扫描件、口语化文案承载关键事实</li><li>通过 MCP（Model Context Protocol）等标准接口向 AI 系统暴露能力与数据</li></ul>
+<p><strong>判断标准</strong>：在不做人工解释的前提下，机器能否准确提取"该产品符合哪项标准、由谁检测、何时检测、结论为何"。</p>
+<h3 id="sec-25">4.3 第三层：信任量化层（Trust Scoring）</h3>
+<p><strong>目标</strong>：把"信任"从模糊判断转化为可测量、可对比、可追踪的指标。</p>
+<p>这一层是整个 MTO 中最不成熟、也最具实验性的部分。其核心挑战在于：<strong>信任分必须可由第三方独立复算</strong>，否则只是又一个黑盒。</p>
+<p>设计原则：</p>
+<ol><li><strong>可复算</strong>：给定原始证据，任何第三方都应能算出相同分数</li><li><strong>可解释</strong>：分数必须能归因到具体证据项，而非单一综合值</li><li><strong>可审计</strong>：保留计算过程与证据快照，支持追溯</li><li><strong>防操纵</strong>：对自我声明型证据与第三方验证型证据赋予不同权重</li></ol>
+<p><strong>必须声明</strong>：当前任何 MTO 信任量化指标均<strong>未经过真实交易场景验证</strong>，不具备作为商业决策依据的有效性。企业不应基于信任分对外做出承诺。</p>
+<h3 id="sec-26">4.4 第四层：协议与执行层（Protocol &amp; Execution）</h3>
+<p><strong>目标</strong>：让品牌核验能力<strong>被机器直接调用</strong>。</p>
+<p>前三层解决"证据存在且可读"，本层解决"机器如何调用"。这依赖三类协议：</p>
+<ul><li><strong>MCP（Model Context Protocol）</strong>：解决智能体与工具、数据源之间的连接标准化</li><li><strong>A2A（Agent-to-Agent）</strong>：解决智能体之间的横向协同与任务委派</li><li><strong>Agentic Commerce 协议</strong>：解决机器发起的交易授权、支付与结算</li></ul>
+<p><strong>判断标准</strong>：外部智能体能否在不依赖人工对接的前提下，自主发现、授权、调用你的核验能力。</p>
+<hr>
+<h2 id="sec-27">第五章 支撑 MTO 的技术基础设施</h2>
+<p>MTO 的可行性依赖三个正在成熟的基础设施层。以下为截至 2026 年 9 月的公开进展。</p>
+<h3 id="sec-28">5.1 MCP：智能体与工具的连接层</h3>
+<p>MCP（Model Context Protocol）由 Anthropic 于 2024 年 11 月发布，用于标准化 AI 系统安全、统一地访问外部工具与数据。2025 年 12 月，MCP 被捐赠给 Linux Foundation 旗下的 Agentic AI Foundation（AAIF），从企业私有标准转为中立治理。</p>
+<blockquote class="warn">⚠️ <strong>口径待核（2026-11-11 校准）</strong>：「2025 年 12 月捐赠 AAIF」未取得官方发布页，暂不作事实引用；MCP 官方 Versioning 页显示当前规范版本为 <code>2026-07-28</code>。本平台当前<strong>未实现</strong>官方 MCP 传输层，仅提供 <code>mcp/server.json</code> 清单模板（不含 <code>remotes</code> / <code>packages</code>，不构成可安装的 MCP Server）。</blockquote>
+<p>其价值在于<strong>降低接入成本与提升可审计性</strong>：相较传统为每个模型单独编写集成代码的模式，MCP 提供一次开发、多模型通用的接入方式，并支持基于令牌的细粒度权限控制与审计。</p>
+<h3 id="sec-29">5.2 A2A：智能体之间的协同层</h3>
+<p>A2A（Agent-to-Agent）协议由 Google 于 2025 年 4 月推出，后同样捐赠给 Linux Foundation。其定位是解决智能体之间的横向协同。</p>
+<blockquote class="warn">⚠️ <strong>版本口径待核（2026-11-11 校准）</strong>：A2A 官方规范页标注 <code>Latest Released Version 1.0.0</code>，协议版本协商使用 <code>Major.Minor</code>（<code>1.0</code>）；该页未明文声明维护方。本平台已发布符合 v1.0 字段结构的 Agent Card（发现层），但<strong>未实现</strong> A2A 任务端点。</blockquote>
+<p>核心技术组件：</p>
+<ul><li><strong>Agent Card（智能体卡片）</strong>：描述智能体的能力、认证要求、输入输出模态，使智能体之间可相互发现与评估</li><li><strong>Task（任务对象）</strong>：管理跨智能体工作的全生命周期状态（提交、执行中、需输入、已完成、已失败）</li></ul>
+<p>交互流程通常分为三阶段：<strong>发现（Discovery）→ 认证（Authentication）→ 通信（Communication）</strong>，通信多采用 JSON-RPC over HTTPS。</p>
+<p>对 MTO 的意义：A2A 使"品牌核验能力"得以作为一种<strong>可被外部智能体调用的服务</strong>存在。如果没有 A2A 这类协议，证据链只能等待被检索，无法被主动调用。</p>
+<h3 id="sec-30">5.3 Agentic Commerce：机器交易的授权与结算层</h3>
+<p>当前主流路线包括：</p>
+<ul><li><strong>支付网络路线</strong>：Mastercard 推出的 Agent Pay 与 Agentic Tokens，基于令牌化技术将 AI 智能体与具体用户绑定，在保护支付凭证的前提下支持智能体发起交易</li><li><strong>平台闭环路线</strong>：OpenAI 与 Stripe 的组合，面向对话式界面</li><li><strong>开放协议路线</strong>：Google AP2，面向经授权的智能体交易</li></ul>
+<p>这一层尚未收敛，不同路线面向不同生态。企业在布局时应关注<strong>协议中立性</strong>，避免绑定单一生态。</p>
+<blockquote class="warn">⚠️ <strong>来源待核（2026-11-11 校准）</strong>：Mastercard Agent Pay 未取得官方发布页；ACP / AP2 / UCP 三条路线的发布主体、日期与状态各异，<strong>不存在统一的「Agentic Commerce 标准」</strong>。本段仅作行业信号，不作事实引用，亦不承诺本平台已支持自主结算。</blockquote>
+<h3 id="sec-31">5.4 尚待解决的结构性问题</h3>
+<p>技术基础设施之外，以下问题尚无成熟答案：</p>
+<ul><li><strong>意图误读</strong>：智能体可能理解错误用户真实需求</li><li><strong>风控冲突</strong>：现有反欺诈系统针对人类行为模式设计，智能体的高频、跨地域、非典型时段交易易被判定为异常</li><li><strong>责任归属</strong>：交易出错时，责任在用户、智能体开发者还是零售商</li><li><strong>机器速度争议解决</strong>：传统法律与仲裁体系无法处理智能体交易产生的争议量级，已有面向机器可读的争议解决协议提案（Agentic Dispute Protocol，IETF Internet-Draft）</li></ul>
+<h3 id="sec-32">5.5 标准基线：GEO 团标、规范性引用文件与国际规范（v1.1 新增）</h3>
+<p>v1.0 把 MCP / A2A / Agentic Commerce 视为"正在成熟的技术基础设施"。但自 2026 年 10 月起，GEO 已经不只是协议与工具的问题——<strong>它有了成文的行业自律规范</strong>。本节按三层列出可引用的标准，并给出性质判定。判断原则只有一条：<strong>能否作合规依据，取决于标准的性质，而不是名称里有没有「标准」二字。</strong></p>
+<h4 id="sec-33">5.5.1 第一层：GEO 团体标准（中国广告协会，三项）</h4>
+<p>2026 年，中国广告协会提出并归口的三项 GEO 团体标准正式发布，自 <strong>2026 年 10 月 23 日起实施</strong>，覆盖服务供给、效果验证、内容规范全链路 [R1][R2][R3][R4]。</p>
+<table><thead><tr><th>标准号</th><th>名称</th><th>核心规定（章标题口径）</th><th>MTO 映射</th></tr></thead><tbody><tr><td><strong>T/CAAAD 046—2026</strong></td><td>生成式引擎优化服务要求</td><td>基本原则（真实准确 / 用户价值与公平竞争 / 透明可复核与审慎承诺 / 信息披露）、服务主体资质、搜索请求样本管理、委托材料核验、实施与过程记录、GEO 语料与可信内容源、技术适配与行为边界、数据留存与安全、服务结案与验收</td><td><strong>L1 证据链层</strong></td></tr><tr><td><strong>T/CAAAD 047—2026</strong></td><td>生成式引擎优化效果监测与验证要求</td><td>真实性 / 一致性 / <strong>可追溯性</strong> / 独立性；意图短语集、基线采样、重复采样与时间窗口、纯净监测环境、监测指标体系、动态预警、效果验证与抽样复核、交付物与原始数据留存、机构资质准入</td><td><strong>L3 信任量化层</strong>（可复算 / 可审计）</td></tr><tr><td><strong>T/CAAAD 048—2026</strong></td><td>生成式引擎优化内容源主体分类分级与选用要求</td><td>内容源主体分类、分级评估模型、<strong>信息可溯源性</strong>、选用与退出管理、评估与复核</td><td><strong>L2 机器可读层 + L1 上游</strong></td></tr></tbody></table>
+<blockquote class="warn">⚠️ <strong>日期口径并列留证，不合并</strong>：三份标准封面标注「2026-10-13 发布 / 2026-10-23 实施」[R2][R3][R4]；中国广告协会官网公告发布日期为 <strong>2026-10-14</strong>[R1]；全国团体标准信息平台所载《批准发布的公告》落款为 <strong>2026-09-23</strong>[R5]。三者分属「标准封面 / 官网新闻 / 批准公告」不同文件类型，本白皮书<strong>各自标注、不统一成一个日期</strong>。<br>⚠️ <strong>名称口径并列留证</strong>：官网与标准封面作「效果监测与验证要求」「内容源主体分类分级与选用要求」[R1][R3][R4]；批准公告 PDF 作「效果检测与验证要求」「可信内容源分类分级与选用要求」[R5]。本白皮书以<strong>标准封面与官网</strong>为准，公告异文并列留证。</blockquote>
+<p><strong>与 MTO 直接相关的关键条文要点</strong>（仅转述公开定义与原则，不转载条文全文）：</p>
+<ul><li><strong>T/CAAAD 046 §3.1</strong> 把生成式引擎的「请求方」界定为「向生成式引擎发起查询、指令或者其他交互的<strong>自然人或者其他使用主体</strong>」。这为"机器成为请求方"留出了解释空间。→ *AI 推理：标准本身未明指 AI 智能体，不应据此宣称标准已覆盖机器自主交易。*</li><li><strong>T/CAAAD 046 §3.2</strong> 将 GEO 定义为「基于<strong>真实、准确、合法</strong>的信息……提升目标对象在生成式引擎中的可理解性、可采纳性与可引用性」——与本白皮书 §3.2「机器只评估可否验证」同源。</li><li><strong>T/CAAAD 046 §5.3「透明可复核与审慎承诺」</strong>：要求关键服务记录与报告依据留痕、「保证关键结论可追溯、可复核」，并明确「<strong>不应作出或者要求作出不当效果承诺</strong>」。这与本白皮书 §8.2「反对概念透支」、以及「不承诺排名」的红线完全一致。</li><li><strong>T/CAAAD 047 §3.3</strong> 明确「诱导性意图短语所得回答不能代表真实用户的自然查询召回情况，<strong>不应作为效果证明</strong>」；<strong>§3.6</strong> 定义「基线」为优化实施前按相同维度固定采集的初始水平。</li><li><strong>T/CAAAD 047 §5.3「可追溯性」</strong>：监测方法、采样过程与计算过程「应可被<strong>独立重复</strong>」，每项结果应可追溯至意图短语、查询标识符、查询时间、平台入口、环境状态、回答快照、采集日志、<strong>记录文件哈希值</strong>与统计明细；<strong>§5.4「独立性」</strong>要求对外证明用的验证结论不得由同一项目的优化实施方出具。</li></ul>
+<p>→ 这几乎就是本白皮书 §4.3「可复算 / 可解释 / 可审计 / 防操纵」的标准化表述。差别在于：<strong>团标规范的是 GEO 效果监测，MTO 的 L3 信任分数仍未经过真实交易场景验证</strong>。</p>
+<ul><li><strong>T/CAAAD 048 §3.2</strong> 定义「信息可溯源性」为「内容源提供的信息能够被追溯至其原始来源、验证其真实性及历史变更记录的能力」——直接对应本白皮书 §4.1 的证据关联化。</li></ul>
+<p><strong>三项标准与 MTO 四层的覆盖矩阵</strong></p>
+<table><thead><tr><th>MTO 层</th><th>046 服务要求</th><th>047 监测与验证</th><th>048 内容源</th><th>覆盖判断</th></tr></thead><tbody><tr><td>L1 证据链层</td><td>● 过程记录、材料核验、发布记录、数据留存</td><td>○ 原始数据留存</td><td>● 信息可溯源性</td><td><strong>已覆盖</strong></td></tr><tr><td>L2 机器可读层</td><td>● 语料与内容表达、技术适配</td><td>○ 监测要素结构化</td><td>● 分类分级模型</td><td><strong>已覆盖</strong></td></tr><tr><td>L3 信任量化层</td><td>○ 验收与改进</td><td>● 指标体系、可复算、可审计、独立性</td><td>○ 分级评估</td><td><strong>已覆盖（限于 GEO 效果）</strong></td></tr><tr><td><strong>L4 协议与执行层</strong></td><td>—</td><td>—</td><td>—</td><td><strong>全部空白</strong></td></tr></tbody></table>
+<blockquote class=""><strong>结论</strong>：三项团标为 MTO 的前三层铺好了制度地基，但<strong>没有任何一份覆盖 L4</strong>——外部智能体的自主发现、鉴权、调用、授权与结算，目前仍无标准可依。这正是 §2.5 所说「GEO 进化为 MTO 的制度接缝」，也是 MTO 必须保持「理论推演阶段」定位的根本原因。</blockquote>
+<h4 id="sec-34">5.5.2 第二层：相关文件标准（起草规则与规范性引用文件）</h4>
+<p>三项团标的<strong>前言</strong>均声明按 <strong>GB/T 1.1—2020《标准化工作导则 第 1 部分：标准化文件的结构和起草规则》</strong> 起草；第 2 章「规范性引用文件」又把四套既有国家标准纳入，构成"文件标准"层 [R2][R3][R4][R15]。</p>
+<table><thead><tr><th>文件</th><th>性质</th><th>被谁引用</th><th>对 MTO 的意义</th></tr></thead><tbody><tr><td><strong>GB/T 1.1—2020</strong> 标准化工作导则 第 1 部分</td><td>推荐性国标</td><td>三项团标前言</td><td>统一术语、结构与条款写法；使"要求"可被机器解析与对照</td></tr><tr><td><strong>GB/T 41867—2022</strong> 信息技术 人工智能 术语</td><td>推荐性国标</td><td>046</td><td>生成式引擎、人工智能相关术语的共同基线</td></tr><tr><td><strong>GB 45438—2025</strong> 网络安全技术 人工智能生成合成内容标识方法</td><td><strong>强制性国标</strong></td><td>046 / 048</td><td>内容来源与生成标识可被机器判定，是 L1 否定性证据的制度来源</td></tr><tr><td><strong>GB/T 35273</strong> 信息安全技术 个人信息安全规范</td><td>推荐性国标</td><td>047</td><td>监测采样、回答快照与数据留存的合规边界</td></tr><tr><td><strong>GB/T 4754—2017</strong> 国民经济行业分类（含第 1 号修改单）</td><td>推荐性国标</td><td>048</td><td>内容源主体分类的编码基础</td></tr></tbody></table>
+<p>这一层说明：<strong>GEO 标准不是孤立的行业自律文本</strong>，而是嵌在既有国家标准体系里——AI 术语、生成内容标识、个人信息、行业分类四条线同时生效。企业在建设证据链时，不能只盯"AI 可见度"，还要满足这些上位文件的约束。</p>
+<h4 id="sec-35">5.5.3 第三层：国际标准与国际规范</h4>
+<table><thead><tr><th>规范</th><th>发布方 / 性质</th><th>与 MTO 的关系</th></tr></thead><tbody><tr><td><strong>ISO/IEC 42001:2023</strong> Information technology — Artificial intelligence — Management system</td><td>ISO/IEC <strong>国际标准</strong>（2023-12，Edition 1，可认证）</td><td>组织级 AI 治理与全生命周期风险管理；我国等同采用为 <strong>GB/T 45081—2024</strong>（2024-11-28 实施）[R14]</td></tr><tr><td><strong>ISO/IEC 27001:2022</strong> 信息安全管理体系 要求</td><td>ISO/IEC <strong>国际标准</strong>（2022-10，Edition 3）</td><td><strong>被 T/CAAAD 046 §6.1.4 明文引用</strong>为服务管理成熟度参考（且明确"不应作为强制条件"）；对应 L1 证据链的数据安全</td></tr><tr><td><strong>W3C JSON-LD 1.1</strong>（2020-07-16 Recommendation）</td><td>W3C <strong>正式推荐标准</strong></td><td>L2 机器可读的语法基线，结构化事实表达 [R12]</td></tr><tr><td><strong>Schema.org 词汇</strong></td><td>社区维护词汇表</td><td>事实结构化常用词表。⚠️ 官网正文本次抓取未成功，仅官方仓库与 W3C 文档中的引用可核，不作符合性宣称</td></tr><tr><td><strong>llms.txt</strong>（llmstxt.org；2024-09-03 提案 / v2 2026-08-10）</td><td><strong>社区提案，非正式标准</strong></td><td>站点级机器可读入口。本白皮书据此纠正 v1.0 相关文档中「llms.txt 标准」的措辞 [R13]</td></tr><tr><td><strong>MCP Specification <code>2026-07-28</code></strong></td><td>行业规范（非 ISO/IEC 标准）</td><td>L4 工具与数据连接 [R10]</td></tr><tr><td><strong>A2A Protocol v1.0.0</strong></td><td>行业规范（非 ISO/IEC 标准）</td><td>L4 Agent Card 能力发现。⚠️ 官方规范页未明文声明维护方 [R11]</td></tr><tr><td><strong>ACP（2025-09-29，Apache-2.0）/ AP2（2025-09-16）/ UCP</strong></td><td>三条并行路线</td><td>授权与结算。<strong>不存在统一的「Agentic Commerce 标准」</strong> [R16]</td></tr><tr><td><strong>Agentic Dispute Protocol</strong>（IETF Internet-Draft）</td><td>提案阶段</td><td>机器速度争议解决，尚未成为标准</td></tr><tr><td><strong>KDD 2024 GEO 论文</strong></td><td>学术基线（非标准）</td><td>GEO 方法与可见度指标的来源，不作合规依据 [R6]</td></tr></tbody></table>
+<h4 id="sec-36">5.5.4 标准性质分级：防止把"规范"读成"法规"</h4>
+<table><thead><tr><th>性质</th><th>本白皮书涉及的例子</th><th>能否作合规依据</th></tr></thead><tbody><tr><td>强制性国家标准（GB）</td><td>GB 45438—2025</td><td>是</td></tr><tr><td>推荐性国家标准（GB/T）</td><td>GB/T 1.1—2020、GB/T 41867—2022、GB/T 35273、GB/T 4754—2017</td><td>依法律法规引用或合同约定</td></tr><tr><td>团体标准（T/）</td><td>T/CAAAD 046 / 047 / 048—2026</td><td><strong>行业自律 / 合同约定，非强制</strong></td></tr><tr><td>国际标准（ISO/IEC）</td><td>ISO/IEC 42001:2023、ISO/IEC 27001:2022</td><td>自愿认证；不等同于法律合规</td></tr><tr><td>W3C Recommendation</td><td>JSON-LD 1.1</td><td>技术互操作，非法规</td></tr><tr><td>社区提案</td><td>llms.txt</td><td><strong>否</strong></td></tr><tr><td>行业规范 / 草案</td><td>MCP、A2A、ACP、AP2、UCP、IETF Draft</td><td><strong>否</strong></td></tr><tr><td>学术文献</td><td>KDD 2024 GEO 论文</td><td>否，仅为方法来源</td></tr><tr><td><strong>本白皮书 / MTO</strong></td><td>—</td><td><strong>否。MTO 无任何标准地位，仍处理论推演阶段</strong></td></tr></tbody></table>
+<h4 id="sec-37">5.5.5 引用边界与版权声明</h4>
+<ul><li>三份 T/CAAAD 标准 PDF 首页均载有版权声明：版权归中国广告协会所有，未经许可不得复制、印刷、出版、翻译、传播、发行、合订和宣贯，亦不得未经允许采用其具体内容编制中国广告协会以外的各类标准和技术文件。<strong>本白皮书仅引用标准名称、编号、发布日期、章节标题与公开的定义/原则要点，不转载条文全文，不据以编制任何标准文件。</strong></li><li>另有两套 GEO 团体标准见诸行业报道：中国商务广告协会 <strong>T/CAACCHINA 001—005—2026</strong>（五部分）与中国新闻技术工作者联合会 <strong>T/CAPT 026—2026</strong>。二者编号来自二手转述，<strong>未逐份取得标准原文，本白皮书并列留证、不作事实引用</strong>。</li><li>国际标准部分仅引用名称、编号、发布机构与年份；未核实具体条款内容，<strong>不作任何符合性或认证宣称</strong>。</li><li>本节所有「AI 推理」「待核」「并列留证」标注均为 v1.1 新增，与 v1.0 §5.1 / §5.2 / §5.3 的三处 ⚠️ 待核标注一并使用，不构成对既有标注的撤回。</li></ul>
+<hr>
+<h2 id="sec-38">第六章 市场信号与数据</h2>
+<p>以下数据用于判断 MTO 的时代背景与时间窗口。</p>
+<h3 id="sec-39">6.1 智能体部署进度</h3>
+<table><thead><tr><th>指标</th><th>数据</th><th>来源</th></tr></thead><tbody><tr><td>已部署 AI Agent 的组织占比</td><td>17%</td><td>Gartner 2026 年 CIO 调查</td></tr><tr><td>预计两年内部署的组织占比</td><td>超过 60%</td><td>Gartner 2026 年 CIO 调查</td></tr><tr><td>2026 年底企业应用集成任务型 Agent 比例</td><td>预计 40%（2025 年不足 5%）</td><td>Gartner</td></tr><tr><td>已在至少一条业务线部署自主决策型 Agent 的中大型企业</td><td>超过 38%（上年同期不足 12%）</td><td>麦肯锡</td></tr><tr><td>Agentic AI 运营成本用于验证与优化响应的比例</td><td>接近 60%</td><td>麦肯锡</td></tr></tbody></table>
+<p><strong>解读</strong>：近六成运营成本消耗在"验证"而非"生成"上，说明当前的瓶颈已从"AI 能否生成"转为"AI 之间能否协同、能否被信任"。这正是 MTO 试图回答的问题。</p>
+<h3 id="sec-40">6.2 市场规模</h3>
+<table><thead><tr><th>指标</th><th>数据</th><th>来源</th></tr></thead><tbody><tr><td>中国企业级 AI 智能体市场规模（2025）</td><td>212 亿元</td><td>CIDC《2026 中国企业级 AI 智能体产业白皮书》</td></tr><tr><td>中国企业级 AI 智能体市场规模（2026 预计）</td><td>449 亿元</td><td>CIDC</td></tr><tr><td>中国企业级 AI 智能体市场规模（2029 预计）</td><td>突破 3320 亿元</td><td>CIDC</td></tr><tr><td>全球 AI Agent 市场规模（2026 预计）</td><td>突破 1.2 万亿元人民币</td><td>IDC</td></tr></tbody></table>
+<h3 id="sec-41">6.3 机器已开始参与交易</h3>
+<table><thead><tr><th>指标</th><th>数据</th><th>来源</th></tr></thead><tbody><tr><td>1688 平台由 AI Agent 发起的采购需求占比</td><td>20%</td><td>公开报道</td></tr><tr><td>运营亚马逊店铺时使用 AI 工具的中国卖家占比</td><td>超过 98%</td><td>《2026 中国出口跨境电商发展趋势白皮书》</td></tr><tr><td>其中已部署 AI 工作流或智能体的比例</td><td>16%</td><td>同上</td></tr><tr><td>电商占美国整体消费比例</td><td>约 16%</td><td>Mastercard</td></tr></tbody></table>
+<p><strong>解读</strong>：机器发起采购已不是预测，而是正在发生的现实。跨境电商是 A2A 模式最早跑通的领域之一，买家助理 Agent 与卖家数字分身 Agent 已完成询盘筛选、规格澄清等前置工作。</p>
+<h3 id="sec-42">6.4 参照历史：品牌与流量的长期回报差异</h3>
+<p>BrandZ 中国品牌 100 强股票组合与 MSCI 中国指数的长期对比显示，品牌资产组合在十年维度上的回报显著高于市场基准。历史数据同时表明，1950 年以来美国公开上市的企业中，能够存活超过 30 年的不足 5%。</p>
+<p>这一结论对 MTO 的启示是：<strong>每一代营销技术都会过时，但信任资产具有跨代累积性</strong>。MTO 的价值不在于取代品牌资产，而在于把品牌资产中"可核验的部分"显性化、结构化，使其在机器决策环境中依然可被识别。</p>
+<hr>
+<h2 id="sec-43">第七章 企业行动框架</h2>
+<p>MTO 尚处早期，但企业不应等待。以下为分阶段行动建议。</p>
+<h3 id="sec-44">7.1 短期（0–12 个月）：完成 GEO 打底</h3>
+<ul><li><strong>站点与内容可抽取化</strong>：清理阻碍 AI 抓取的技术障碍，把核心事实以结构化方式表达</li><li><strong>建立品牌事实库</strong>：统一产品参数、资质、标准的对外口径</li><li><strong>监测 AI 可见性</strong>：定期在主流 AI 平台提问，记录品牌是否被提及、被如何描述、与哪些竞品同时出现</li><li><strong>缺口诊断与工单化</strong>：把"AI 未提及"或"描述错误"转为可跟踪、可验收的任务</li></ul>
+<p><strong>验收标准</strong>：在目标品类的核心问题上，品牌能被 AI 稳定提及且描述准确。</p>
+<h3 id="sec-45">7.2 中期（12–36 个月）：把证据链资产化</h3>
+<ul><li><strong>证据盘点</strong>：按品类梳理需要哪些证据才算完整</li><li><strong>证据结构化</strong>：把 PDF、图片、文案转为结构化数据</li><li><strong>主张—证据映射</strong>：确保每条对外主张可指向原始证据</li><li><strong>负面记录治理</strong>：系统排查并处理行政处罚、诉讼、召回等否定性证据</li></ul>
+<p><strong>验收标准</strong>：给定任意一条产品主张，可在系统中定位支撑证据并验证其有效性。</p>
+<h3 id="sec-46">7.3 长期（36 个月以上）：建立机器可调用能力</h3>
+<ul><li><strong>接口标准化</strong>：通过 MCP 等标准接口暴露核验能力</li><li><strong>跨组织互操作</strong>：参与 A2A 生态，使外部智能体可发现并调用</li><li><strong>信任量化实验</strong>：在可控范围内验证信任指标的有效性，<strong>不以之对外承诺</strong></li><li><strong>协议中立</strong>：避免绑定单一交易生态</li></ul>
+<p><strong>验收标准</strong>：外部智能体可不经人工对接，自主完成发现、授权、调用核验能力。</p>
+<h3 id="sec-47">7.4 成熟度自评表</h3>
+<table><thead><tr><th>能力项</th><th>L1 未启动</th><th>L2 部分具备</th><th>L3 体系化</th><th>L4 机器可用</th></tr></thead><tbody><tr><td>证据链完整度</td><td>证据分散未盘点</td><td>有清单未结构化</td><td>结构化并与主张映射</td><td>可被外部独立复算</td></tr><tr><td>机器可读性</td><td>依赖图片与文案</td><td>部分结构化</td><td>企业事实库统一口径</td><td>标准接口可调用</td></tr><tr><td>信任可视化</td><td>无</td><td>内部定性评估</td><td>指标化且有归因</td><td>第三方可审计复算</td></tr><tr><td>协议接入</td><td>无</td><td>单生态对接</td><td>多生态兼容</td><td>A2A 可发现可调用</td></tr></tbody></table>
+<hr>
+<h2 id="sec-48">第八章 成熟度诚实声明与风险边界</h2>
+<p><strong>本节是本白皮书最重要的部分。</strong></p>
+<h3 id="sec-49">8.1 成熟度分级</h3>
+<table><thead><tr><th>组成部分</th><th>成熟度</th><th>说明</th></tr></thead><tbody><tr><td>SEO 方法</td><td>成熟</td><td>行业标准做法</td></tr><tr><td>GEO 方法</td><td>正在普及</td><td>已有可运行工具与服务体系</td></tr><tr><td><strong>GEO 团体标准</strong>（v1.1 新增）</td><td><strong>已发布实施</strong></td><td>T/CAAAD 046 / 047 / 048—2026 自 2026-10-23 实施，覆盖 MTO L1–L3、<strong>L4 空白</strong>；属行业自律，非强制</td></tr><tr><td><strong>AAO 术语</strong>（v1.1 新增）</td><td><strong>非标准</strong></td><td>四套定义并列，无标准组织采纳该缩写</td></tr><tr><td><strong>MTO L4 标准覆盖</strong>（v1.1 新增）</td><td><strong>空白</strong></td><td>无团体 / 国家 / 国际标准覆盖机器自主调用的发现、鉴权、授权与结算</td></tr><tr><td>AI 智能体技术</td><td>商业化加速期</td><td>能力已具备，可靠性仍需工程化</td></tr><tr><td>MCP / A2A 协议</td><td>标准已立，生态未成熟</td><td>协议中立化已完成，规模化商业生态尚未形成</td></tr><tr><td>Agentic Commerce 协议</td><td>路线未收敛</td><td>支付网络、平台闭环、开放协议三线并行</td></tr><tr><td><strong>MTO 方法论本身</strong></td><td><strong>理论推演阶段</strong></td><td>机器自主交易尚未大规模发生，本框架为推演与工程化尝试</td></tr><tr><td><strong>MTO 信任量化指标</strong></td><td><strong>实验性</strong></td><td>未经过真实交易场景验证，不构成决策依据</td></tr></tbody></table>
+<blockquote class="warn">⚠️ <strong>措辞校准（v1.1）</strong>：表中「MCP / A2A 协议｜标准已立」沿用 v1.0 表述；按 §5.5.4 的性质分级，二者应读作<strong>行业规范已发布</strong>，并非国家标准或国际标准。本版保留原行以免改动既有引用，读者以 §5.5.4 为准。</blockquote>
+<h3 id="sec-50">8.2 四类风险</h3>
+<p><strong>其一，技术风险。</strong>多智能体系统存在复合错误（compound error）问题：单个环节的逻辑错误会以机器速度级联放大。同时，提示注入（prompt injection）等对抗手段可能操纵智能体判断。MTO 的证据链若能提升核验门槛，会同时提升攻击成本，但不能消除风险。</p>
+<p><strong>其二，法律与责任风险。</strong>智能体交易的责任归属尚无明确规则：错误由用户、智能体开发者还是商家承担，各法域均未定型。面向机器速度的争议解决机制仍处于提案阶段。</p>
+<p><strong>其三，标准风险。</strong> A2A 与 Agentic Commerce 生态仍在演化，过早绑定单一协议或单一平台，存在路线风险。</p>
+<p><strong>其四，概念透支风险。</strong> 本白皮书明确反对将 MTO 包装为成熟产品。任何以"机器信任"为名，要求企业为未经验证的指标付费的行为，均属概念透支。</p>
+<h3 id="sec-51">8.3 时间判断</h3>
+<p>MTO 的全面落地<strong>需要漫长周期</strong>，以十年计。这与历史上每一代营销技术的普及速度一致：新技术出现后，新旧模式会长期共存。</p>
+<p>一个可参照的事实是：农业时代的养殖企业、工业时代的加工企业、互联网时代的线上零售，至今依然同时存在。技术替代的节奏远比技术出现慢。</p>
+<p>因此企业应持<strong>双线并行</strong>策略：<strong>守住当下基本盘，提前储备未来能力</strong>。既不因 MTO 尚早而放弃布局，也不因追逐概念而放弃品牌建设。</p>
+<hr>
+<h2 id="sec-52">第九章 结论</h2>
+<p><strong>一、决策主体正在迁移。</strong> 消费决策从"人独立完成"到"机器初筛 + 人终选"，并将继续迁移至"机器全权决策"。这不是渠道变化，是决策权归属的变化。</p>
+<p><strong>二、信任判定机制随之改变。</strong> 人类信任依赖情感与声誉，机器信任依赖可核验证据。两种机制不可互相替代。</p>
+<p><strong>三、营销方法形成三代叠加。</strong> SEO 解决被找到，GEO 解决被 AI 看见，MTO 解决被机器信任。三者叠加共存，不是替代关系。</p>
+<p><strong>四、MTO 的可操作定义是四层能力。</strong> 证据链层、机器可读层、信任量化层、协议与执行层。前两层已有明确的工程路径，后两层仍处实验阶段。</p>
+<p><strong>五、当下最理性的动作是双线布局。</strong> 短期完成 GEO 打底与证据链盘点，长期储备机器可调用能力。</p>
+<p><strong>六、必须承认边界。</strong> MTO 目前仍处理论推演阶段，尚未全面落地。以诚实的态度界定能力边界，比夸大概念更能赢得长期信任——而这恰恰是 MTO 自身命题的应有之义。</p>
+<p><strong>七、GEO 已进入标准化阶段（v1.1 新增）。</strong> 2026 年 10 月实施的三项 GEO 团体标准，把「真实准确、可追溯、可复核、审慎承诺」写成可对照条款，恰好覆盖 MTO 的 L1–L3，构成其制度地基；但 <strong>L4 协议与执行层在团体、国家、国际三个层面均无标准覆盖</strong>。MTO 的增量空间与不确定性，都集中在这一层。</p>
+<p><strong>八、AAO 与 MTO 不是接力关系（v1.1 新增）。</strong> AAO 是四套互不等价、无标准组织采纳的命名集合，与 MTO 在 L2 / L4 重叠、各自向不同方向延伸，裁定为「正交分层、部分重叠」。把行业叙事写成标准代际，与以 MTO 名义兜售确定性回报，是同一种概念透支的两种表现。</p>
+<blockquote class="">一百年来，营销始终在解决同一个问题：<strong>如何被信任</strong>。<br>只是从今以后，"谁来决定信不信任你"这个问题的答案，从人变成了机器。</blockquote>
+<hr>
+<h2 id="sec-53">附录 A：术语表</h2>
+<table><thead><tr><th>术语</th><th>全称</th><th>释义</th></tr></thead><tbody><tr><td><strong>SEO</strong></td><td>Search Engine Optimization</td><td>搜索引擎优化。让人找到你</td></tr><tr><td><strong>GEO</strong></td><td>Generative Engine Optimization</td><td>生成式引擎优化。让 AI 看见并推荐你</td></tr><tr><td><strong>MTO</strong></td><td>Machine Trust Optimization</td><td>机器信任优化。让机器验证并信任你</td></tr><tr><td><strong>A2A</strong></td><td>Agent-to-Agent</td><td>智能体之间的协同协议</td></tr><tr><td><strong>MCP</strong></td><td>Model Context Protocol</td><td>智能体与工具、数据源的连接标准</td></tr><tr><td><strong>Agent Card</strong></td><td>—</td><td>A2A 中描述智能体能力的元数据对象</td></tr><tr><td><strong>Agentic Commerce</strong></td><td>—</td><td>由 AI 智能体发起并完成的商业交易</td></tr><tr><td><strong>a-commerce</strong></td><td>Agentic Commerce</td><td>Agentic Commerce 的简称</td></tr><tr><td><strong>Evidence Chain</strong></td><td>—</td><td>证据链。产品主张与支撑证据的映射体系</td></tr><tr><td><strong>Trust Scoring</strong></td><td>—</td><td>信任量化。把信任转化为可复算指标</td></tr><tr><td><strong>Prompt Injection</strong></td><td>—</td><td>提示注入。通过隐蔽指令操纵智能体的对抗手段</td></tr><tr><td><strong>Compound Error</strong></td><td>—</td><td>复合错误。多环节系统中错误级联放大</td></tr><tr><td><strong>AAO</strong>（v1.1）</td><td>见 §2.4.1，四套全称并列</td><td>非标准术语，2025–2026 年多套互不等价命名的集合</td></tr><tr><td><strong>T/CAAAD</strong>（v1.1）</td><td>中国广告协会团体标准代号</td><td>如 T/CAAAD 046 / 047 / 048—2026</td></tr><tr><td><strong>团体标准</strong>（v1.1）</td><td>—</td><td>行业自律规范，非强制性标准</td></tr><tr><td><strong>GB / GB/T</strong>（v1.1）</td><td>强制性 / 推荐性国家标准</td><td>二者法律效力不同，见 §5.5.4</td></tr><tr><td><strong>GB/T 1.1—2020</strong>（v1.1）</td><td>标准化工作导则 第 1 部分</td><td>标准化文件的结构和起草规则</td></tr><tr><td><strong>ISO/IEC 42001:2023</strong>（v1.1）</td><td>AI 管理体系国际标准</td><td>首个可认证的 AI 管理体系标准；我国等同采用 GB/T 45081—2024</td></tr><tr><td><strong>JSON-LD 1.1</strong>（v1.1）</td><td>W3C Recommendation</td><td>L2 机器可读的结构化数据语法基线</td></tr><tr><td><strong>请求方</strong>（v1.1）</td><td>—</td><td>T/CAAAD 046 §3.1：自然人<strong>或者其他使用主体</strong></td></tr><tr><td><strong>信息可溯源性</strong>（v1.1）</td><td>Information traceability</td><td>T/CAAAD 048 §3.2：可追溯至原始来源、验证真实性及历史变更记录</td></tr><tr><td><strong>意图短语 / 基线</strong>（v1.1）</td><td>Intent / Baseline</td><td>T/CAAAD 047 §3.2 / §3.6，效果监测与验证的采样基准</td></tr></tbody></table>
+<hr>
+<h2 id="sec-54">附录 B：时间线</h2>
+<table><thead><tr><th>时间</th><th>事件</th></tr></thead><tbody><tr><td>2023 年 3 月</td><td>AutoGPT 发布，ReAct 范式受到广泛关注</td></tr><tr><td>2023 年 6 月</td><td>OpenAI 推出 Function Calling</td></tr><tr><td>2023 年 11 月（v1.1 新增）</td><td>GEO 论文 arXiv:2311.09735 v1 发布 [R6]</td></tr><tr><td>2024 年 8 月（v1.1 新增）</td><td>《GEO: Generative Engine Optimization》收录 KDD 2024 [R6]</td></tr><tr><td>2024 年 11 月</td><td>Anthropic 发布 MCP；微软发布 Magentic-One</td></tr><tr><td>2025 年 4 月</td><td>Google 推出 A2A 协议</td></tr><tr><td>2025 年 12 月</td><td>MCP 捐赠给 Linux Foundation 旗下 AAIF</td></tr><tr><td>2026 年 9 月 23 日（v1.1 新增）</td><td>中国广告协会《关于三项团体标准批准发布的公告》落款 [R5]</td></tr><tr><td>2026 年 10 月 13 日（v1.1 新增）</td><td>三项团标封面标注的发布日 [R2][R3][R4]</td></tr><tr><td>2026 年 10 月 14 日（v1.1 新增）</td><td>中国广告协会官网发布公告 [R1]</td></tr><tr><td><strong>2026 年 10 月 23 日</strong>（v1.1 新增）</td><td><strong>T/CAAAD 046 / 047 / 048—2026 正式实施</strong>，GEO 进入有标可依阶段</td></tr><tr><td>2026 年 11 月 11 日（v1.1 新增）</td><td>本白皮书 v1.1 修订：AAO 关系裁定、三条进化线、标准基线</td></tr><tr><td>2026 年（v1.0 全年口径，保留）</td><td>企业级 AI 智能体市场进入规模化部署期</td></tr></tbody></table>
+<blockquote class="warn">⚠️ 上表 2025-04 / 2025-12 两条为编写时的行业口径，<strong>未取得官方发布页复核</strong>；A2A 官方规范页标注 <code>Latest Released Version 1.0.0</code>。详见 §5.1 / §5.2 的待核标注。<br>⚠️ <strong>v1.1 补充</strong>：新增的 2026 年四行日期<strong>互不合并</strong>——批准公告落款 / 标准封面 / 官网新闻 / 实施日分属四类不同文件，详见 §5.5.1 的日期口径并列留证。2023-11 与 2024-08 两行取自 arXiv 与 KDD 2024 一手页面 [R6]。</blockquote>
+<hr>
+<h2 id="sec-55">附录 C：参考文献</h2>
+<ol><li>Gartner，《2026 年 CIO 调查》，2026 年</li><li>CIDC，《2026 中国企业级 AI 智能体产业白皮书》</li><li>IDC，全球 AI Agent 市场预测，2026 年</li><li>麦肯锡，企业级 Agentic AI 部署研究，2026 年</li><li>Mastercard，*Agentic Commerce Standards*，2026 年</li><li>《2026 中国出口跨境电商发展趋势白皮书》</li><li>Anthropic，*Model Context Protocol* 规范</li><li>Google，*Agent-to-Agent (A2A) Protocol* 规范</li><li>Linux Foundation / Agentic AI Foundation（AAIF）公告</li><li>IETF Internet-Draft，*Agentic Dispute Protocol*</li><li>BrandZ 中国品牌 100 强股票组合长期回报数据</li></ol>
+<p><strong>v1.1 新增引用（R 系列，按正文首次出现顺序）</strong></p>
+<ul><li><strong>[R1]</strong> 中国广告协会《中国广告协会发布 AI 营销领域生成式引擎优化（GEO）三项团体标准》，2026-10-14 — <a href="https://www.china-caa.org/cnaa/newsdetail/1331" target="_blank" rel="noopener">https://www.china-caa.org/cnaa/newsdetail/1331</a></li><li><strong>[R2]</strong> <strong>T/CAAAD 046—2026《生成式引擎优化服务要求》</strong>，中国广告协会，封面 2026-10-13 发布 / 2026-10-23 实施（官方 PDF 全文，经 IMA「MTO&amp;GEO」知识库存档核验）</li><li><strong>[R3]</strong> <strong>T/CAAAD 047—2026《生成式引擎优化效果监测与验证要求》</strong>，同上</li><li><strong>[R4]</strong> <strong>T/CAAAD 048—2026《生成式引擎优化内容源主体分类分级与选用要求》</strong>，同上</li><li><strong>[R5]</strong> 中国广告协会《关于〈生成式引擎优化服务要求〉等三项团体标准批准发布的公告》，全国团体标准信息平台，落款 2026-09-23 — <a href="https://www.ttbz.org.cn/upload/1/cms/content/20261013/2109924052122804224.pdf" target="_blank" rel="noopener">https://www.ttbz.org.cn/upload/1/cms/content/20261013/2109924052122804224.pdf</a></li><li><strong>[R6]</strong> P. Aggarwal et al., *GEO: Generative Engine Optimization*, arXiv:2311.09735；KDD 2024；ACM DOI 10.1145/3637528.3671900 — <a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener">https://arxiv.org/abs/2311.09735</a></li><li><strong>[R7]</strong> Search Engine Land, *AAO: Why assistive agent optimization is the next evolution of SEO*, 2026-02-24 — <a href="https://searchengineland.com/aao-assistive-agent-optimization-469919" target="_blank" rel="noopener">https://searchengineland.com/aao-assistive-agent-optimization-469919</a> ；Kalicube Framework Programme Register</li><li><strong>[R8]</strong> INSIDEA, *Assistive Agent Optimization*, 2026-10-10（明述无标准组织采纳该缩写）</li><li><strong>[R9]</strong> 环曜 AIVO（2026-08-11）；众通社《中国 GEO→AEO→AAO→MEO 操作规范 V1.0》（2026-09-29）— <strong>均为机构自述，非强制标准</strong></li><li><strong>[R10]</strong> *Model Context Protocol Specification* <code>2026-07-28</code> — <a href="https://modelcontextprotocol.io/specification/2026-07-28" target="_blank" rel="noopener">https://modelcontextprotocol.io/specification/2026-07-28</a></li><li><strong>[R11]</strong> *Agent-to-Agent (A2A) Protocol*，官方规范页标注 <code>Latest Released Version 1.0.0</code> — <a href="https://a2a-protocol.org/" target="_blank" rel="noopener">https://a2a-protocol.org/</a></li><li><strong>[R12]</strong> W3C *JSON-LD 1.1* Recommendation，2020-07-16 — <a href="https://www.w3.org/TR/json-ld11/" target="_blank" rel="noopener">https://www.w3.org/TR/json-ld11/</a></li><li><strong>[R13]</strong> llmstxt.org（Jeremy Howard 提案，2024-09-03；v2 2026-08-10）— <strong>社区提案，非正式标准</strong> — <a href="https://llmstxt.org/" target="_blank" rel="noopener">https://llmstxt.org/</a></li><li><strong>[R14]</strong> ISO/IEC 42001:2023《Information technology — Artificial intelligence — Management system》；ISO/IEC 27001:2022《信息安全管理体系 要求》（iso.org）；我国等同采用 GB/T 45081—2024（2024-11-28 实施）</li><li><strong>[R15]</strong> GB/T 1.1—2020《标准化工作导则 第 1 部分：标准化文件的结构和起草规则》；GB/T 41867—2022；GB 45438—2025；GB/T 35273；GB/T 4754—2017</li><li><strong>[R16]</strong> ACP（agenticcommerce.dev / Stripe 官方博客，2025-09-29，Apache-2.0）；AP2（ap2-protocol.org，2025-09-16）；UCP（ucp.dev）— <strong>三条并行，非统一标准</strong></li><li><strong>[R17]</strong> IMA「MTO&amp;GEO」知识库（<code>ima_kb_HwsiGRHP</code>，639 条）：《中国广告协会发布 GEO 三项团体标准_深度解读.md》（TomGor）、《MTO白皮书-广告已死之后.md》、《01-从SEO到GEO到MTO-文案初稿.md》。⚠️ 库内三篇 AAO 微信文章经 2026-11-11 下载核验为<strong>反爬空壳</strong>（正文无 AAO 字样），<strong>未用作事实来源</strong>；AAO 定义以 [R7][R8][R9] 及当日 16 个一手页面实测为准。</li></ul>
+<hr>
+<h2 id="sec-56">附录 D：标准速查、证据等级与并列留证清单（v1.1 新增）</h2>
+<h3 id="sec-57">D.1 标准与规范速查</h3>
+<table><thead><tr><th>编号 / 名称</th><th>性质</th><th>效力</th><th>本白皮书位置</th></tr></thead><tbody><tr><td>GB 45438—2025</td><td>强制性国家标准</td><td>强制</td><td>§5.5.2</td></tr><tr><td>GB/T 1.1—2020、GB/T 41867—2022、GB/T 35273、GB/T 4754—2017</td><td>推荐性国家标准</td><td>依法律法规引用或合同约定</td><td>§5.5.2</td></tr><tr><td><strong>T/CAAAD 046 / 047 / 048—2026</strong></td><td>团体标准</td><td>行业自律 / 合同约定，<strong>非强制</strong></td><td>§5.5.1</td></tr><tr><td>ISO/IEC 42001:2023、ISO/IEC 27001:2022</td><td>国际标准</td><td>自愿认证，不等同法律合规</td><td>§5.5.3</td></tr><tr><td>W3C JSON-LD 1.1</td><td>W3C Recommendation</td><td>技术互操作</td><td>§5.5.3</td></tr><tr><td>MCP <code>2026-07-28</code>、A2A <code>v1.0.0</code></td><td>行业规范</td><td>无</td><td>§5.1 / §5.2 / §5.5.3</td></tr><tr><td>ACP / AP2 / UCP / IETF Draft</td><td>并行路线 / 提案</td><td>无</td><td>§5.3 / §5.5.3</td></tr><tr><td>llms.txt</td><td>社区提案</td><td>无</td><td>§5.5.3</td></tr><tr><td>KDD 2024 GEO 论文</td><td>学术文献</td><td>无，仅方法来源</td><td>§2.4.3</td></tr></tbody></table>
+<h3 id="sec-58">D.2 证据等级（v1.1 新增章节适用）</h3>
+<table><thead><tr><th>级</th><th>含义</th><th>可否作事实陈述</th></tr></thead><tbody><tr><td><strong>A</strong></td><td>官方规范站、标准原文 PDF、官方公告、学术论文一手页面</td><td>可</td></tr><tr><td><strong>B</strong></td><td>厂商 / 机构 / 自有站点的一手自述</td><td>可，须标注「自述」</td></tr><tr><td><strong>C</strong></td><td>行业媒体、自媒体、二手转述</td><td>仅作行业信号，不作事实</td></tr><tr><td><strong>D</strong></td><td>本白皮书基于上述材料的 AI 推理</td><td><strong>必须显式标注，不得写成事实</strong></td></tr></tbody></table>
+<h3 id="sec-59">D.3 并列留证与待核清单（不合并、不选边）</h3>
+<table><thead><tr><th>#</th><th>事项</th><th>位置</th></tr></thead><tbody><tr><td>1</td><td>三项团标日期四口径：批准公告落款 09-23 / 标准封面 10-13 / 官网 10-14 / 实施 10-23</td><td>§5.5.1、附录 B</td></tr><tr><td>2</td><td>团标名称异文：「监测 vs 检测」「内容源主体分类分级 vs 可信内容源」</td><td>§5.5.1</td></tr><tr><td>3</td><td>AAO 四套定义并列；定义 B 的 coined 年份 2025 vs 2026-02-24</td><td>§2.4.1</td></tr><tr><td>4</td><td>MTO 概念提出者三种口径（张继学 / Tom Wu / 布丁 BrandIn 自研命名）</td><td>§2.5</td></tr><tr><td>5</td><td>另两套 GEO 团标编号（T/CAACCHINA 001—005—2026、T/CAPT 026—2026）仅见二手转述，未取得原文</td><td>§5.5.5</td></tr><tr><td>6</td><td>v1.0 遗留待核：MCP 2025-12 捐赠 AAIF、A2A 维护方、Mastercard Agent Pay 官方发布页</td><td>§5.1 / §5.2 / §5.3</td></tr><tr><td>7</td><td>「llms.txt 标准」措辞与官方站自述的 proposal 性质不符</td><td>§5.5.3</td></tr><tr><td>8</td><td>Schema.org 官网正文抓取未成功，仅官方仓库与 W3C 文档引用可核</td><td>§5.5.3</td></tr><tr><td>9</td><td>IMA「MTO&amp;GEO」库内三篇 AAO 微信文章为反爬空壳，不作事实来源</td><td>[R17]</td></tr></tbody></table>
+<hr>
+<p><strong>免责声明</strong></p>
+<p>本白皮书为行业研究性文档，所述观点基于公开信息与理论推演，不构成投资建议、法律意见或商业承诺。文中 MTO 方法论及信任量化指标均处于探索阶段，未经过真实交易场景验证。文中引用的第三方数据版权归各自发布方所有。如认为本文件内容侵犯相关权益，请联系发布方，核实后将立即处理。</p>
+<p><strong>v1.1 补充声明（标准引用）</strong>：本白皮书对 T/CAAAD 046 / 047 / 048—2026 等标准<strong>仅引用标准名称、编号、发布日期、章节标题与公开的定义/原则要点，不转载条文全文</strong>，相关标准版权归中国广告协会所有。文中的标准性质分级仅供理解，<strong>不构成合规意见、认证结论或法律依据</strong>；企业具体合规义务应以标准原文、现行法律法规及主管部门要求为准。<strong>本白皮书本身不是标准，MTO 亦无任何标准地位。</strong></p>
+</main><a id="top" href="#">↑</a></body></html>

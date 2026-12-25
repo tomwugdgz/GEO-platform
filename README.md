@@ -1,10 +1,10 @@
 ---
 title: "MTO 平台 - 机器信任优化"
-description: "MTO (Machine Trust Optimization, 机器信任优化) 开源平台：把品牌主张治理成机器可验证的证据链，让 AI 智能体在自主交易时能核验并信任你。在 GEO（生成式引擎优化）可见性底座之上，叠加 AI 智能体编排与 A2A 机器间协议。FastAPI + Vue3 + LangGraph + ChromaDB。"
-keywords: "MTO, Machine Trust Optimization, 机器信任优化, GEO, Generative Engine Optimization, 生成式引擎优化, AI智能体, AI Agent, A2A, Agent-to-Agent, 机器可读, 证据链, 信任量化, AI搜索优化, 品牌诊断, LLM, FastAPI, Vue3, LangChain, RAG"
+description: "MTO (Machine Trust Optimization, 机器信任优化) 开源平台：把品牌主张治理成机器可验证的证据链，让 AI 智能体在自主交易时能核验并信任你。在 GEO（生成式引擎优化）可见性底座之上，叠加合规校验、AI 智能体编排与 A2A 机器间协议。FastAPI + Vue3 + LangGraph + ChromaDB。"
+keywords: "MTO, Machine Trust Optimization, 机器信任优化, GEO, Generative Engine Optimization, 生成式引擎优化, AI智能体, AI Agent, A2A, Agent-to-Agent, 机器可读, 证据链, 信任量化, 合规校验, 沪市监价竞2026-246号, AI搜索优化, 品牌诊断, LLM, FastAPI, Vue3, LangChain, RAG, MCP"
 author: "Tom (duckwolf)"
 url: "https://github.com/tomwugdgz/GEO-platform"
-topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, ai-agent, a2a, agent-to-agent, machine-readable, evidence-chain, trust-scoring, llm, ai-search, brand-optimization, fastapi, vue3, langchain, langgraph, rag, mcp"
+topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, ai-agent, a2a, agent-to-agent, machine-readable, evidence-chain, trust-scoring, compliance, llm, ai-search, brand-optimization, fastapi, vue3, langchain, langgraph, rag, mcp"
 ---
 #MTO
 
@@ -16,30 +16,28 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 
 # 🔐 MTO 平台 — 机器信任优化
 
-> **让 AI 愿意推荐你（GEO）· 让机器敢直接买你（MTO）**
+> **让 AI 愿意推荐你（GEO）· 让机器敢直接买你（MTO）· 让监管认可你的合规底线**
 
 **MTO（Machine Trust Optimization，机器信任优化）** 是一个面向「机器自主交易」时代的开源品牌信任资产治理平台。
-它把品牌的产品主张从**人类可读的营销文案**，重构为**机器可验证的证据链**，
-使 AI 智能体在自主完成购物决策时，能够检索到你、核验你的主张、并**信任你而直接下单**。
+它把品牌的产品主张从**人类可读的营销文案**，重构为**机器可验证的证据链**与**合规可审计的操作记录**，
+使 AI 智能体在自主完成购物决策时，能够检索到你、核验你的主张、评估你的合规风险、并**信任你而直接下单**。
 
-一句话对比两者：
+一句话对比三者：
 
-| | **GEO** · Generative Engine Optimization | **MTO** · Machine Trust Optimization |
-|---|---|---|
-| 中文 | 生成式引擎优化 | 机器信任优化 |
-| 解决 | **被 AI 看见**（进候选答案池） | **被机器信任**（进成交决策集） |
-| 终点 | 让 AI **愿意推荐**你 —— 拿到入场资格 | 让机器**敢直接买**你 —— 实现自主交易 |
-| 成熟度 | 🟢 当下企业正在布局的**实操方向** | 🔴 仍处于**理论推演阶段**，尚未全面落地 |
+| | **GEO** · Generative Engine Optimization | **MTO** · Machine Trust Optimization | **Compliance** · 合规校验层 |
+|---|---|---|---|
+| 中文 | 生成式引擎优化 | 机器信任优化 | 合规经营底线 |
+| 解决 | **被 AI 看见**（进候选答案池） | **被机器信任**（进成交决策集） | **被监管认可**（守住法律红线） |
+| 终点 | 让 AI **愿意推荐**你 —— 拿到入场资格 | 让机器**敢直接买**你 —— 实现自主交易 | 让运营**不踩雷区** —— 避免行政处罚 |
+| 成熟度 | 🟢 当下企业正在布局的**实操方向** | 🔴 仍处于**理论推演阶段**，尚未全面落地 | 🟢 已数字化为可编程的 **11 项检查清单** |
 
-本平台是**递进双层**结构：**GEO 打底**（站点审计 / 答案采样 / 缺口诊断 / 工单闭环），
-**MTO 在上**（证据链建模 / 信任量化 / AI 智能体编排 / A2A 机器间协议）。
-「让 AI 提到我」之外，继续回答**「机器凭什么信我」**。
+本平台是**递进三层**结构：**GEO 打底**（站点审计 / 答案采样 / 缺口诊断 / 工单闭环），
+**合规护栏**（上海 GEO 合规指引 11 项可编程校验），**MTO 在上**（证据链建模 / 信任量化 / AI 智能体编排 / A2A 机器间协议）。
+回答三个问题：「AI 提到我了吗」「内容合法合规吗」「机器凭什么信我」。
 
 > 📖 完整论述见 **[MTO 平台定义说明](docs/MTO平台定义说明.md)**（含概念辨析、四层技术构成、成熟度分级、共建路线图）。
-
-> 📄 **行业级白皮书**：**[《MTO 白皮书 —— 从「被 AI 看见」到「被机器信任」》](docs/MTO白皮书.md)**
-> （9 章 + 3 附录，含消费决策三次迁移、SEO→GEO→MTO 三代范式对照、MCP / A2A / Agentic Commerce 协议进展、
-> 市场数据、企业行动框架与成熟度诚实声明）。
+> 📄 **行业级白皮书**：**[《MTO 白皮书 —— 从「被 AI 看见」到「被机器信任」》](docs/MTO白皮书.md)**（9 章 + 4 附录，含 AAO 关系裁定与 GEO / 文件 / 国际标准基线）。
+> ⚖️ **合规基准**：**[《上海市商业营销类生成式引擎优化经营活动合规指引（2026 版）》](docs/上海GEO合规指引_2026版.md)**（沪市监价竞〔2026〕246 号，11 项可编程检查清单）。
 
 > **⚠️ 使用声明**：本项目为**个人学习与研究的非商业项目**，无任何商业部署意图。
 > **MTO 概念目前仍属理论推演阶段，尚未全面落地，请勿据此做商业决策。**
@@ -61,6 +59,7 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 [![Vue](https://img.shields.io/badge/Vue-3.5+-4FC08D.svg)](https://vuejs.org/)
 [![MTO](https://img.shields.io/badge/MTO-Machine%20Trust%20Optimization-ff6b00.svg)](docs/MTO平台定义说明.md)
 [![Whitepaper](https://img.shields.io/badge/whitepaper-MTO%20行业白皮书-1f6feb.svg)](docs/MTO白皮书.md)
+[![Compliance](https://img.shields.io/badge/compliance-沪市监价竞〔2026〕246号-ef4444.svg)](docs/上海GEO合规指引_2026版.md)
 [![AI-Friendly](https://img.shields.io/badge/llms.txt-included-ff69b4.svg)](llms.txt)
 [![A2A](https://img.shields.io/badge/A2A-AgentCard--discovery-9b59b6.svg)](.well-known/agent-card.json)
 [![Open Source](https://img.shields.io/badge/co--building-welcome-39ff14.svg)](docs/MTO平台定义说明.md#九开源共建-mto)
@@ -69,10 +68,11 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 @type: SoftwareSourceCode
 @application: MachineTrustOptimization
 @applicationLayer2: GenerativeEngineOptimization
-@category: Machine-Trust / Evidence-Chain / AI-Agent-Orchestration / A2A / AI-Search-Optimization / Brand-Visibility
+@category: Machine-Trust / Evidence-Chain / AI-Agent-Orchestration / A2A / AI-Search-Optimization / Brand-Visibility / Compliance-Validation
 @mto_definition: Machine Trust Optimization (机器信任优化) — 把品牌主张治理成机器可验证的证据链，使 AI 智能体在自主交易时能核验并信任品牌
 @geo_definition: Generative Engine Optimization (生成式引擎优化) — 让品牌被生成式 AI 正确理解、引用与推荐，进入候选答案池；是 MTO 的下层基础
-@maturity: GEO 层可用；AI 智能体层可用；A2A 发现层已发布/A2A 任务端点未实现；MTO 方法论属理论推演阶段
+@compliance_definition: 上海GEO合规校验 — 基于《上海市商业营销类生成式引擎优化经营活动合规指引（2026版）》的11项可编程检查清单，确保GEO内容生产不踩法律红线
+@maturity: GEO 层可用；AI 智能体层可用；合规校验层可用（v1）；A2A 发现层已发布/A2A 任务端点未实现；MTO 方法论属理论推演阶段
 @tech: FastAPI, Vue3, LangGraph, ChromaDB, PostgreSQL, Redis, Ollama, OpenAI, Laya(LAYA/JEV 决策引擎)
 @api: REST + OpenAPI (Swagger at /docs), A2A Agent Card discovery (/.well-known/agent-card.json), MCP Registry manifest template, Function-Calling-ready
 @discovery: .well-known/agent-card.json (A2A v1.0, discovery only); mcp/server.json (template, no transport deployed); llms.txt (community proposal, not a standard)
@@ -82,6 +82,7 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 @contact: https://duckwolf.cn
 @repo: https://github.com/tomwugdgz/GEO-platform
 @upstream: GeoLook — https://github.com/aigclink/geolook (MIT, Copyright (c) 2026 GeoLook contributors) — GEO engine core at /backend/geolook/
+@compliance_source: 上海市市场监督管理局 · 沪市监价竞〔2026〕246 号 · 《上海市商业营销类生成式引擎优化经营活动合规指引（2026版）》
 @usage: 个人非商业项目（Personal, non-commercial, research & learning only）
 @co_building: 开源共建 MTO — 欢迎提 Issue 挑战框架、提 PR 补充行业证据模型
 @third_party: https://github.com/tomwugdgz/GEO-platform/blob/main/THIRD_PARTY_NOTICES.md
@@ -91,10 +92,15 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 ## 📋 目录
 
 - [MTO 是什么（与 GEO 的关系）](#-mto-是什么与-geo-的关系)
+- [三层架构：GEO · 合规 · MTO](#三层架构geo--合规--mto)
 - [MTO 平台架构](#-mto-平台架构)
 - [开源共建 MTO](#-开源共建-mto)
 - [AI 可读标签与 A2A 集成](#-ai-可读标签与-a2a-集成)
 - [核心特性](#-核心特性)
+  - [⚖️ 上海 GEO 合规校验（新增）](#️-上海-geo-合规校验沪市监价竞2026246号)
+  - [🎯 品牌 GEO 诊断](#-品牌-geo-诊断)
+  - [📦 内容资产管理（新增）](#-内容资产管理)
+  - [📡 多平台分发中心（新增）](#-多平台分发中心)
 - [系统架构](#-系统架构)
 - [快速开始](#-快速开始)
 - [API 文档](#-api-文档)
@@ -124,12 +130,25 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 前两代无论入口怎么变，**按下"购买"键的都是人**，所以「被看见、被推荐」就够了。
 第三代**按下"购买"键的是机器**——而机器不"喜欢"任何品牌，它只做一件事：**核验主张是否成立**。
 
+### 为什么需要合规护栏
+
+在「被 AI 推荐」和「被机器信任」之间，还有一道不可逾越的红线——**合法合规**。
+
+2026 年 12 月 4 日，上海市市场监督管理局发布《**上海市商业营销类生成式引擎优化经营活动合规指引（2026 版）**》（沪市监价竞〔2026〕246 号），这是全球首份针对 GEO 经营活动的系统性合规指导文件。
+
+本平台将该指引全文蒸馏为 **11 项可编程检查清单**，在内容生产和分发环节自动校验，确保每一条输出都不踩法律红线。
+
 ### 两者是递进关系，不是替代关系
 
 ```
 ┌───────────────────────────────────────────────────────────┐
 │  MTO 层 · 被机器信任       证据链可核验 · 信任可量化 · A2A 可调用   │
 │  目标：机器自主交易时选择你                                  │
+└────────────────────────────┬──────────────────────────────┘
+                             │ 依赖 ↓ 建立在
+┌────────────────────────────┴──────────────────────────────┐
+│  合规层 · 不踩红线         11项可编程校验 · 广告标识 · AI标注     │
+│  目标：所有输出经得起监管审查                                   │
 └────────────────────────────┬──────────────────────────────┘
                              │ 依赖 ↓ 建立在
 ┌────────────────────────────┴──────────────────────────────┐
@@ -145,12 +164,12 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 | 关键判断 | 说明 |
 |---|---|
 | **跳过 GEO 做 MTO 不成立** | 机器连你都检索不到，遑论信任你。GEO 是必需的入场券 |
+| **没有合规层等于定时炸弹** | 再好的 GEO 策略，一旦触发虚假宣传/隐蔽指令禁令，面临的是行政处罚和品牌毁灭 |
 | **只做 GEO 会停在半路** | 被 AI 推荐了，但机器要自主下单时你没有可核验的证据链，依然出局 |
-| **两者的资产是同一套** | GEO 用它做引用，MTO 用它做核验——**一次治理，两层受益** |
-| **当下该怎么做** | **先用 MTO 的标准整理资产，再靠 GEO 拿当下收益**。不必等 MTO 成熟才开始准备 |
+| **三层的资产是同一套** | GEO 用它做引用，合规用它做校验，MTO 用它做核验——**一次治理，三层受益** |
+| **当下该怎么做** | **先用合规标准过滤内容，再用 MTO 的标准整理资产，最后靠 GEO 拿收益** |
 
-> **本平台的核心主张**：MTO 需要的证据链，正是 GEO 需要的高质量结构化资产。
-> 现在按 MTO 口径整理，GEO 阶段就能见效。
+> **本平台的核心主张**：合规是底线，GEO 是当下，MTO 是未来。现在按三层口径整理资产，每一层都能见效。
 
 📖 **完整论述见 [MTO 平台定义说明](docs/MTO平台定义说明.md)** —— 含四层技术构成（证据链 / 机器可读性 / 信任量化 / A2A 执行）、
 成熟度分级、与纯 GEO 工具的差异对比、共建路线图与 FAQ。
@@ -158,15 +177,21 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 📄 **面向行业的完整论述见 [MTO 白皮书](docs/MTO白皮书.md)** —— 从消费决策迁移到协议基础设施的系统论证，
 不涉及本平台实现，可直接对外引用。
 
-## 🏗️ MTO 平台架构
+⚖️ **合规依据全文见 [上海GEO合规指引](docs/上海GEO合规指引_2026版.md)** —— 逐条解读 20 条款项 + 11 项可编程检查清单。
 
-本平台是**递进双层**结构：GEO 打底，MTO 在上。
+## 三层架构：GEO · 合规 · MTO
+
+本平台是**递进三层**结构：GEO 打底，合规护栏居中，MTO 在上。
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
 │  MTO 层 · 机器信任                                             │
 │  · 证据链建模与治理      · 信任量化评分                          │
 │  · A2A 能力暴露与协议对接  · 机器调用审计日志                      │
+├──────────────────────────────────────────────────────────────┤
+│  合规层 · 合法经营底线 ← 上海GEO合规指引（2026版）                 │
+│  · 11项可编程检查         · 绝对化用语检测                        │
+│  · 隐蔽指令扫描           · AI标识 & 广告标识                     │
 ├──────────────────────────────────────────────────────────────┤
 │  GEO 层 · AI 可见性  ← 由 GeoLook 引擎提供                      │
 │  · 站点状态审计  · AI 答案采样  · 缺口诊断                        │
@@ -177,29 +202,54 @@ topics: "mto, machine-trust-optimization, geo, generative-engine-optimization, a
 └──────────────────────────────────────────────────────────────┘
 ```
 
+### 合规层如何工作
+
+将《上海市商业营销类生成式引擎优化经营活动合规指引（2026 版）》的 20 条款项提炼为 **11 项可编程检查**：
+
+| # | 条款 | 检查项 | 检测方法 | 严重程度 |
+|---|---|---|---|---|
+| 1 | §8 | 虚假性能/功能/质量描述 | NLP 语义分析 + 绝对化用语词典 | 🔴 Critical |
+| 2 | §8 | 虚假交易/评价/流量/排名 | 数据来源溯源（Phase B） | ℹ️ Info |
+| 3 | §9 | 以 AI 结果位次作验收/收费依据 | 合同条款关键词匹配 | 🔴 Critical |
+| 4 | §10 | 虚构多独立信源支持同一结论 | 同源检测/相似度比对 | 🟡 Warning |
+| 5 | §10 | 假冒权威机构/媒体名义 | 权威关键词匹配 | ℹ️ Info |
+| 6 | §11 | 广告显著标注"广告"字样 | 文本正则匹配 | 🔴 Critical |
+| 7 | §12 | AI 生成合成内容标识义务 | 元数据/水印检测 | 🟡 Warning |
+| 8 | §13 | 隐蔽指令/prompt injection 检测 | HTML 源码扫描 + 正则注入模式 | 🔴 Critical |
+| 9 | §14 | 委托方资质/素材真实合法 | 人工证照核验 | ℹ️ Info |
+| 10 | §15 | 档案管理 & 记录留存（≥3年） | 系统日志审计 | ℹ️ Info |
+| 11 | §18 | 配合市场监督管理监督检查 | 操作日志审计 | ℹ️ Info |
+
+通过 API 实时调用：`POST /api/v2/geo/compliance/check` → 返回完整合规报告。
+
 ### 与纯 GEO 工具的差异
 
-差异**不在 GEO 做得更好，而在于多了两层**：
+差异**不在 GEO 做得更好，而在于多了三层**：
 
 | 能力 | 纯 GEO 工具 | **MTO 平台** |
 |---|---|---|
 | AI 可见性诊断（站点审计 / 采样 / 缺口） | ✅ | ✅（内置，由 GeoLook 引擎提供） |
 | 工单化闭环与验收 | ✅ | ✅ |
+| **合规校验层** | ❌ | ✅ 11 项可编程检查，内容发布前自动拦截 |
+| **内容资产管理** | ❌ | ✅ 登记发布记录、截图存证、AI 引用追踪 |
+| **多平台分发管理** | ❌ | ✅ 51+ 家主流媒体渠道，N×M 自动展开 |
 | **AI 智能体编排** | ❌ | ✅ 多智能体协同：洞察 / 编排 / 创意 / 归因 |
 | **A2A 机器间协议** | ❌ | ✅ 把品牌核验能力暴露为机器可调用能力 |
 | **证据链建模与信任量化** | ❌ | ✅ MTO 核心：从"被提到"到"被证明" |
 | **机器调用审计** | ❌ | ✅ 记录机器为何选择你 |
 
 > 纯 GEO 工具回答「AI 提到我了吗」；
-> **MTO 平台在回答这个之后，继续回答「机器凭什么信我」。**
+> **MTO 平台在回答这个之后，继续回答「内容合法吗」以及「机器凭什么信我」。**
 
 ### ⚠️ 成熟度分级（主动声明边界，避免概念炒作）
 
 | 部分 | 成熟度 | 说明 |
 |---|---|---|
 | **GEO 层能力** | 🟢 **可用** | 站点审计、答案采样、缺口诊断、工单闭环、验收均可实际运行并产出结果 |
+| **合规校验层** | 🟢 **可用（v1）** | 11 项检查中 8 项已程序化实现（#1/#3/#4/#6/#7/#8 + #9/#10/#11 系统级），#2/#5 依赖外部数据 |
+| **内容资产 & 分发** | 🟢 **可用** | 资产管理 CRUD、渠道库 seed、分发任务创建与跟踪均已上线 |
 | **AI 智能体层** | 🟡 **可用但依赖配置** | 需自行配置各模型 API Key；未配置的引擎降级为人工采样 |
-| **A2A 协议层** | 🟡 **发现层已发布，任务端点未实现** | 已发布 `/.well-known/agent-card.json`；**A2A 任务端点（JSONRPC / GRPC / HTTP+JSON 绑定）尚未实现**；外部亦无规模化支持 A2A 交易的商业生态 |
+| **A2A 协议层** | 🟡 **发现层已发布，任务端点未实现** | 已发布 `/.well-known/agent-card.json`；**A2A 任务端点尚未实现** |
 | **MTO 方法论本身** | 🔴 **理论推演阶段** | 机器自主交易尚未大规模发生；本框架是**推演与工程化尝试**，不是已落地的成熟方案 |
 | **信任量化指标** | 🔴 **实验性** | 指标设计合理但**未经过真实交易场景验证**，不构成任何决策依据 |
 
@@ -224,12 +274,13 @@ MTO 要成立，前提是**机器能够跨组织地验证证据**。
 | **A2A 核验接口** | 发现层已发布（任务端点未实现） | 先实现 A2A 任务端点，再接入真实的机器调用方测试 |
 | **机器可读知识文件约定** | 已实践 | 更多实现方参与，形成事实标准 |
 | **行业证据模板** | 待补充 | 快消 / 美妆 / 3C / 医疗健康等领域的领域知识 |
+| **合规模型扩展** | v1 已上线 | 更多地区法规接入、LLM 驱动的语义审查 |
 
 ### 如何参与
 
 - 🐛 **提 Issue 挑战我们的框架** —— 尤其欢迎「这个指标算不出来」「这个假设不成立」的具体反例
 - 🔧 **提 PR 补充行业证据模型** —— 你所在行业的一条真实证据链，比十页理论更有价值
-- 📄 **参与规范讨论** —— 证据链格式、信任指标口径、A2A 接口约定
+- 📄 **参与规范讨论** —— 证据链格式、信任指标口径、A2A 接口约定、合规规则库扩展
 - 🔬 **做证伪实验** —— 试着用本方法让机器完成一次真实核验，然后把失败的地方告诉我们
 - 💬 **社区讨论与反馈**：[Reddit r/MTORWA](https://www.reddit.com/r/MTORWA/) —— 提意见、交流使用经验、获取更新
 
@@ -250,6 +301,7 @@ MTO 要成立，前提是**机器能够跨组织地验证证据**。
 - **七阶段模板体系**：`docs/青柠GEO-交付文档/青柠GEO-项目文档模板/`（00 总览 → 07 部署运维，共 47 份产出文件模板）
 - **技术栈对齐**：[`技术栈对齐说明.md`](docs/青柠GEO-交付文档/技术栈对齐说明.md)
 - **行业白皮书**：[`docs/MTO白皮书.md`](docs/MTO白皮书.md) —— MTO 行业研究白皮书（概念层，不涉及本平台实现）
+- **合规指引**：[`docs/上海GEO合规指引_2026版.md`](docs/上海GEO合规指引_2026版.md) —— 沪市监价竞〔2026〕246 号全文解读
 
 ## 📄 MTO 白皮书（行业研究）
 
@@ -275,7 +327,7 @@ MTO 要成立，前提是**机器能够跨组织地验证证据**。
 | 第七章 | 企业行动框架：短中长期三阶段 + 成熟度自评表（L1–L4） |
 | 第八章 | 成熟度诚实声明与风险边界：技术 / 法律 / 标准 / 概念透支 |
 | 第九章 | 结论与展望 |
-| 附录 | A 术语表 · B 时间线 · C 参考文献 |
+| 附录 | A 术语表 · B 时间线 · C 参考文献 · D 关键标准速查表 |
 
 **📌 阅读提示**：白皮书明确界定 MTO **目前仍处于理论推演阶段，尚未全面落地**，不构成投资建议或商业承诺。
 数据均标注第三方来源，可独立核查。
@@ -340,11 +392,50 @@ async def diagnose_brand(brand: str, product: str):
 
 ## ✨ 核心特性
 
+### ⚖️ 上海 GEO 合规校验（沪市监价竞〔2026〕246号）
+
+全球首个可编程的 GEO 合规校验模块，将上海市市场监督管理局发布的《商业营销类生成式引擎优化经营活动合规指引（2026 版）》转化为 **11 项自动化检查**。
+
+- **实时校验**：`POST /api/v2/geo/compliance/check` 对一篇文章进行 11 项合规扫描
+- **红线条款拦截**：绝对化用语检测（§8）、AI 位次验收检测（§9）、隐蔽指令扫描（§13）
+- **标识义务检查**：广告标识（§11）、AI 生成内容标识（§12）
+- **信源真实性检测**：伪造多独立信源外观识别（§10）、权威机构冒用检测
+- **完整合规报告**：返回通过/警告/严重违规三级判定 + 修正建议
+- **合规参考文档**：`GET /api/v2/geo/compliance/reference` 返回结构化全文摘要
+- **可编程检查清单**：`GET /api/v2/geo/compliance/checklist` 返回 11 项检查的程序化定义
+
+> **适用场景**：AI 写作内容发布前合规预审、外包供应商交付物验收、自媒体矩阵批量质检、客户结案报告合规背书。
+
 ### 🎯 品牌 GEO 诊断
 - **AIVO 四维评分体系**：AI 搜索可见性 × 基建完善度 × 竞争优势 × 舆情健康度
 - **8 大 AI 平台覆盖**：DeepSeek、豆包、元宝、通义千问、文心一言、纳米搜索、Kimi、智谱清言
 - **4 阶段诊断流水线**：基础调研 → 收录检测 → 舆情分析 → 评分建议
 - **实时进度追踪**：WebSocket 推送诊断进度，4 阶段可视化展示
+
+### 📦 内容资产管理
+
+完整的内容资产沉淀系统，对应开源 GEO SaaS 的「功能4：内容资产沉淀」。
+
+- **发布记录登记**：记录每一篇文章/视频的发布平台、URL、日期、GEO 得分快照
+- **截图存证**：上传和管理大模型引用截图、媒体发布截图等证据材料
+- **AI 引用追踪**：标记哪些内容已被 AI 平台引用，附带截图证据
+- **聚合看板**：资产总量、已上线数、待处理数、AI 引用证据数的实时统计
+- **多维筛选**：按类型（文章/视频/白皮书）、状态、平台筛选
+- **关联知识单元**：内容资产可关联到对应的知识单元，形成资产链路
+
+> 页面入口：侧边栏 →「▹ 内容资产 & 分发」→「内容资产管理」（路由 `/assets`）
+
+### 📡 多平台分发中心
+
+对应开源 GEO SaaS 的「功能5：多平台分发」。预置 51+ 家主流媒体的渠道库。
+
+- **分发任务管理**：创建批量分发任务，选择内容资产和目标渠道，自动展开为 N×M 条记录
+- **发布状态跟踪**：每条记录跟踪「待处理→联系中→已提交→已上线→已驳回→已撤回」全生命周期
+- **渠道库管理**：一键初始化 51 家中央媒体/门户网站/社交媒体/行业媒体，支持自定义新增渠道
+- **权重分级**：渠道按 T1/T2/T3 权重分类，辅助优先级排序
+- **费用追踪**：记录每家媒体的单篇发布费用（免费/付费）
+
+> 页面入口：侧边栏 →「▹ 内容资产 & 分发」→「多平台分发中心」（路由 `/distribution-center`）
 
 ### 🖼️ 多模态诊断
 - **图片分析**：品牌 LOGO、产品图、场景图在 AI 搜索中的识别率
@@ -367,16 +458,13 @@ async def diagnose_brand(brand: str, product: str):
 - **RAG 增强检索**：ChromaDB 向量数据库 + BGE-M3 嵌入模型
 - **知识单元管理**：品牌故事、产品信息、FAQ、案例的结构化管理
 - **多租户隔离**：tenant_id + brand_id 双重隔离机制
+- **JSON-LD 结构化**：兼容 schema.org 标准的知识表示
 
 ### ✍️ AI 内容生产
 - **智能写作**：基于品牌知识库的 GEO 优化内容生成
 - **多平台适配**：针对小红书、知乎、公众号等平台的内容风格调整
 - **SEO/GEO 双优化**：同时优化传统搜索引擎和 AI 搜索引擎
-
-### 📡 全域监测
-- **实时追踪**：8 大 AI 平台的品牌出镜率监控
-- **趋势分析**：GEO 健康度、内容覆盖度、分发成功率趋势
-- **预警机制**：舆情异常、出镜率下降的实时告警
+- **8 维评分体系**：事实一致性 / 实体丰富度 / 结构化程度 / 交叉印证 / 时效性 / EEAT / 合规性 / 引用友好度
 
 ### 📈 MTO 趋势与优化顾问（LAYA / JEV 接入）
 把"连续多期 MTO/GEO 指标"喂给 AI 判别工具，自动判断**未来趋势**并给出**可执行优化方向**。
@@ -420,24 +508,29 @@ async def diagnose_brand(brand: str, product: str):
 ┌─────────────────────────────────────────────────────────┐
 │                    前端 (Vue 3 + Vite)                   │
 │  ┌──────────┬──────────┬──────────┬──────────┐         │
-│  │ 品牌诊断 │ 竞品逆向 │ 多模态   │ 监测看板 │         │
+│  │ 品牌诊断 │ 竞品逆向 │ 内容资产 │ 分发中心 │         │
+│  ├──────────┼──────────┼──────────┼──────────┤         │
+│  │ 多模态   │ 监测看板 │ 意图地图 │ 知识编辑 │         │
 │  └──────────┴──────────┴──────────┴──────────┘         │
 └────────────────────┬────────────────────────────────────┘
                      │ HTTP/WebSocket
 ┌────────────────────▼────────────────────────────────────┐
 │              后端 (FastAPI + Uvicorn)                    │
 │  ┌──────────────────────────────────────────────────┐  │
-│  │  API 路由层 (12 个模块, 70+ 端点)                 │  │
+│  │  API 路由层 (15+ 个模块, 85+ 端点)                  │  │
 │  │  ├─ 认证授权    ├─ 租户管理    ├─ 意图洞察       │  │
 │  │  ├─ 知识库      ├─ 内容生产    ├─ 监测看板       │  │
 │  │  ├─ 品牌诊断    ├─ 多模态诊断  ├─ 竞品逆向       │  │
 │  │  ├─ 商业工作流  ├─ 趋势顾问(LAYA/JEV)             │  │
-│  │  └─ 证据充分性(GEOInflow 借鉴)                  │  │
+│  │  ├─ 证据充分性(GEOInflow 借鉴)                   │  │
+│  │  ├─ 内容资产沉淀  ├─ 多平台分发中心                │  │
+│  │  └─ ⚖️ 上海GEO合规校验(11项可编程检查)              │  │
 │  └──────────────────────────────────────────────────┘  │
 │  ┌──────────────────────────────────────────────────┐  │
 │  │  业务逻辑层                                        │  │
 │  │  ├─ LangGraph Agent 编排                          │  │
 │  │  ├─ RAG 检索增强 (ChromaDB + BGE-M3)              │  │
+│  │  ├─ 合规校验引擎 (绝对化用语/隐蔽指令/信源检测)    │  │
 │  │  ├─ 多模态分析 (Image/Video/Audio)                │  │
 │  │  └─ 竞品逆向引擎                                   │  │
 │  └──────────────────────────────────────────────────┘  │
@@ -461,8 +554,8 @@ async def diagnose_brand(brand: str, product: str):
 ### 1. 克隆项目
 
 ```bash
-git clone https://github.com/yourusername/geo.git
-cd geo
+git clone https://github.com/tomwugdgz/GEO-platform.git
+cd GEO-platform
 ```
 
 ### 2. 后端启动
@@ -597,6 +690,59 @@ POST /api/v2/geo/knowledge/units
 }
 ```
 
+#### ⚖️ 上海 GEO 合规校验（新增）
+```bash
+# 内容合规检查（11项自动校验）
+POST /api/v2/geo/compliance/check
+{
+  "title": "某品牌新品上市评测",
+  "body_md": "# 正文内容...",
+  "content_type": "article",
+  "is_advertisement": false,
+  "ai_generated": true,
+  "source_urls": ["https://..."]
+}
+# → 返回完整合规报告：通过/警告/严重违规 + 修正建议
+
+# 获取合规指引全文（结构化摘要）
+GET /api/v2/geo/compliance/reference
+
+# 获取可编程检查清单
+GET /api/v2/geo/compliance/checklist
+```
+
+#### 📦 内容资产管理（新增）
+```bash
+# 登记内容资产
+POST /api/v2/geo/assets
+{
+  "brand_id": "uuid",
+  "title": "文章标题",
+  "asset_type": "article",
+  "url": "https://...",
+  "source_platform": "人民网",
+  "ai_citation_screenshot_urls": ["https://截图1", "https://截图2"]
+}
+
+# 聚合看板
+GET /api/v2/geo/assets/dashboard-summary?brand_id=xxx&days=30
+```
+
+#### 📡 多平台分发中心（新增）
+```bash
+# 创建分发任务（自动展开为 N×M 条记录）
+POST /api/v2/geo/assets/dist-tasks
+{
+  "brand_id": "uuid",
+  "task_name": "Q1全平台推广",
+  "asset_ids": ["id1", "id2"],
+  "channel_ids": ["id1", "id2", ...]
+}
+
+# 初始化51家渠道库
+POST /api/v2/geo/assets/channels/seed
+```
+
 #### MTO 趋势与优化顾问（LAYA / JEV 趋势判别）
 ```bash
 # 上报一期指标快照（趋势顾问的累积数据来源，可多次上报形成时间序列）
@@ -667,7 +813,7 @@ GET  /api/v2/mto/evidence/report        # 证据缺口 + 覆盖率/盲点 + 冻�
 GEO/
 ├── backend/                    # 后端服务
 │   ├── app/
-│   │   ├── api/               # API 路由层 (12 个模块)
+│   │   ├── api/               # API 路由层 (15+ 个模块)
 │   │   │   ├── auth_routes.py
 │   │   │   ├── tenants_routes.py
 │   │   │   ├── intent_routes.py
@@ -678,8 +824,12 @@ GEO/
 │   │   │   ├── multimodal_routes.py
 │   │   │   ├── competitor_routes.py
 │   │   │   ├── business_routes.py
-│   │   │   ├── trend_routes.py   # MTO 趋势与优化顾问 (LAYA/JEV)
-│   │   │   └── geoinflow_routes.py  # MTO 证据充分性 (GEOInflow 借鉴)
+│   │   │   ├── trend_routes.py          # MTO 趋势与优化顾问 (LAYA/JEV)
+│   │   │   ├── geoinflow_routes.py      # MTO 证据充分性 (GEOInflow 借鉴)
+│   │   │   ├── geolook_routes.py        # GeoLook 引擎适配层
+│   │   │   ├── asset_routes.py          # 【新增】内容资产管理
+│   │   │   ├── compliance_routes.py     # 【新增】上海GEO合规校验(11项检查)
+│   │   │   └── ...
 │   │   ├── geoinflow_adapter/  # 【独立归集模块】GEOInflow 借鉴资产
 │   │   │   ├── catalog_data.json / catalog.py   # AI 爬虫身份目录
 │   │   │   ├── evidence.py / quality.py         # 证据状态机 / 零假数据纪律
@@ -687,9 +837,10 @@ GEO/
 │   │   │   └── contracts.py / README.md         # 统一契约 / 归集说明
 │   │   ├── agents/            # LangGraph Agent 编排
 │   │   │   └── trend_advisor.py  # 趋势顾问 Agent 封装
-│   │   ├── models/            # 数据模型 (19 张表)
+│   │   ├── models/            # 数据模型 (23+ 张表)
 │   │   │   ├── trend.py         # MetricSnapshot 指标快照表
-│   │   │   └── geoinflow_evidence.py  # CrawlerObservation 爬取观测证据表
+│   │   │   ├── geoinflow_evidence.py  # CrawlerObservation 爬取观测证据表
+│   │   │   └── geo.py           # 核心 GEO 模型 + ContentAsset/DistributionTask 等
 │   │   ├── services/          # 业务逻辑层
 │   │   │   ├── llm_client.py
 │   │   │   ├── rag_kb.py
@@ -708,6 +859,8 @@ GEO/
 ├── bmn-frontend/              # 前端应用
 │   ├── src/
 │   │   ├── views/             # 页面视图
+│   │   │   ├── AssetInventory.vue       # 【新增】内容资产管理页
+│   │   │   ├── DistributionCenter.vue   # 【新增】多平台分发中心
 │   │   │   ├── BrandDiagnosis.vue
 │   │   │   ├── geo/
 │   │   │   │   ├── StoryPage.vue
@@ -722,6 +875,12 @@ GEO/
 │   │   └── router/
 │   ├── package.json
 │   └── vite.config.js
+│
+├── docs/                      # 文档
+│   ├── MTO平台定义说明.md
+│   ├── MTO白皮书.md
+│   ├── 上海GEO合规指引_2026版.md  # 【新增】沪市监价竞〔2026〕246号解读
+│   └── ...
 │
 ├── docker-compose.yml         # Docker 编排
 ├── .env.example               # 环境变量示例
@@ -856,6 +1015,20 @@ server {
 > 下列提交哈希与日期取自本仓库 `git log`；GEOInflow 整合的完整评估、取舍与验证记录见
 > [GEOInflow 借鉴与整合说明](docs/geoinflow-借鉴与整合说明.md)。
 
+### 2026-12-25 · `dev` — 上海GEO合规标准数字化 + 内容资产管理 + 多平台分发中心
+
+**本轮重大升级**：对标 deep-geo-saas 开源项目的五大功能矩阵，补齐功能4和功能5，同时首创合规校验层。
+
+| 类别 | 变更 |
+|---|---|
+| **新增 · 合规校验模块** | `backend/app/api/compliance_routes.py`（11项可编程检查）、`docs/上海GEO合规指引_2026版.md`（PDF 全文蒸馏） |
+| **新增 · 内容资产模型** | `models/geo.py` 扩展 4 张表：`ContentAsset`, `PublicationRecord`, `DistributionChannel`, `DistributionTask` |
+| **新增 · 资产管理路由** | `backend/app/api/asset_routes.py`（CRUD + seed渠道库 + dashboard-summary，15个端点） |
+| **新增 · 前端页面** | `views/AssetInventory.vue`（内容资产管理页）、`views/DistributionCenter.vue`（三Tab分发中心） |
+| **新增 · 渠道库** | 一键 seed 51家主流媒体：中央媒体/门户/社交/行业媒体全覆盖 |
+| **修改 · README** | 三层架构重写、新增合规/API/资产/分发章节、成熟度更新、路由数更新 |
+| **数据库变化** | 数据表 **19 → 23+**；API 路由模块 **12 → 15+** |
+
 ### 2026-11-11 · `d34ca8f` — 社区入口迁移至 r/MTORWA
 
 - 当前社区讨论与反馈入口由 `r/GEOMTO` 改为 **[Reddit r/MTORWA](https://www.reddit.com/r/MTORWA/)**。
@@ -919,6 +1092,10 @@ server {
 - ✅ 全域监测看板
 - ✅ 多租户架构
 - ✅ MTO 趋势与优化顾问（LAYA/JEV 趋势判别 + 可执行优化方向推荐）
+- ✅ MTO 证据充分性（GEOInflow 借鉴）
+- ✅ ⚖️ **上海 GEO 合规校验**（11 项可编程检查）
+- ✅ 📦 **内容资产管理**（登记/存证/AI引用追踪）
+- ✅ 📡 **多平台分发中心**（51+ 家媒体渠道库 + N×M 自动展开）
 
 ### v1.1 (计划中)
 - [ ] 真实 AI 平台 API 对接（DeepSeek、豆包等）
@@ -926,12 +1103,15 @@ server {
 - [ ] 竞品逆向自动化（爬虫 + NLP）
 - [ ] WebSocket 实时推送优化
 - [ ] 移动端适配
+- [ ] 合规层 LLM 语义审查（接入大模型做深度合规判断）
+- [ ] 多渠道 API 直连发稿（替代人工标记）
 
 ### v2.0 (规划中)
 - [ ] SaaS 化部署（多租户计费）
 - [ ] 插件市场（第三方数据源接入）
 - [ ] AI Agent 自主优化（自动调整 GEO 策略）
 - [ ] 跨平台数据同步（小程序、App）
+- [ ] 区块链存证（内容发布不可篡改记录）
 
 ## 🤝 贡献
 
@@ -986,6 +1166,7 @@ GeoLook 提供了一套**完整的端到端 GEO 实现**——站点状态分析
 - [LangChain](https://langchain.com/) - LLM 应用开发框架
 - [ChromaDB](https://www.trychroma.com/) - 开源向量数据库
 - [Element Plus](https://element-plus.org/) - Vue 3 组件库
+- [上海市市场监督管理局](https://scjgj.shanghai.gov.cn/) —— 发布全球首份 GEO 合规指引
 
 ## ⚖️ 版权与使用声明
 
@@ -1032,8 +1213,7 @@ GeoLook 提供了一套**完整的端到端 GEO 实现**——站点状态分析
 - 本项目按 **「原样」（AS IS）** 提供，**不提供任何明示或暗示的担保**，
   包括但不限于适销性、特定用途适用性与非侵权保证；
 - 因使用本项目产生的任何直接或间接损失，**作者不承担任何责任**；
-- 使用本项目可能涉及的第三方 AI 服务（智谱 GLM、火山方舟、DeepSeek、Kimi、MiniMax、
-  Gemini、OpenAI、Anthropic、xAI、Perplexity 等）须遵守各服务提供方的条款，
+- 使用本项目可能涉及的第三方 AI 服务须遵守各服务提供方的条款，
   相关 API Key 由使用者自行申请与承担费用。
 
 ### 5. 使用者责任
@@ -1054,7 +1234,7 @@ GeoLook 提供了一套**完整的端到端 GEO 实现**——站点状态分析
 
 ---
 
-*本声明随项目持续更新。若本声明与具体开源许可条款存在冲突，以相应许可条款为准。最后更新：2026-09-10*
+*本声明随项目持续更新。若本声明与具体开源许可条款存在冲突，以相应许可条款为准。最后更新：2026-12-25*
 
 ## 📧 联系方式
 

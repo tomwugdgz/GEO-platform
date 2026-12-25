@@ -145,6 +145,19 @@
         </router-link>
       </div>
 
+      <!-- 分组：内容资产 & 分发 -->
+      <div class="px-group">
+        <div class="px-group-title">▹ 内容资产 & 分发</div>
+        <router-link to="/assets" class="px-nav-item">
+          <span class="px-nav-icon">📦</span> 内容资产管理
+          <span class="px-nav-indicator"></span>
+        </router-link>
+        <router-link to="/distribution-center" class="px-nav-item">
+          <span class="px-nav-icon">📡</span> 多平台分发中心
+          <span class="px-nav-indicator"></span>
+        </router-link>
+      </div>
+
       <!-- 分组：团队协作 -->
       <div class="px-group">
         <div class="px-group-title">▹ 团队协作</div>

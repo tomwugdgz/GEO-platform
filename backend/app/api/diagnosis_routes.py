@@ -254,6 +254,7 @@ async def stage4_scoring_suggestions(task: DiagnosisTask, stage_results: Dict) -
     await asyncio.sleep(0.5)
     
     # AIVO 四维评分
+    stage1_result = stage_results["stage1"]
     ai_visibility = int(stage_results["stage2"]["aiSearch"]["mentionRate"])
     infrastructure = min(100, stage1_result["infraEval"]["officialSite"]["score"] + 
                         stage1_result["infraEval"]["selfMedia"]["totalCount"] * 2)
@@ -387,6 +388,7 @@ async def run_diagnosis_pipeline(task_id: str):
         # 阶段 4：评分建议
         task.currentStage = 3
         stage4_result = await stage4_scoring_suggestions(task, {
+            "stage1": stage1_result,
             "stage2": stage2_result,
             "stage3": stage3_result
         })
